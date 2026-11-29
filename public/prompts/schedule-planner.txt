@@ -1,0 +1,63 @@
+## Task
+
+Install and integrate the EasyUI Schedule Planner component into my project.
+
+A responsive, interactive calendar task scheduler with Day, Week, and Month views, drag-and-drop time blocks, reorderable agenda list, and weekly task overview.
+
+Category: Motion.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/schedule-planner
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { SchedulePlanner } from "@/components/ui/schedule-planner";
+
+export function Demo() {
+  return (
+    <SchedulePlanner
+      initialDate="2026-11-22"
+      initialView="week"
+    />
+  );
+}
+```
+
+Declared props:
+- `tasks` (ScheduleTask[]); default: undefined — Controlled array of scheduled tasks
+- `defaultTasks` (ScheduleTask[]); default: DEFAULT_SCHEDULE_TASKS — Initial tasks rendered when used in uncontrolled mode
+- `onTasksChange` ((tasks: ScheduleTask[]) => void); default: undefined — Callback fired when tasks are added, moved, resized, reordered, or deleted
+- `initialDate` (string); default: '2026-11-22' — Initial anchor date in YYYY-MM-DD format
+- `initialView` ('day' | 'week' | 'month'); default: 'week' — Default calendar view mode
+- `syncLabel` (string); default: 'Synced' — Optional status badge text shown next to the subtitle
+- `className` (string); default: undefined — Optional custom Tailwind styling
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/schedule-planner.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

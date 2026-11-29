@@ -111,6 +111,7 @@ const componentDetailLoaders: Record<string, ComponentDetailLoader> = {
   "recovery-ledger": () => import('./details/recovery-ledger'),
   "reveal-card": () => import('./details/reveal-card'),
   "rocket-party-popper": () => import('./details/rocket-party-popper'),
+  "schedule-planner": () => import('./details/schedule-planner'),
   "scroll-progress-nav": () => import('./details/scroll-progress-nav'),
   "scrollvelocitytext": () => import('./details/scrollvelocitytext'),
   "selection-basket": () => import('./details/selection-basket'),

@@ -1539,6 +1539,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-28"
   },
   {
+    "id": "schedule-planner",
+    "name": "Schedule Planner",
+    "tagline": "Interactive calendar scheduler with drag-and-drop time blocks & agenda",
+    "description": "A responsive, interactive calendar task scheduler with Day, Week, and Month views, drag-and-drop time blocks, reorderable agenda list, and weekly task overview.",
+    "category": "Motion",
+    "badges": [
+      "Motion",
+      "Tailwind",
+      "Interactive"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/schedule-planner",
+    "createdAt": "2026-11-29T07:41:12.926Z"
+  },
+  {
     "id": "scroll-progress-nav",
     "name": "Scroll Progress Navigation",
     "tagline": "Floating progress navigation pill tracking scroll depth and active document headings",

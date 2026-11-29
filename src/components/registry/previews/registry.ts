@@ -866,6 +866,15 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
     load: () => import('./items/butterfly'),
     metadata: { type: 'interactive', description: 'Split line-art and ASCII butterfly preview' },
   },
+  'schedule-planner': {
+    id: 'schedule-planner',
+    componentId: 'schedule-planner',
+    load: () => import('./items/schedule-planner'),
+    metadata: {
+      type: 'interactive',
+      description: 'Interactive calendar task scheduler with Day, Week, and Month views',
+    },
+  },
 };
 
 // Fast lookup map supporting both primary slugs and aliases
