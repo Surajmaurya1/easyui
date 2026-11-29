@@ -106,6 +106,7 @@ export const DEMO_ROUTE_MODULES = {
   'recovery-ledger': { aliases: [], load: () => import('./demos/items/recovery-ledger.demo') },
   'reveal-card': { aliases: [], load: () => import('./demos/items/reveal-card.demo') },
   'rocket-party-popper': { aliases: ['achievement-reveal'], load: () => import('./demos/items/rocket-party-popper.demo') },
+  'schedule-planner': { aliases: [], load: () => import('./demos/items/schedule-planner.demo') },
   'scroll-progress-nav': { aliases: [], load: () => import('./demos/items/scroll-progress-nav.demo') },
   'scrollvelocitytext': { aliases: ['scroll-velocity-text', 'velocity-text'], load: () => import('./demos/items/scrollvelocitytext.demo') },
   'selection-basket': { aliases: [], load: () => import('./demos/items/selection-basket.demo') },

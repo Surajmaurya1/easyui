@@ -74,6 +74,7 @@ export const DEMO_COMPONENTS = {
   DependencyTrace: lazyNamed(() => import('../../ui/DependencyTrace'), 'DependencyTrace'),
   BatchGestureTray: lazyNamed(() => import('../../ui/BatchGestureTray'), 'BatchGestureTray'),
   RecoveryLedger: lazyNamed(() => import('../../ui/RecoveryLedger'), 'RecoveryLedger'),
+  SchedulePlanner: lazyNamed(() => import('../../ui/SchedulePlanner'), 'SchedulePlanner'),
   RocketPartyPopper: lazyNamed(() => import('../../ui/RocketPartyPopper'), 'RocketPartyPopper'),
   BranchingSubmenu: lazyNamed(() => import('../../ui/BranchingSubmenu'), 'BranchingSubmenu'),
   GravityParticleBurst: lazyNamed(() => import('../../ui/GravityParticleBurst'), 'GravityParticleBurst'),
