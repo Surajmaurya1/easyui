@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
             <span
               style={activeView === 'sponsors' || activeView === 'sponsor-success' ? { fontFamily: 'var(--font-body)' } : undefined}
-              className="hidden sm:inline text-sm font-medium text-text-primary font-mono group-hover:text-accent transition-colors"
+              className="hidden sm:inline text-sm font-medium text-text-primary font-mono group-hover:text-black dark:group-hover:text-white transition-colors"
             >
               easyui
             </span>
