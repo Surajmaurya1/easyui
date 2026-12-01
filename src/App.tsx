@@ -245,7 +245,7 @@ export function App({ initialPath }: AppProps = {}) {
   });
   const { activeView, selectedComponent, invalidComponentSlug, invalidRoutePath, activeDocTopic, componentPage } = routeState;
   // Initialize analytics & track page/view changes across the SPA
-  useAnalyticsTracker({ activeView, componentPage, activeDocTopic });
+  useAnalyticsTracker({ activeView, componentPage, activeDocTopic, selectedComponent });
 
   // Dynamic SEO metadata & JSON-LD management
   useSEO({

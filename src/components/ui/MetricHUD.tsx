@@ -183,7 +183,7 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
               <h3 className="text-xs sm:text-sm font-semibold text-[#FAFAFA]">System Telemetry HUD</h3>
               {getStatusIndicator(activeMetric?.status)}
             </div>
-            <p className="text-[10px] sm:text-[11px] text-[#6B6B6B]">Live hardware-accelerated telemetry telemetry</p>
+            <p className="text-[10px] sm:text-[11px] text-[#6B6B6B]">Live hardware-accelerated telemetry</p>
           </div>
         </div>
 

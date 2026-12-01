@@ -128,6 +128,7 @@ export const SponsorsPage: React.FC = () => {
               <span className="text-[12px] uppercase tracking-[0.18em] text-text-muted">Sponsorship</span>
               <h1 aria-label="Get your brand in front of developers" className="mt-4 max-w-[18ch] text-[clamp(2rem,6vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.04em] text-text-primary">
                 <span className="block">Get your brand in</span>
+                {' '}
                 <span className="block">front of developers</span>
               </h1>
               <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary">
@@ -197,7 +198,7 @@ export const SponsorsPage: React.FC = () => {
             </div>
 
             <p className="mt-3 text-right text-[12px] text-text-muted">
-              Last 30 days, from Tracewell. Checked Nov 2, 2026
+              Last 30 days, from Tracwell. Checked Nov 2, 2026
             </p>
           </section>
         </Reveal>

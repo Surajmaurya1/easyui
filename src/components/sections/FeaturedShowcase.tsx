@@ -194,14 +194,6 @@ export const FeaturedShowcase: React.FC<FeaturedShowcaseProps> = ({
                     <span className="text-[#FAFAFA] font-semibold block mb-0.5">Mutual TLS 1.3 Active</span>
                     <span className="text-[#6B6B6B]">All external requests pass through automated rate limiting clusters.</span>
                   </div>
-                  <div className="flex justify-end gap-2 pt-1">
-                    <button className="px-3 py-1.5 rounded-md bg-[#141414] text-[#A1A1A1] text-xs hover:text-white">
-                      Cancel
-                    </button>
-                    <button className="px-3 py-1.5 rounded-md bg-white text-black font-medium text-xs hover:bg-[#EAEAEA]">
-                      Save Policies
-                    </button>
-                  </div>
                 </div>
               </MorphingDialog>
             </div>

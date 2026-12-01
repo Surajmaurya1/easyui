@@ -135,6 +135,7 @@ export function useAnalyticsTracker(state?: {
   activeView?: string;
   componentPage?: number;
   activeDocTopic?: string;
+  selectedComponent?: { id?: string } | null;
 }): void {
   // Initialize GA once on mount
   useEffect(() => {
@@ -164,5 +165,5 @@ export function useAnalyticsTracker(state?: {
     }
 
     trackPageView(computedPath, pageTitle);
-  }, [state?.activeView, state?.componentPage, state?.activeDocTopic]);
+  }, [state?.activeView, state?.componentPage, state?.activeDocTopic, state?.selectedComponent?.id]);
 }

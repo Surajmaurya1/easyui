@@ -29,7 +29,9 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
   onNavigateHome,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<ComponentCategory>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() =>
+    typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('search') || ''
+  );
 
   // Sync category filter from query params after mount/hydration
   useEffect(() => {
@@ -125,13 +127,19 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
     const newQuery = searchParams.toString();
     const newPath = newQuery ? `/components?${newQuery}` : '/components';
     window.history.replaceState(null, '', newPath);
-    onPageChange(1);
+    window.dispatchEvent(new PopStateEvent('popstate'));
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleSearchChange = (val: string) => {
     setSearchQuery(val);
-    onPageChange(1);
+    const searchParams = new URLSearchParams(window.location.search);
+    if (val) searchParams.set('search', val);
+    else searchParams.delete('search');
+    searchParams.delete('page');
+    const newQuery = searchParams.toString();
+    window.history.replaceState(null, '', newQuery ? `/components?${newQuery}` : '/components');
+    window.dispatchEvent(new PopStateEvent('popstate'));
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
