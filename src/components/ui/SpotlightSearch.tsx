@@ -246,7 +246,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder={placeholder}
-                className="flex-1 bg-transparent text-[16px] text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]"
+                className="flex-1 bg-transparent text-[16px] text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-0"
                 aria-label="Search"
               />
               <button type="button"
