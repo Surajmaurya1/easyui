@@ -30,17 +30,17 @@ export const DocCodeBlock: React.FC<DocCodeBlockProps> = ({
 
   return (
     <div
-      className={`rounded-lg border border-[#1F1F1F] bg-[#0B0B0B] dark text-text-primary overflow-hidden my-4 transition-colors ${className}`}
+      className={`rounded-lg border border-border bg-background dark text-text-primary overflow-hidden my-4 transition-colors ${className}`}
     >
       {/* Header bar — quiet, matches DevExperience card style */}
-      <div className="flex items-center justify-between px-3 py-2 border-b border-[#1F1F1F]">
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B6B6B]">
+      <div className="flex items-center justify-between px-3 py-2 border-b border-border">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-subtle">
           {label}
         </span>
         <button
           onClick={handleCopy}
           aria-label={copied ? 'Code copied' : 'Copy code to clipboard'}
-          className="p-1 rounded text-[#6B6B6B] hover:text-[#FAFAFA] transition-colors focus-ring cursor-pointer"
+          className="p-1 rounded text-text-subtle hover:text-text-primary transition-colors focus-ring cursor-pointer"
           title="Copy"
         >
           {copied ? (
@@ -52,7 +52,7 @@ export const DocCodeBlock: React.FC<DocCodeBlockProps> = ({
       </div>
 
       {/* Code area */}
-      <pre className="px-4 py-3.5 text-[12.5px] font-mono text-[#A1A1A1] leading-relaxed overflow-x-auto scrollbar-none whitespace-pre">
+      <pre className="px-4 py-3.5 text-[12.5px] font-mono text-text-secondary leading-relaxed overflow-x-auto scrollbar-none whitespace-pre">
         <code>{code.trim()}</code>
       </pre>
     </div>

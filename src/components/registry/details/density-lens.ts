@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/density-lens",
-  "installPromptHash": "37bb3034d59a4d3b21023d9464a981b3d8c337a74793ba72d8ba0a2c37a6b601",
+  "installPromptHash": "188e1052c661cd7216d2800fe77b96d5fcccf332027eb9f279f74031d0641183",
   "features": [
     "Subtle spring lag cursor tracking for realistic tactile lens momentum",
     "Automatic coordinate interpolation with 2x magnification or custom overlay renderers",

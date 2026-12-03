@@ -5,22 +5,22 @@ import { Code, Wind, ShieldCheck, Sparkles } from 'lucide-react';
 export const PhilosophySection: React.FC = () => {
   const principles = [
     {
-      icon: <Code className="w-4 h-4 text-[#D4D4D4]" />,
+      icon: <Code className="w-4 h-4 text-text-secondary" />,
       title: 'Source you own',
       description: 'Zero npm black boxes. Copy components into your project, inspect, customize, and extend freely.',
     },
     {
-      icon: <Wind className="w-4 h-4 text-[#D4D4D4]" />,
+      icon: <Wind className="w-4 h-4 text-text-secondary" />,
       title: 'Motion with purpose',
       description: 'Physical spring dynamics that convey continuity and weight rather than distracting showmanship.',
     },
     {
-      icon: <ShieldCheck className="w-4 h-4 text-[#D4D4D4]" />,
+      icon: <ShieldCheck className="w-4 h-4 text-text-secondary" />,
       title: 'Accessible by default',
       description: 'WAI-ARIA compliant, full keyboard control, visible focus states, and reduced motion awareness.',
     },
     {
-      icon: <Sparkles className="w-4 h-4 text-[#D4D4D4]" />,
+      icon: <Sparkles className="w-4 h-4 text-text-secondary" />,
       title: 'Built for React',
       description: 'Optimized for React 18+, Next.js App Router, Tailwind CSS, TypeScript, and Framer Motion.',
     },

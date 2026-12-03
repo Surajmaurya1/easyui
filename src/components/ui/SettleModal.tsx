@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, useId } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useId } from 'react';
+import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { motionTransitions } from '../../lib/motion-tokens';
+import { AccessibleDialog } from '../../lib/AccessibleDialog';
 
 export interface SettleModalProps {
   open: boolean;
@@ -50,39 +50,9 @@ export const SettleModal: React.FC<SettleModalProps> = ({
 }) => {
   const titleId = useId();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open, onClose]);
-
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          aria-labelledby={title ? titleId : undefined}
-          role="dialog"
-          aria-modal="true"
-        >
+    <AccessibleDialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()} label={typeof title === 'string' ? title : 'Dialog'} closeOnOutsidePress={closeOnBackdrop}>
           {/* Backdrop fades in softly */}
-          <motion.div
-            className="absolute inset-0 bg-black/50 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={motionTransitions.easeSoft}
-            onClick={() => closeOnBackdrop && onClose()}
-          />
-
           {/* Panel: scale + slight overshoot for the "settle" feel */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -97,7 +67,7 @@ export const SettleModal: React.FC<SettleModalProps> = ({
               ease: [0.16, 1, 0.3, 1],
             }}
             className={cn(
-              'relative w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[var(--shadow-elevated)] p-6 sm:p-8 focus:outline-none',
+              'w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[var(--shadow-elevated)] p-6 sm:p-8',
               sizeMap[size],
               className
             )}
@@ -141,8 +111,6 @@ export const SettleModal: React.FC<SettleModalProps> = ({
               {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
             </motion.div>
           </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    </AccessibleDialog>
   );
 };

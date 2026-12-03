@@ -9,7 +9,7 @@ export const SpeedWarpShowcase: React.FC = () => {
 
   return (
     <div className="w-full max-w-3xl mx-auto flex flex-col gap-4">
-      <div className="relative h-[380px] sm:h-[440px] w-full overflow-hidden rounded-2xl border border-border bg-[#050505] shadow-2xl">
+      <div className="relative h-[380px] sm:h-[440px] w-full overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
         <SpeedWarp
           speed={speed}
           starCount={starCount}

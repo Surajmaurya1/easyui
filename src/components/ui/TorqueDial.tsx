@@ -219,7 +219,7 @@ export const TorqueDial: React.FC<TorqueDialProps> = ({
         onDoubleClick={handleDoubleClick}
         style={{ width: size, height: size, touchAction: 'none' }}
         className={cn(
-          'relative rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-white transition-shadow',
+          'relative rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:ring-2 focus:ring-white transition-shadow',
           disabled && 'opacity-40 cursor-not-allowed'
         )}
       >
@@ -267,25 +267,25 @@ export const TorqueDial: React.FC<TorqueDialProps> = ({
           }}
           transition={isDragging ? { duration: 0 } : motionTransitions.springSnappy}
           className={cn(
-            'relative rounded-full bg-[#141414] border border-[#1F1F1F] shadow-xs flex items-center justify-center',
+            'relative rounded-full bg-surface-raised border border-border shadow-xs flex items-center justify-center',
             isDragging && 'border-[#3B82F6]/60 shadow-[0_0_15px_rgba(59,130,246,0.2)]'
           )}
         >
           {/* Top Indicator Pip / Notch */}
           <span className="absolute top-2 w-1.5 h-3 rounded-full bg-[#3B82F6] shadow-xs" />
           {/* Center tactile metallic ring */}
-          <div className="w-4 h-4 rounded-full bg-[#0E0E0E] border border-[#1F1F1F]" />
+          <div className="w-4 h-4 rounded-full bg-surface border border-border" />
         </motion.div>
       </div>
 
       {/* Numeric Value Display */}
       {showValue && (
         <div className="mt-3 text-center">
-          <div className="text-sm font-mono font-semibold text-[#FAFAFA] tracking-tight">
+          <div className="text-sm font-mono font-semibold text-text-primary tracking-tight">
             {value}
             {unit}
           </div>
-          <span className="text-[10px] font-mono text-[#6B6B6B]">{label}</span>
+          <span className="text-[10px] font-mono text-text-subtle">{label}</span>
         </div>
       )}
     </div>

@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/sign-up",
-  "installPromptHash": "1da945d1c5c521d5640501b56146b5b3045167154b4303348218578619125e38",
+  "installPromptHash": "b223b802cde0dd2af8ef1f7317c7e9f280031b90ec3c748ca13ff9c2631644f6",
   "features": [
     "Integrated live 4-tier password strength indicator bar",
     "Password confirmation matching validation",

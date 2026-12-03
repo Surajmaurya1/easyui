@@ -78,6 +78,22 @@
   }
 }
 
+@layer utilities {
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--indicator-active);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Subtle dot mesh background for showroom cards.
    The dot color tracks the page's --border-subtle so the grid is visible in
    both light and dark themes (light: faint gray; dark: faint white). */

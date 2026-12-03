@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Forms"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/otp-input",
-  "installPromptHash": "27852211c492764e3519ff286cd188b5c9d2b622f2938a9def6fb4e92b405ddb",
+  "installPromptHash": "c30b156d91eae6aba9fad7a0937e6d4c11169def5ad4e6a6bc12fda377aa5d6c",
   "features": [
     "Auto-advances focus to the next box as each digit is entered",
     "Backspace clears the current digit or steps back into the previous box",

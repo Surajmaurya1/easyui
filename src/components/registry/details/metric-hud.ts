@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Pointer Scrubbing"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/metric-hud",
-  "installPromptHash": "a4be9a63e43e275a03a5be05b5ea558de750c46f6acf862a0a3ccd609b97ddbe",
+  "installPromptHash": "451cf0cc50ce44acefb8383fbd0a986aaf04ed25e8d8a26aa367686f0a71366e",
   "features": [
     "Zero-dependency hardware-accelerated SVG sparkline rendering",
     "Interactive pointer crosshair scrubbing with dynamic coordinate inspection",

@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Fuzzy Filtering"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/command-menu",
-  "installPromptHash": "83c58203a98849c14a572808ed513f83d4075a6b50bf766b0d6975d574a16a84",
+  "installPromptHash": "fb5e4f5b9ece28028eb7b4026d2466002dc5886adc8ca1588383583f4b52ef66",
   "features": [
     "Global hotkey listener (⌘K / Ctrl+K)",
     "Arrow key navigation with wrapping",
@@ -42,7 +42,6 @@ const component: EasyComponentMeta = {
   "createdAt": "2026-08-01",
   "usageCode": "import { CommandMenu } from \"@/components/ui/command-menu\";\nimport { useState } from \"react\";\n\nexport function Demo() {\n  const [open, setOpen] = useState(false);\n  return <CommandMenu isOpen={open} onClose={() => setOpen(false)} />;\n}",
   "dependencies": [
-    "framer-motion",
     "lucide-react"
   ],
   "files": [
@@ -62,14 +61,14 @@ const component: EasyComponentMeta = {
       "target": "lib/utils.ts"
     },
     {
-      "path": "src/lib/motion-tokens.ts",
-      "type": "registry:lib",
-      "target": "lib/motion-tokens.ts"
-    },
-    {
       "path": "src/lib/constants.ts",
       "type": "registry:lib",
       "target": "lib/constants.ts"
+    },
+    {
+      "path": "src/lib/AccessibleDialog.tsx",
+      "type": "registry:lib",
+      "target": "lib/AccessibleDialog.tsx"
     }
   ]
 };

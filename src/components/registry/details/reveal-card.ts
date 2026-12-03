@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Micro-interaction"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/reveal-card",
-  "installPromptHash": "6ca45bc27b7ac5be18eb1c47d1f59d53b4c74a85556cd483ddfaf0f201f7ce60",
+  "installPromptHash": "020a508a38edd4238edf86e1683930bf4439824f068858f8347c3b2178774e1c",
   "features": [
     "Cursor-aware 3D perspective rotation springs",
     "Dynamic radial glare reflection overlay",

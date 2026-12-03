@@ -101,7 +101,7 @@ const TRANSITION =
 const VARIANT_STYLES: Record<'primary' | 'secondary' | 'danger' | 'info', string> = {
   primary:
     // light: dark pill on a light canvas · dark: light pill on a dark canvas (mirrors your existing button)
-    'bg-[#151515] text-[#F5F5F5] hover:bg-black ' +
+    'bg-background text-text-primary hover:bg-black ' +
     'dark:bg-[#F5F5F5] dark:text-[#050505] dark:hover:bg-white ' +
     'shadow-[0_1px_2px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.25)] ' +
     'dark:shadow-[0_0_20px_-3px_rgba(255,255,255,0.15)] dark:hover:shadow-[0_0_28px_-4px_rgba(255,255,255,0.28)] ' +

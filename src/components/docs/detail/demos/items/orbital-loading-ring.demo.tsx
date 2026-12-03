@@ -15,7 +15,7 @@ export default function ComponentDemo(props: DemoProps) {
 return (
         <div className="py-12 flex flex-col items-center gap-4">
           <OrbitalLoadingRing key={demoKey} size={96} variant="dense" label="Syncing registry" />
-          <p className="text-xs text-[#6B6B6B]">Layered orbital loading with reduced-motion fallback.</p>
+          <p className="text-xs text-text-subtle">Layered orbital loading with reduced-motion fallback.</p>
         </div>
       );
 }

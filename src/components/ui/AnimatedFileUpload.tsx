@@ -365,17 +365,17 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
             scale: isDragOver ? 1.08 : 1,
           }}
           transition={motionTransitions.springSnappy}
-          className="w-10 h-10 rounded-lg bg-[#141414] border border-[#1F1F1F] flex items-center justify-center text-[#A1A1A1] mb-3 group-hover:text-white"
+          className="w-10 h-10 rounded-lg bg-surface-raised border border-border flex items-center justify-center text-text-secondary mb-3 group-hover:text-white"
         >
-          <Upload className={cn('w-5 h-5 transition-colors', isDragOver ? 'text-white' : 'text-[#525252]')} />
+          <Upload className={cn('w-5 h-5 transition-colors', isDragOver ? 'text-white' : 'text-text-subtle')} />
         </motion.div>
 
         <div className="space-y-1">
-          <p className="text-sm font-medium text-[#FAFAFA]">{dropTitle}</p>
-          <p className="text-xs text-[#A1A1A1]">
+          <p className="text-sm font-medium text-text-primary">{dropTitle}</p>
+          <p className="text-xs text-text-secondary">
             {dropSubtitle}{' '}
             {maxSize && (
-              <span className="text-[#6B6B6B]">
+              <span className="text-text-subtle">
                 (up to {formatFileSize(maxSize)})
               </span>
             )}
@@ -393,13 +393,13 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
             transition={motionTransitions.springGentle}
             className="mt-4 space-y-2"
           >
-            <div className="flex items-center justify-between px-1 text-[11px] font-mono text-[#6B6B6B] uppercase tracking-wider">
+            <div className="flex items-center justify-between px-1 text-[11px] font-mono text-text-subtle uppercase tracking-wider">
               <span>Files ({files.length})</span>
               {files.some((f) => f.status === 'complete') && (
                 <button
                   type="button"
                   onClick={() => setFiles((prev) => prev.filter((f) => f.status !== 'complete'))}
-                  className="hover:text-[#A1A1A1] transition-colors focus-ring rounded cursor-pointer"
+                  className="hover:text-text-secondary transition-colors focus-ring rounded cursor-pointer"
                 >
                   Clear Completed
                 </button>
@@ -423,12 +423,12 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
                     exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
                     transition={motionTransitions.springGentle}
                     className={cn(
-                      'relative overflow-hidden rounded-xl border p-3 sm:p-3.5 bg-[#0E0E0E] transition-colors',
+                      'relative overflow-hidden rounded-xl border p-3 sm:p-3.5 bg-surface transition-colors',
                       isError
                         ? 'border-rose-500/30 bg-rose-500/5'
                         : isComplete
                         ? 'border-emerald-500/30 bg-emerald-500/5'
-                        : 'border-[#1F1F1F]'
+                        : 'border-border'
                     )}
                   >
                     <div className="flex items-center gap-3 relative z-10">
@@ -440,7 +440,7 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
                             ? 'bg-rose-500/10 border-rose-500/30 text-rose-400'
                             : isComplete
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                            : 'bg-[#141414] border-[#1F1F1F] text-[#A1A1A1]'
+                            : 'bg-surface-raised border-border text-text-secondary'
                         )}
                       >
                         <IconComponent className="w-4 h-4" />
@@ -449,10 +449,10 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
                       {/* File Metadata */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs font-medium text-[#FAFAFA] truncate">
+                          <p className="text-xs font-medium text-text-primary truncate">
                             {file.name}
                           </p>
-                          <span className="text-[10px] font-mono text-[#6B6B6B] shrink-0">
+                          <span className="text-[10px] font-mono text-text-subtle shrink-0">
                             {formatFileSize(file.size)}
                           </span>
                         </div>
@@ -470,12 +470,12 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
                               <span>Ready</span>
                             </span>
                           ) : isProcessing ? (
-                            <span className="text-[#A1A1A1] flex items-center gap-1.5 font-mono text-[10px]">
+                            <span className="text-text-secondary flex items-center gap-1.5 font-mono text-[10px]">
                               <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
                               Processing...
                             </span>
                           ) : (
-                            <span className="text-[#6B6B6B] font-mono text-[10px]">
+                            <span className="text-text-subtle font-mono text-[10px]">
                               Uploading {file.progress}%
                             </span>
                           )}
@@ -488,7 +488,7 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
                           <button
                             type="button"
                             onClick={() => handleRetryFile(file)}
-                            className="p-1 rounded-md text-[#525252] hover:text-white hover:bg-[#141414] transition-colors focus-ring cursor-pointer"
+                            className="p-1 rounded-md text-text-subtle hover:text-white hover:bg-surface-raised transition-colors focus-ring cursor-pointer"
                             title="Retry upload"
                             aria-label={`Retry uploading ${file.name}`}
                           >
@@ -498,7 +498,7 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRemoveFile(file.id)}
-                          className="p-1 rounded-md text-[#525252] hover:text-[#FAFAFA] hover:bg-[#141414] transition-colors focus-ring cursor-pointer"
+                          className="p-1 rounded-md text-text-subtle hover:text-text-primary hover:bg-surface-raised transition-colors focus-ring cursor-pointer"
                           title="Remove file"
                           aria-label={`Remove ${file.name}`}
                         >
@@ -509,7 +509,7 @@ export const AnimatedFileUpload: React.FC<AnimatedFileUploadProps> = ({
 
                     {/* Progress Bar (at the bottom) */}
                     {(isUploading || isProcessing) && (
-                      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#141414]">
+                      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-surface-raised">
                         <motion.div
                           className="h-full bg-[#FAFAFA]"
                           initial={{ width: '0%' }}

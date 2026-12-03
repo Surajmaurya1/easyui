@@ -34,7 +34,8 @@
   --text-primary: #0A0A0A;
   --text-secondary: #52525B;
   --text-muted: #71717A;
-  --text-subtle: #A1A1AA;
+  --text-subtle: #62626B;
+  --text-disabled: #A1A1AA;
 
   /* Accent (light) */
   --accent: #0A0A0A;
@@ -79,7 +80,8 @@
   --text-primary: #F2F2F3;
   --text-secondary: #A1A1A6;
   --text-muted: #6F6F75;
-  --text-subtle: #4D4D52;
+  --text-subtle: #929298;
+  --text-disabled: #6F6F75;
 
   --accent: #F2F2F3;
   --accent-subtle: rgba(242, 242, 243, 0.06);

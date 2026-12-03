@@ -7,7 +7,7 @@ export const TorqueDialShowcase: React.FC = () => {
 
   return (
     <div className="py-12 flex flex-col items-center justify-center gap-6">
-      <div className="p-8 rounded-2xl bg-[#0E0E0E] border border-[#1F1F1F] flex flex-col items-center gap-4 shadow-md">
+      <div className="p-8 rounded-2xl bg-surface border border-border flex flex-col items-center gap-4 shadow-md">
         <TorqueDial
           value={value}
           onChange={setValue}
@@ -16,7 +16,7 @@ export const TorqueDialShowcase: React.FC = () => {
           unit="%"
           label="Master Output Gain"
         />
-        <span className="text-xs text-[#6B6B6B]">Click and drag or use mouse wheel to rotate dial with physical momentum</span>
+        <span className="text-xs text-text-subtle">Click and drag or use mouse wheel to rotate dial with physical momentum</span>
       </div>
     </div>
   );

@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/advanced-data-table",
-  "installPromptHash": "8aa73349cf60af6e4c7b9376d241314d1a479689d3b8229ab43543da115ff4cc",
+  "installPromptHash": "c2001207d7af2b046ee7285499c7e87209c48d0f9d3ea76536cc81dde4cc37dd",
   "features": [
     "Multi-state column sorting with clean directional indicator icons",
     "Global live search with instant filtering across all data fields",

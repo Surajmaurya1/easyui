@@ -164,7 +164,7 @@ export const MorphingShapeLoader: React.FC<MorphingShapeLoaderProps> = ({
     return (
       <div
         className={cn(
-          'inline-flex flex-col items-center justify-center gap-2 text-text-primary dark:text-[#FAFAFA]',
+          'inline-flex flex-col items-center justify-center gap-2 text-text-primary dark:text-text-primary',
           className
         )}
         style={{ width: size, height: size }}
@@ -196,7 +196,7 @@ export const MorphingShapeLoader: React.FC<MorphingShapeLoaderProps> = ({
   return (
     <div
       className={cn(
-        'inline-flex flex-col items-center justify-center gap-2 text-text-primary dark:text-[#FAFAFA]',
+        'inline-flex flex-col items-center justify-center gap-2 text-text-primary dark:text-text-primary',
         className
       )}
       style={{ width: size, height: size }}

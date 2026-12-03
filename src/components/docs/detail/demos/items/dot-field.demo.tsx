@@ -13,7 +13,7 @@ export async function preload(): Promise<void> {
 export default function ComponentDemo(props: DemoProps) {
   void props;
 return (
-        <div className="relative w-full h-[280px] rounded-xl overflow-hidden border border-[#1F1F1F] bg-[#0E0E0E]">
+        <div className="relative w-full h-[280px] rounded-xl overflow-hidden border border-border bg-surface">
           <DotField dotRadius={1.2} dotSpacing={20} gradientFrom="#818cf8" gradientTo="#c084fc" className="w-full h-80 rounded-2xl" />
         </div>
       );

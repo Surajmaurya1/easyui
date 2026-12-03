@@ -7,7 +7,7 @@ const GlyphMatrixCardPreview: React.FC<{ isHovered?: boolean; isInViewport?: boo
   isInViewport = true,
 }) => {
   return (
-    <div className="relative h-52 w-full overflow-hidden rounded-xl bg-[#050505]">
+    <div className="relative h-52 w-full overflow-hidden rounded-xl bg-background">
       <GlyphMatrix
         fontSize={13}
         color={isHovered ? '#22c55e' : '#10b981'}

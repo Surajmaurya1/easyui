@@ -14,7 +14,7 @@ export default function ComponentDemo(props: DemoProps) {
   const { demoKey } = props;
 return (
         <div className="py-6 w-full space-y-4">
-          <div className="p-4 rounded-xl bg-[#0E0E0E] border border-[#1F1F1F] overflow-hidden">
+          <div className="p-4 rounded-xl bg-surface border border-border overflow-hidden">
             <div className="relative py-2">
               <GlassNavbar
                 key={demoKey}

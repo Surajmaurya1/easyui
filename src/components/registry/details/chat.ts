@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/chat",
-  "installPromptHash": "0c430d2c535e9c6a9ac34deefce2dc14a40626f918dbd1b79433557935ae38e6",
+  "installPromptHash": "80dd25735bde28d0c71162afa02437a539eda9487b6bea3da4c4c45bf4a65f95",
   "features": [
     "Complete conversational layout with optional historical threads sidebar and responsive mobile drawer",
     "Rich message components supporting user, assistant, and system roles with timestamps and avatars",

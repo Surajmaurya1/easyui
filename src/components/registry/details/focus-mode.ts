@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Overlays"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/focus-mode",
-  "installPromptHash": "089480f265da316e7818cadee50e9e8ff17a9efde1c2436f11a609d3fc640974",
+  "installPromptHash": "0fc7d72360f479d923215943fd4c1e9fa351d7afa68af2b8989df847f8405d1d",
   "features": [
     "Subtle background opacity dampening bringing selected components into focus",
     "Zero layout shift architecture keeping existing dashboard grid geometry intact",

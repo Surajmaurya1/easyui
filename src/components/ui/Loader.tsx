@@ -31,7 +31,7 @@ export const Loader: React.FC<LoaderProps> = ({
       role="status"
       aria-busy="true"
       aria-label={label}
-      className={cn('inline-flex flex-col items-center justify-center gap-2 text-[#FAFAFA]', className)}
+      className={cn('inline-flex flex-col items-center justify-center gap-2 text-text-primary', className)}
       {...props}
     >
       {/* 1. Rotating Arc Variant */}
@@ -104,7 +104,7 @@ export const Loader: React.FC<LoaderProps> = ({
       {variant === 'line' && (
         <div
           style={{ width: size * 2, height: Math.max(3, size * 0.08) }}
-          className="relative rounded-full bg-[#141414] overflow-hidden"
+          className="relative rounded-full bg-surface-raised overflow-hidden"
         >
           <motion.div
             className="absolute top-0 bottom-0 rounded-full"

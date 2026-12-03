@@ -608,7 +608,6 @@
       "title": "Command Menu",
       "description": "A global keyboard-first command palette with fuzzy filtering, category badges, and keyboard arrow controls.",
       "dependencies": [
-        "framer-motion",
         "lucide-react"
       ],
       "files": [
@@ -628,14 +627,14 @@
           "target": "lib/utils.ts"
         },
         {
-          "path": "src/lib/motion-tokens.ts",
-          "type": "registry:lib",
-          "target": "lib/motion-tokens.ts"
-        },
-        {
           "path": "src/lib/constants.ts",
           "type": "registry:lib",
           "target": "lib/constants.ts"
+        },
+        {
+          "path": "src/lib/AccessibleDialog.tsx",
+          "type": "registry:lib",
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },
@@ -1756,6 +1755,11 @@
           "path": "src/lib/motion-tokens.ts",
           "type": "registry:lib",
           "target": "lib/motion-tokens.ts"
+        },
+        {
+          "path": "src/lib/AccessibleDialog.tsx",
+          "type": "registry:lib",
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },
@@ -2503,9 +2507,9 @@
           "target": "lib/utils.ts"
         },
         {
-          "path": "src/lib/motion-tokens.ts",
+          "path": "src/lib/AccessibleDialog.tsx",
           "type": "registry:lib",
-          "target": "lib/motion-tokens.ts"
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },
@@ -2850,6 +2854,11 @@
           "path": "src/lib/constants.ts",
           "type": "registry:lib",
           "target": "lib/constants.ts"
+        },
+        {
+          "path": "src/lib/AccessibleDialog.tsx",
+          "type": "registry:lib",
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },

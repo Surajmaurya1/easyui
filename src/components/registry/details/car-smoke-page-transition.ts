@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Reduced Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/car-smoke-page-transition",
-  "installPromptHash": "f606b02fda46f842e67c9e86ade91d4922349af1780e30348240ebbddaa21c8d",
+  "installPromptHash": "ad7c706895c354c546e527d43d0a843cdb47feae0ae6c8ef736eab4903022de4",
   "features": [
     "Hardware-accelerated Canvas particle drift smoke physics and realistic skid marks",
     "Choreographed multi-axis Ferrari drift movement, wheel spin, and speed lines",

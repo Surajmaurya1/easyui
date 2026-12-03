@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/ai-agent-activity",
-  "installPromptHash": "3ac17924046cb5c3dd71216b9484c475b96ced7288a18154f09e4949eef21499",
+  "installPromptHash": "5433356d4bcf68e86fba5456ddbe1557d02908daaa0eca5c98ff596ea94cbb08",
   "features": [
     "Real-time execution timeline supporting thinking, searching, reading, tool execution, API calls, and code running",
     "Interactive status indicators for pending, running (with active spinner), completed, error, and cancelled states",

@@ -25,7 +25,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
             <span className="text-[10px] font-mono text-[#A3A3A3]">01. ARCHITECTURE</span>
             <span className="text-[9px] text-[#737373] font-mono">Sticky Stack</span>
           </div>
-          <p className="text-xs font-semibold text-[#F5F5F5] mt-1">High-Speed Engine</p>
+          <p className="text-xs font-semibold text-text-primary mt-1">High-Speed Engine</p>
         </div>
 
         <div className="sticky top-2 z-20 rounded-xl bg-[#242424] border border-[#363636] p-3.5 shadow-md">
@@ -33,15 +33,15 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
             <span className="text-[10px] font-mono text-[#A3A3A3]">02. DESIGN SYSTEM</span>
             <span className="text-[9px] text-[#737373] font-mono">Layer Depth</span>
           </div>
-          <p className="text-xs font-semibold text-[#F5F5F5] mt-1">Modern Aesthetic</p>
+          <p className="text-xs font-semibold text-text-primary mt-1">Modern Aesthetic</p>
         </div>
 
         <div className="sticky top-4 z-30 rounded-xl bg-[#282828] border border-[#363636] p-3.5 shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-[#F5F5F5]">03. PRODUCTION</span>
+            <span className="text-[10px] font-mono text-text-primary">03. PRODUCTION</span>
             <span className="text-[9px] text-[#A3A3A3] font-mono">Static Shadow</span>
           </div>
-          <p className="text-xs font-semibold text-[#F5F5F5] mt-1">Zero Distortion</p>
+          <p className="text-xs font-semibold text-text-primary mt-1">Zero Distortion</p>
         </div>
       </div>
     </div>

@@ -15,7 +15,7 @@ export default function ComponentDemo(props: DemoProps) {
 return (
         <div className="py-12 flex flex-col items-center gap-4">
           <GravityParticleBurst key={demoKey}>Commit release</GravityParticleBurst>
-          <p className="text-xs text-[#6B6B6B]">Click or tap to emit gravity-driven particles.</p>
+          <p className="text-xs text-text-subtle">Click or tap to emit gravity-driven particles.</p>
         </div>
       );
 }

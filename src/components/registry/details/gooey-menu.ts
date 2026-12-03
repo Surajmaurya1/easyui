@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Spring Physics"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/gooey-menu",
-  "installPromptHash": "062b7e73aa8d58824020d22512834b058cf1f8a033a4533de7fcdb97bde8e1a3",
+  "installPromptHash": "2032e1c217c3329716a7593c8ff41d898bb4e4a8f195a3a1a7d4e413823a457b",
   "features": [
     "Real-time SVG color-matrix metaball fusion filter creates organic liquid stretch and tear dynamics",
     "Choreographed staggered dropdown items with fast exit transitions",

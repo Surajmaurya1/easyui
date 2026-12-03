@@ -347,7 +347,7 @@ export const StoryCards: React.FC<StoryCardsProps> = ({
                   aria-label="Previous story"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
-                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus:ring-offset-zinc-950 cursor-pointer"
+                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus:ring-offset-zinc-950 cursor-pointer"
                 >
                   <svg
                     width="16"
@@ -374,7 +374,7 @@ export const StoryCards: React.FC<StoryCardsProps> = ({
                   aria-label="Next story"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
-                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus:ring-offset-zinc-950 cursor-pointer"
+                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus:ring-offset-zinc-950 cursor-pointer"
                 >
                   <svg
                     width="16"
@@ -490,12 +490,19 @@ export const StoryCards: React.FC<StoryCardsProps> = ({
               }
               tabIndex={isHidden ? -1 : 0}
               role="button"
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  if (!isActive) goTo(slotVirtualIndex);
+                }
+              }}
               aria-label={`Story: ${card.title}`}
               aria-current={isActive ? 'true' : undefined}
               className={cn(
                 'group relative min-w-0 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl text-left',
                 'border border-black/5 dark:border-white/10',
-                'focus:outline-none',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]',
                 isActive ? 'cursor-default' : 'cursor-pointer',
                 isHidden && 'pointer-events-none'
               )}

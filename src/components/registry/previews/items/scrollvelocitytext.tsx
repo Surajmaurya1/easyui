@@ -33,7 +33,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
           maxLetterSpacing={0.4}
           maxScale={1.25}
           fadeStart={0.7}
-          className="text-2xl font-black text-[#F5F5F5] tracking-wider font-mono text-center"
+          className="text-2xl font-black text-text-primary tracking-wider font-mono text-center"
         />
         <span className="text-[10px] text-[#737373] font-mono">
           Scroll inside to expand

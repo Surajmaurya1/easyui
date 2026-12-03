@@ -5,8 +5,8 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
   const hovered = isHovered;
   return (
           <div className="h-52 flex items-center justify-center p-4 relative overflow-hidden">
-            <div className="w-full max-w-[220px] p-3 rounded-xl bg-[#0E0E0E] border border-[#1F1F1F] text-center pointer-events-none shadow-xs">
-              <span className="text-xs text-[#A1A1A1]">Normal Resolution</span>
+            <div className="w-full max-w-[220px] p-3 rounded-xl bg-surface border border-border text-center pointer-events-none shadow-xs">
+              <span className="text-xs text-text-secondary">Normal Resolution</span>
               <motion.div
                 animate={{ x: hovered ? [0, 30, -30, 0] : 0 }}
                 transition={{ duration: 3, repeat: hovered ? Infinity : 0 }}

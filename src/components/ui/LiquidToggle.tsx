@@ -251,8 +251,8 @@ export const LiquidToggle: React.FC<LiquidToggleProps> = ({
         // blob across but does not change the track color, so the blob
         // always reads against the page surface.
         isOn
-          ? 'bg-surface border border-border dark:bg-[#141414] dark:border-[#1F1F1F]'
-          : 'bg-surface border border-border dark:bg-[#141414] dark:border-[#1F1F1F]',
+          ? 'bg-surface border border-border dark:bg-surface-raised dark:border-border'
+          : 'bg-surface border border-border dark:bg-surface-raised dark:border-border',
         disabled && 'opacity-40 cursor-not-allowed',
         className
       )}
@@ -268,14 +268,14 @@ export const LiquidToggle: React.FC<LiquidToggleProps> = ({
           <motion.span
             animate={{ opacity: isOn ? 0 : 0.6 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="text-text-muted dark:text-[#6B6B6B]"
+            className="text-text-muted dark:text-text-subtle"
           >
             OFF
           </motion.span>
           <motion.span
             animate={{ opacity: isOn ? 0.7 : 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="text-text-secondary dark:text-[#A1A1A1] ml-auto"
+            className="text-text-secondary dark:text-text-secondary ml-auto"
           >
             ON
           </motion.span>

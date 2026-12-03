@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Responsive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/expandable-data-row",
-  "installPromptHash": "96faa77870b8719d1d6563523e47e532862cfc7d03a3f06ad63f21805e8c220e",
+  "installPromptHash": "0195b446893586754fc9c31be3afdcb4a4a78932f33f68303d94199fdbb15344",
   "features": [
     "Soft accordion expansion unfolding details directly beneath rows without modals",
     "Single or multi-row simultaneous expansion modes",

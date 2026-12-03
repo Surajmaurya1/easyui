@@ -380,7 +380,7 @@ export function App({ initialPath }: AppProps = {}) {
       {activeView === 'showcase' && isLaunchOfferVisible && (
         <div
           style={{ fontFamily: 'var(--font-body)' }}
-          className="relative flex min-h-9 items-center justify-center bg-[#050505] px-12 text-center text-[11px] font-medium text-white sm:text-[12px]"
+          className="relative flex min-h-9 items-center justify-center bg-background px-12 text-center text-[11px] font-medium text-white sm:text-[12px]"
         >
           <a
             href="/sponsors"

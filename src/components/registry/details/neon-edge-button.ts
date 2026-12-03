@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Reduced Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/neon-edge-button",
-  "installPromptHash": "30011e00b57284c17e86147a74ff5e3746d8ab579ea4412521e7d8e1cccbe58c",
+  "installPromptHash": "83565e5acfd2ac81953cf77c7f9338993c2b10908ff0c4d443edbee4ecda299b",
   "features": [
     "Travelling light follows the button perimeter instead of animating border color",
     "Neutral glow keeps the effect aligned with EasyUI surfaces",

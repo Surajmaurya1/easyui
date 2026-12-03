@@ -222,7 +222,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
   // Paper Theme Background & Text Colors
   const paperThemeStyles = {
     light: 'bg-[#F9F9F8] text-[#111111] border-[#E2E2E0] shadow-[0_15px_35px_rgba(0,0,0,0.4)]',
-    dark: 'bg-[#0E0E0E] text-[#FAFAFA] border-[#1F1F1F] shadow-[0_15px_35px_rgba(0,0,0,0.6)]',
+    dark: 'bg-surface text-text-primary border-border shadow-[0_15px_35px_rgba(0,0,0,0.6)]',
     cream: 'bg-[#FDFBF7] text-[#1F1C18] border-[#EAE3D9] shadow-[0_15px_35px_rgba(0,0,0,0.4)]',
   };
 
@@ -243,7 +243,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
           initial={shouldReduceMotion ? false : { opacity: 0, y: -10, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={defaultSpringSnappy}
-          className="w-full mb-3 p-3 rounded-xl bg-[#0E0E0E] border border-[#1F1F1F] flex items-center justify-between shadow-md"
+          className="w-full mb-3 p-3 rounded-xl bg-surface border border-border flex items-center justify-between shadow-md"
           aria-live="polite"
         >
           <div className="flex items-center gap-2.5 min-w-0">
@@ -251,8 +251,8 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
               <Check className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <div className="min-w-0">
-              <h4 className="text-xs font-semibold text-[#FAFAFA] truncate">{statusTitle}</h4>
-              <p className="text-[10px] text-[#A1A1A1] truncate">{statusSubtitle}</p>
+              <h4 className="text-xs font-semibold text-text-primary truncate">{statusTitle}</h4>
+              <p className="text-[10px] text-text-secondary truncate">{statusSubtitle}</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -266,7 +266,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
                   : 'bg-[#555555]'
               )}
             />
-            <span className="text-[10px] font-mono text-[#525252]">
+            <span className="text-[10px] font-mono text-text-subtle">
               {isPrinting ? 'Printing' : isCompleted ? 'Ready' : 'Idle'}
             </span>
           </div>
@@ -291,7 +291,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
             ease: 'easeInOut',
           }}
           className={cn(
-            'w-full z-20 relative rounded-2xl bg-gradient-to-b from-[#141414] via-[#0E0E0E] to-[#0B0B0B] border border-[#1F1F1F] p-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)]',
+            'w-full z-20 relative rounded-2xl bg-gradient-to-b from-[#141414] via-[#0E0E0E] to-[#0B0B0B] border border-border p-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.6)]',
             printerClassName
           )}
         >
@@ -299,19 +299,19 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
           <div className="absolute inset-x-3 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
           {/* Printer Control Bar */}
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#1F1F1F]">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-border">
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 rounded-md bg-[#0E0E0E] border border-[#1F1F1F] flex items-center justify-center text-[#A1A1A1]">
+              <div className="w-5 h-5 rounded-md bg-surface border border-border flex items-center justify-center text-text-secondary">
                 <Printer className="w-3 h-3" />
               </div>
-              <span className="text-[11px] font-mono font-medium text-[#FAFAFA] tracking-tight">
+              <span className="text-[11px] font-mono font-medium text-text-primary tracking-tight">
                 POS-8000
               </span>
             </div>
 
             {/* LED Status Light */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#050505] border border-[#1F1F1F]">
+              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-background border border-border">
                 <motion.span
                   animate={
                     isPrinting
@@ -328,7 +328,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
                       : 'bg-[#444444]'
                   )}
                 />
-                <span className="text-[9px] font-mono text-[#6B6B6B] uppercase">
+                <span className="text-[9px] font-mono text-text-subtle uppercase">
                   {isPrinting ? 'FEED' : isCompleted ? 'ONLINE' : 'STANDBY'}
                 </span>
               </div>
@@ -336,7 +336,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
           </div>
 
           {/* Printer Feed Mouth / Exit Slot */}
-          <div className="relative w-full h-3 rounded-full bg-[#050505] border border-[#1F1F1F] overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] flex items-center justify-center">
+          <div className="relative w-full h-3 rounded-full bg-background border border-border overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] flex items-center justify-center">
             {/* Dark slot depth & roller guide */}
             <div className="w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#1F1F1F] to-transparent" />
           </div>
@@ -386,8 +386,8 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
             )}
 
             {/* Side Perforation Ticket Notches */}
-            <div className="absolute -left-2 top-28 w-3.5 h-3.5 rounded-full bg-[#050505] border-r border-[#1F1F1F]" />
-            <div className="absolute -right-2 top-28 w-3.5 h-3.5 rounded-full bg-[#050505] border-l border-[#1F1F1F]" />
+            <div className="absolute -left-2 top-28 w-3.5 h-3.5 rounded-full bg-background border-r border-border" />
+            <div className="absolute -right-2 top-28 w-3.5 h-3.5 rounded-full bg-background border-l border-border" />
 
             {/* Header: Merchant & Star Icon */}
             <div className="text-center pb-3 border-b border-dashed border-current/25">
@@ -568,7 +568,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
             type="button"
             onClick={handleReplay}
             disabled={isPrinting}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E0E0E] hover:bg-[#141414] border border-[#1F1F1F] hover:border-[#4A4A4A] text-xs font-medium text-[#A1A1A1] hover:text-[#FAFAFA] transition-all disabled:opacity-40 disabled:cursor-not-allowed focus-ring cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-raised border border-border hover:border-border-hover text-xs font-medium text-text-secondary hover:text-text-primary transition-all disabled:opacity-40 disabled:cursor-not-allowed focus-ring cursor-pointer"
             title="Replay printing animation"
           >
             <RotateCcw className={cn('w-3.5 h-3.5', isPrinting && 'animate-spin')} />
@@ -578,7 +578,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
           <button
             type="button"
             onClick={handleCopyOrder}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E0E0E] hover:bg-[#141414] border border-[#1F1F1F] hover:border-[#4A4A4A] text-xs font-medium text-[#A1A1A1] hover:text-[#FAFAFA] transition-all focus-ring cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-raised border border-border hover:border-border-hover text-xs font-medium text-text-secondary hover:text-text-primary transition-all focus-ring cursor-pointer"
             title="Copy order number"
           >
             {copied ? (
@@ -588,7 +588,7 @@ export const PaymentReceiptPrinter: React.FC<PaymentReceiptPrinterProps> = ({
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#525252]" />
+                <Copy className="w-3.5 h-3.5 text-text-subtle" />
                 <span>Copy Order</span>
               </>
             )}

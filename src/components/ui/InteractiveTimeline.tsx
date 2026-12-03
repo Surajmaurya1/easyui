@@ -101,23 +101,23 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
         return 'bg-rose-500/10 text-rose-300 border-rose-500/30';
       case 'pending':
       default:
-        return 'bg-[#141414] text-[#6B6B6B] border-[#1F1F1F]';
+        return 'bg-surface-raised text-text-subtle border-border';
     }
   };
 
   const getStatusNodeStyle = (status: TimelineStatus, isSelected: boolean) => {
     switch (status) {
       case 'completed':
-        return 'bg-[#141414] border-[#3B82F6] text-[#3B82F6] ring-1 ring-[#3B82F6]/20';
+        return 'bg-surface-raised border-[#3B82F6] text-[#3B82F6] ring-1 ring-[#3B82F6]/20';
       case 'in-progress':
-        return 'bg-[#141414] border-[#3B82F6] text-[#3B82F6] shadow-xs ring-2 ring-[#3B82F6]/30';
+        return 'bg-surface-raised border-[#3B82F6] text-[#3B82F6] shadow-xs ring-2 ring-[#3B82F6]/30';
       case 'failed':
         return 'bg-rose-500/10 border-rose-500 text-rose-400 ring-1 ring-rose-500/30';
       case 'pending':
       default:
         return isSelected
-          ? 'bg-[#141414] border-[#4A4A4A] text-[#A1A1A1]'
-          : 'bg-[#0E0E0E] border-[#1F1F1F] text-[#6B6B6B]';
+          ? 'bg-surface-raised border-border-hover text-text-secondary'
+          : 'bg-surface border-border text-text-subtle';
     }
   };
 
@@ -136,14 +136,14 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
       role="region"
       aria-label="Interactive timeline"
       className={cn(
-        'w-full rounded-xl border border-[#1F1F1F] bg-[#0E0E0E] p-3.5 sm:p-5 text-[#FAFAFA]',
+        'w-full rounded-xl border border-border bg-surface p-3.5 sm:p-5 text-text-primary',
         className
       )}
       {...props}
     >
       <div className="relative">
         {/* Continuous Background Track Line */}
-        <div className="absolute left-[17px] top-6 bottom-6 w-[2px] bg-[#1F1F1F]" />
+        <div className="absolute left-[17px] top-6 bottom-6 w-[2px] bg-surface-hover" />
 
         {/* Animated Progress Filled Line */}
         <motion.div
@@ -187,22 +187,33 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                 {/* Content Card */}
                 <div
                   onClick={() => handleToggleExpand(item)}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isExpanded}
+                  aria-controls={itemId}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handleToggleExpand(item);
+                    }
+                  }}
                   className={cn(
-                    'flex-1 rounded-xl border transition-all duration-200 cursor-pointer overflow-hidden p-3.5 sm:p-4',
+                    'flex-1 rounded-xl border transition-all duration-200 cursor-pointer overflow-hidden p-3.5 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]',
                     isSelected
-                      ? 'bg-[#141414] border-[#4A4A4A] shadow-xs'
-                      : 'bg-[#0E0E0E] border-[#1F1F1F] hover:border-[#4A4A4A] hover:bg-[#141414]'
+                      ? 'bg-surface-raised border-border-hover shadow-xs'
+                      : 'bg-surface border-border hover:border-border-hover hover:bg-surface-raised'
                   )}
                 >
                   {/* Item Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="text-xs sm:text-sm font-medium text-[#FAFAFA] truncate">
+                        <span className="text-xs sm:text-sm font-medium text-text-primary truncate">
                           {item.title}
                         </span>
                         {item.tag && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#141414] border border-[#1F1F1F] text-[#A1A1A1]">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-raised border border-border text-text-secondary">
                             {item.tag}
                           </span>
                         )}
@@ -216,7 +227,7 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                         </span>
                       </div>
 
-                      <span className="text-[11px] font-mono text-[#6B6B6B] block">
+                      <span className="text-[11px] font-mono text-text-subtle block">
                         {item.timestamp}
                       </span>
                     </div>
@@ -226,7 +237,7 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                         <motion.div
                           animate={{ rotate: isExpanded ? 180 : 0 }}
                           transition={{ duration: 0.2 }}
-                          className="text-[#6B6B6B] group-hover:text-[#FAFAFA] p-1"
+                          className="text-text-subtle group-hover:text-text-primary p-1"
                         >
                           <ChevronDown className="w-4 h-4" />
                         </motion.div>
@@ -245,9 +256,9 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                         transition={motionTransitions.springGentle}
                         className="overflow-hidden"
                       >
-                        <div className="pt-3 mt-3 border-t border-[#1F1F1F] space-y-3">
+                        <div className="pt-3 mt-3 border-t border-border space-y-3">
                           {item.description && (
-                            <p className="text-xs text-[#A1A1A1] leading-relaxed">
+                            <p className="text-xs text-text-secondary leading-relaxed">
                               {item.description}
                             </p>
                           )}
@@ -258,12 +269,12 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                               {item.metrics.map((m, i) => (
                                 <div
                                   key={i}
-                                  className="p-2.5 rounded-lg bg-[#0E0E0E] border border-[#1F1F1F]"
+                                  className="p-2.5 rounded-lg bg-surface border border-border"
                                 >
-                                  <span className="text-[10px] font-mono text-[#6B6B6B] block uppercase">
+                                  <span className="text-[10px] font-mono text-text-subtle block uppercase">
                                     {m.label}
                                   </span>
-                                  <span className="text-xs font-mono font-medium text-[#FAFAFA]">
+                                  <span className="text-xs font-mono font-medium text-text-primary">
                                     {m.value}
                                   </span>
                                 </div>
@@ -272,13 +283,13 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                           )}
 
                           {/* Footer Meta: Commit + Author */}
-                          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] font-mono text-[#6B6B6B]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] font-mono text-text-subtle">
                             {item.author && (
                               <div className="flex items-center gap-1.5">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#6B6B6B]" />
-                                <span className="text-[#A1A1A1]">{item.author.name}</span>
+                                <span className="text-text-secondary">{item.author.name}</span>
                                 {item.author.role && (
-                                  <span className="text-[#6B6B6B]">({item.author.role})</span>
+                                  <span className="text-text-subtle">({item.author.role})</span>
                                 )}
                               </div>
                             )}
@@ -287,7 +298,7 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                               <button
                                 type="button"
                                 onClick={(e) => handleCopyHash(e, item.commitHash!)}
-                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#0E0E0E] hover:bg-[#141414] border border-[#1F1F1F] hover:border-[#4A4A4A] text-[#A1A1A1] hover:text-[#FAFAFA] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface hover:bg-surface-raised border border-border hover:border-border-hover text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
                                 title="Copy commit hash"
                               >
                                 <GitCommit className="w-3 h-3" />
@@ -295,7 +306,7 @@ export const InteractiveTimeline: React.FC<InteractiveTimelineProps> = ({
                                 {copiedHash === item.commitHash ? (
                                   <CheckCheck className="w-3 h-3 text-white" />
                                 ) : (
-                                  <Copy className="w-3 h-3 text-[#6B6B6B]" />
+                                  <Copy className="w-3 h-3 text-text-subtle" />
                                 )}
                               </button>
                             )}

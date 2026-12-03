@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Gallery"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/circular-orbit",
-  "installPromptHash": "11a571f0fc1071c72d4acc0086cc8993299d6995a7c6846613040fae9ef90e08",
+  "installPromptHash": "02bd1769c6d321f5c23a168ae8b632fce16a95df93c063382eb5f0228ef6f5a0",
   "features": [
     "Single shared rotation MotionValue drives every tile — no React state per frame",
     "True circular orbit: x and y use the same radius so tiles trace a perfect circle",

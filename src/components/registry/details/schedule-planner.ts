@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/schedule-planner",
-  "installPromptHash": "d88395a9141e24c30017148ad67758ba6547db9f7ecdedda7f4e8cdf699f99cd",
+  "installPromptHash": "d0f9baa55e17e95ccbbaddb2b498cf88bc23581bc24a95cfa9e4ac8d9620ea23",
   "features": [
     "Day, Week, and Month views with animated spring tab transitions",
     "Drag-and-drop event repositioning and bottom-edge duration resizing",

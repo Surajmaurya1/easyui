@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/story-card",
-  "installPromptHash": "7dd2278fa19b9c1436990e94ffa33d3ffc092336f5193bbdf680e71bc3ef8bfc",
+  "installPromptHash": "f1b3d417ed33414c37fda4f43550f40004a6f949d4d507bd0a7c122f6945ffe1",
   "features": [
     "Infinite loop carousel with continuous smooth transitions",
     "Responsive horizontal story card layout",

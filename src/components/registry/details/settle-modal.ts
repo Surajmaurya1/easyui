@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Light & Dark"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/settle-modal",
-  "installPromptHash": "09402b4ce8095167f90061f1d67bbccb2354b25b169b6fc357d7a15bbed3be2b",
+  "installPromptHash": "be5ad921b72da5355af5cfc494df799dcf481024b694d921b7587d95f57556cb",
   "features": [
     "Panel animates scale 0.94 -> 1.02 -> 1.0 with ease-soft curve for a tactile \"settle\"",
     "Inner content has its own layered scale-up (0.98 -> 1.0) for a nested feel",
@@ -104,9 +104,9 @@ const component: EasyComponentMeta = {
       "target": "lib/utils.ts"
     },
     {
-      "path": "src/lib/motion-tokens.ts",
+      "path": "src/lib/AccessibleDialog.tsx",
       "type": "registry:lib",
-      "target": "lib/motion-tokens.ts"
+      "target": "lib/AccessibleDialog.tsx"
     }
   ]
 };

@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/loader",
-  "installPromptHash": "c582c2da9a3ed2812622db642aa183f288e886f36637f9c2b8195879c5cb3177",
+  "installPromptHash": "8f0db3b5a820f0e73b155fa4d607bc1bc3fa818babab9df5ca00aff5d5eca282",
   "features": [
     "4 refined motion variants: rotating arc, breathing dots, sliding line, and expanding concentric rings",
     "Configurable dimensions and stroke colors with seamless dark mode support",

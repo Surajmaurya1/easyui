@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useMemo, useId } from 'react';
 import { Search, Sparkles, Layout, BookOpen, Terminal, CornerDownLeft, Cpu, GitPullRequest } from 'lucide-react';
 import { GithubIcon } from '../icons/GithubIcon';
 import { cn, copyToClipboard } from '../../lib/utils';
-import { motionTransitions } from '../../lib/motion-tokens';
 import { GITHUB_URL } from '../../lib/constants';
 import { CATALOG_INDEX } from '../registry/catalog-index';
+import { AccessibleDialog } from '../../lib/AccessibleDialog';
 
 export interface CommandItem {
   id: string;
@@ -31,6 +30,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
   onSelectComponent,
   onNavigateDocs,
 }) => {
+  const uid = useId();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -40,7 +40,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
       id: comp.id,
       title: comp.name,
       category: 'Components',
-      icon: comp.category === 'Motion' ? <Sparkles className="w-4 h-4 text-[#D4D4D4]" /> : <Layout className="w-4 h-4 text-[#D4D4D4]" />,
+      icon: comp.category === 'Motion' ? <Sparkles className="w-4 h-4 text-text-secondary" /> : <Layout className="w-4 h-4 text-text-secondary" />,
       shortcut: 'C',
       onSelect: () => {
         onSelectComponent?.(comp.id);
@@ -100,7 +100,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
         id: 'cli-add',
         title: 'Copy CLI Add Command',
         category: 'Actions',
-        icon: <Terminal className="w-4 h-4 text-[#A1A1A1]" />,
+        icon: <Terminal className="w-4 h-4 text-text-secondary" />,
         shortcut: '⌘C',
         onSelect: () => {
           copyToClipboard('npx shadcn@latest add Surajmaurya1/easyui/magnetic-button');
@@ -111,7 +111,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
         id: 'github-repo',
         title: 'View GitHub Repository',
         category: 'Navigation',
-        icon: <GithubIcon className="w-4 h-4 text-[#A1A1A1]" />,
+        icon: <GithubIcon className="w-4 h-4 text-text-secondary" />,
         shortcut: 'G',
         onSelect: () => {
           window.open(GITHUB_URL, '_blank', 'noopener,noreferrer');
@@ -160,54 +160,36 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
   }, [isOpen, filteredItems, selectedIndex, onClose]);
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:px-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
-        >
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-          />
-
-          {/* Palette Container */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -8 }}
-            transition={motionTransitions.springSnappy}
-            className="relative w-full max-w-xl rounded-xl border border-[#1F1F1F] bg-[#141414] shadow-[0_24px_60px_rgba(0,0,0,0.6)] overflow-hidden z-10"
-          >
+    <AccessibleDialog open={isOpen} onOpenChange={(nextOpen) => !nextOpen && onClose()} label="Command palette" popupId={`command-menu-${uid}`} positionClassName="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:px-6" backdropClassName="bg-black/60 backdrop-blur-sm" className="w-full max-w-xl rounded-xl border border-border bg-surface-raised shadow-[0_24px_60px_rgba(0,0,0,0.6)] overflow-hidden">
             {/* Search Input Bar */}
-            <div className="flex items-center px-4 py-3 border-b border-[#1F1F1F]">
-              <Search className="w-4 h-4 text-[#525252] mr-2.5 shrink-0" />
+            <div className="flex items-center px-4 py-3 border-b border-border">
+              <Search className="w-4 h-4 text-text-subtle mr-2.5 shrink-0" />
               <input
                 autoFocus
                 type="text"
+                role="combobox"
+                aria-label="Search commands"
+                aria-autocomplete="list"
+                aria-expanded={isOpen}
+                aria-controls={`command-list-${uid}`}
+                aria-activedescendant={filteredItems[selectedIndex] ? `command-option-${uid}-${filteredItems[selectedIndex].id}` : undefined}
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
                 placeholder="Type a command or search components, docs..."
-                className="w-full bg-transparent text-[16px] text-[#FAFAFA] placeholder-[#6B6B6B] focus:outline-none"
+                className="w-full bg-transparent text-[16px] text-text-primary placeholder-[#6B6B6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]"
               />
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#0E0E0E] border border-[#1F1F1F] text-[#6B6B6B]">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface border border-border text-text-subtle">
                 ESC
               </span>
             </div>
 
             {/* Results List */}
-            <div className="max-h-80 overflow-y-auto p-1.5" role="listbox">
+            <div id={`command-list-${uid}`} className="max-h-80 overflow-y-auto p-1.5" role="listbox" aria-label="Command results">
               {filteredItems.length === 0 ? (
-                <div className="py-8 text-center text-xs text-[#6B6B6B]">
+                <div className="py-8 text-center text-xs text-text-subtle">
                   No commands or documentation matching "{query}"
                 </div>
               ) : (
@@ -217,21 +199,23 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
                     return (
                       <button
                         key={item.id}
+                        id={`command-option-${uid}-${item.id}`}
                         onClick={item.onSelect}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         role="option"
+                        tabIndex={-1}
                         aria-selected={isSelected}
                         className={cn(
                           'flex w-full items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left',
                           isSelected
-                            ? 'bg-[#1F1F1F] text-[#FAFAFA]'
-                            : 'text-[#A1A1A1] hover:bg-[#0E0E0E]'
+                            ? 'bg-surface-hover text-text-primary'
+                            : 'text-text-secondary hover:bg-surface'
                         )}
                       >
                         <div className="flex items-center gap-2.5">
                           {item.icon}
                           <span className="font-normal">{item.title}</span>
-                          <span className="text-[10px] text-[#555555] ml-1">
+                          <span className="text-[10px] text-text-subtle ml-1">
                             {item.category}
                           </span>
                         </div>
@@ -240,7 +224,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
                             <CornerDownLeft className="w-3 h-3 text-white" />
                           )}
                           {item.shortcut && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#141414] border border-[#1F1F1F] text-[#606060]">
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-raised border border-border text-[#606060]">
                               {item.shortcut}
                             </span>
                           )}
@@ -253,20 +237,17 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
             </div>
 
             {/* Footer status */}
-            <div className="flex items-center justify-between px-4 py-2 bg-[#141414] border-t border-[#1F1F1F] text-[11px] text-[#6B6B6B]">
+            <div className="flex items-center justify-between px-4 py-2 bg-surface-raised border-t border-border text-[11px] text-text-subtle">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
-                  <span className="font-mono bg-[#0E0E0E] border border-[#1F1F1F] px-1 rounded text-[10px] text-[#A1A1A1]">↑↓</span> navigate
+                  <span className="font-mono bg-surface border border-border px-1 rounded text-[10px] text-text-secondary">↑↓</span> navigate
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="font-mono bg-[#0E0E0E] border border-[#1F1F1F] px-1 rounded text-[10px] text-[#A1A1A1]">↵</span> select
+                  <span className="font-mono bg-surface border border-border px-1 rounded text-[10px] text-text-secondary">↵</span> select
                 </span>
               </div>
-              <span className="text-[#6B6B6B]">EasyUI</span>
+              <span className="text-text-subtle">EasyUI</span>
             </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    </AccessibleDialog>
   );
 };

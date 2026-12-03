@@ -210,23 +210,24 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
       role="region"
       aria-label="Activity and telemetry event feed"
       className={cn(
-        'w-full rounded-xl border border-[#1F1F1F] bg-[#0E0E0E] p-3.5 sm:p-5 text-[#FAFAFA]',
+        'w-full rounded-xl border border-border bg-surface p-3.5 sm:p-5 text-text-primary',
         className
       )}
       {...props}
     >
       {/* Feed Top Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#1F1F1F]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-border">
         <div className="flex items-center gap-2">
           {enableSearch && (
             <div className="relative flex-1 sm:w-56">
-              <Search className="w-3.5 h-3.5 text-[#6B6B6B] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-text-subtle absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
+                aria-label="Search activity events"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search audit trace..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[#141414] border border-[#1F1F1F] text-[#FAFAFA] placeholder-[#6B6B6B] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-surface-raised border border-border text-text-primary placeholder-[#6B6B6B] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
               />
             </div>
           )}
@@ -241,13 +242,13 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
               'inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer',
               isLiveStreaming
                 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                : 'bg-[#141414] border-[#1F1F1F] text-[#6B6B6B] hover:text-white'
+                : 'bg-surface-raised border-border text-text-subtle hover:text-white'
             )}
           >
             <Radio
               className={cn(
                 'w-3.5 h-3.5',
-                isLiveStreaming ? 'animate-pulse text-emerald-400' : 'text-[#6B6B6B]'
+                isLiveStreaming ? 'animate-pulse text-emerald-400' : 'text-text-subtle'
               )}
             />
             <span>{isLiveStreaming ? 'Live Stream Active' : 'Start Live Stream'}</span>
@@ -266,8 +267,8 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
               className={cn(
                 'inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap',
                 selectedType === cat.id
-                  ? 'bg-[#141414] text-white border border-[#1F1F1F]'
-                  : 'bg-[#0E0E0E] text-[#6B6B6B] border border-[#1F1F1F] hover:text-[#A1A1A1] hover:bg-[#141414]'
+                  ? 'bg-surface-raised text-white border border-border'
+                  : 'bg-surface text-text-subtle border border-border hover:text-text-secondary hover:bg-surface-raised'
               )}
             >
               <span>{cat.label}</span>
@@ -280,7 +281,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
       {/* Events List with Framer Motion Layout & Entry Animations */}
       <div className="space-y-2.5 max-h-[280px] sm:max-h-[320px] overflow-y-auto pr-1">
         {filteredEvents.length === 0 ? (
-          <div className="py-12 text-center text-xs text-[#6B6B6B] rounded-xl border border-[#1F1F1F] bg-[#141414]">
+          <div className="py-12 text-center text-xs text-text-subtle rounded-xl border border-border bg-surface-raised">
             No activity events recorded matching filters.
           </div>
         ) : (
@@ -296,13 +297,13 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={motionTransitions.springSnappy}
-                  className="rounded-xl border border-[#1F1F1F] bg-[#141414] hover:border-[#4A4A4A] transition-all overflow-hidden p-3.5"
+                  className="rounded-xl border border-border bg-surface-raised hover:border-border-hover transition-all overflow-hidden p-3.5"
                 >
                   {/* Event Main Row */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
                       {/* Icon Circle */}
-                      <div className="w-8 h-8 rounded-lg bg-[#0E0E0E] border border-[#1F1F1F] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center shrink-0 mt-0.5">
                         {getTypeIcon(ev.type)}
                       </div>
 
@@ -320,12 +321,12 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                         </div>
 
                         {ev.description && (
-                          <p className="text-[11px] text-[#A1A1A1] line-clamp-1 mb-1.5">
+                          <p className="text-[11px] text-text-secondary line-clamp-1 mb-1.5">
                             {ev.description}
                           </p>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#6B6B6B]">
+                        <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-text-subtle">
                           <span>{ev.timestamp}</span>
                           {ev.duration && (
                             <>
@@ -336,7 +337,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                           {ev.actor && (
                             <>
                               <span>•</span>
-                              <span className="text-[#A1A1A1]">{ev.actor.name}</span>
+                              <span className="text-text-secondary">{ev.actor.name}</span>
                             </>
                           )}
                         </div>
@@ -349,14 +350,14 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                         <button
                           type="button"
                           onClick={(e) => handleCopyTrace(e, ev.traceId!)}
-                          className="px-2 py-1 rounded bg-[#0E0E0E] hover:bg-[#171717] border border-[#1F1F1F] text-[10px] font-mono text-[#A1A1A1] hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2 py-1 rounded bg-surface hover:bg-[#171717] border border-border text-[10px] font-mono text-text-secondary hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1"
                           title="Copy Trace ID"
                         >
                           <span>{ev.traceId}</span>
                           {copiedTraceId === ev.traceId ? (
                             <Check className="w-3 h-3 text-white" />
                           ) : (
-                            <Copy className="w-3 h-3 text-[#6B6B6B]" />
+                            <Copy className="w-3 h-3 text-text-subtle" />
                           )}
                         </button>
                       )}
@@ -365,7 +366,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                         <button
                           type="button"
                           onClick={() => onEventReplay(ev)}
-                          className="p-1.5 rounded-lg text-[#6B6B6B] hover:text-white hover:bg-[#0E0E0E] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-text-subtle hover:text-white hover:bg-surface transition-colors cursor-pointer"
                           title="Replay event"
                         >
                           <RotateCw className="w-3.5 h-3.5" />
@@ -376,7 +377,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                         <button
                           type="button"
                           onClick={() => togglePayload(ev.id)}
-                          className="p-1 rounded-lg text-[#6B6B6B] hover:text-white hover:bg-[#0E0E0E] transition-colors cursor-pointer"
+                          className="p-1 rounded-lg text-text-subtle hover:text-white hover:bg-surface transition-colors cursor-pointer"
                           title="Toggle JSON payload"
                         >
                           <motion.div
@@ -400,21 +401,21 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                         transition={motionTransitions.springGentle}
                         className="overflow-hidden"
                       >
-                        <div className="mt-3 pt-3 border-t border-[#1F1F1F]">
-                          <div className="flex items-center justify-between mb-1 text-[10px] font-mono text-[#6B6B6B]">
+                        <div className="mt-3 pt-3 border-t border-border">
+                          <div className="flex items-center justify-between mb-1 text-[10px] font-mono text-text-subtle">
                             <span>PAYLOAD SNAPSHOT (JSON)</span>
                             <button
                               type="button"
                               onClick={(e) =>
                                 handleCopyTrace(e, JSON.stringify(ev.payload, null, 2))
                               }
-                              className="text-[#A1A1A1] hover:text-white flex items-center gap-1 cursor-pointer"
+                              className="text-text-secondary hover:text-white flex items-center gap-1 cursor-pointer"
                             >
                               <Copy className="w-3 h-3" />
                               <span>Copy JSON</span>
                             </button>
                           </div>
-                          <pre className="p-3 rounded-lg bg-[#050505] border border-[#1F1F1F] font-mono text-[11px] text-[#A1A1A1] overflow-x-auto leading-relaxed">
+                          <pre className="p-3 rounded-lg bg-background border border-border font-mono text-[11px] text-text-secondary overflow-x-auto leading-relaxed">
                             <code>{JSON.stringify(ev.payload, null, 2)}</code>
                           </pre>
                         </div>

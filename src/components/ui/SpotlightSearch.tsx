@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { motionTransitions } from '../../lib/motion-tokens';
 import { GITHUB_URL } from '../../lib/constants';
 import { CATALOG_INDEX } from '../registry/catalog-index';
+import { AccessibleDialog } from '../../lib/AccessibleDialog';
 
 export interface SpotlightSearchItem {
   id: string;
@@ -228,62 +229,48 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 font-sans select-none">
-          {/* Calm backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            onClick={handleClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-          />
-
+    <AccessibleDialog open={isOpen} onOpenChange={(nextOpen) => !nextOpen && handleClose()} label="Spotlight Search" popupId="spotlight-search-dialog" positionClassName="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 font-sans select-none" backdropClassName="bg-black/60 backdrop-blur-sm" className={cn('w-full max-w-lg rounded-2xl border border-border bg-surface-raised shadow-elevated overflow-hidden', className)}>
           {/* Ultra-minimal Spotlight Container */}
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Spotlight Search"
-            initial={{ opacity: 0, scale: 0.98, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: -6 }}
-            transition={motionTransitions.springSnappy}
-            className={cn(
-              'relative w-full max-w-lg rounded-2xl border border-border bg-surface-raised shadow-elevated overflow-hidden z-10',
-              className
-            )}
-          >
+          <div>
             {/* Top Search Input Bar with ESC */}
             <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
               <Search className="w-4 h-4 text-text-subtle shrink-0" />
               <input
                 ref={inputRef}
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded={isOpen}
+                aria-controls={`spotlight-list-${uniqueId}`}
+                aria-activedescendant={filteredItems[selectedIndex] ? `spotlight-option-${uniqueId}-${filteredItems[selectedIndex].id}` : undefined}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder={placeholder}
-                className="flex-1 bg-transparent text-[16px] text-text-primary placeholder-text-muted focus:outline-none"
+                className="flex-1 bg-transparent text-[16px] text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]"
                 aria-label="Search"
               />
-              <kbd
+              <button type="button"
                 onClick={handleClose}
-                className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-text-muted bg-surface border border-border rounded cursor-pointer hover:text-text-primary transition-colors shrink-0"
+                aria-label="Close search"
+                className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-text-muted bg-surface border border-border rounded hover:text-text-primary transition-colors shrink-0 focus-ring"
               >
                 ESC
-              </kbd>
+              </button>
             </div>
 
             {/* Search Results List (Clean Names Only) */}
-            <div className="max-h-[340px] overflow-y-auto p-1.5 space-y-0.5">
+            <div id={`spotlight-list-${uniqueId}`} role="listbox" aria-label="Search results" className="max-h-[340px] overflow-y-auto p-1.5 space-y-0.5">
               {filteredItems.length > 0 ? (
                 filteredItems.map((item, index) => {
                   const isSelected = index === selectedIndex;
 
                   return (
-                    <div
+                    <button type="button"
                       key={item.id}
+                      id={`spotlight-option-${uniqueId}-${item.id}`}
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={isSelected}
                       onClick={() => {
                         item.action?.();
                         onSelect?.(item);
@@ -291,7 +278,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
                       }}
                       onMouseEnter={() => setSelectedIndex(index)}
                       className={cn(
-                        'relative flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors text-sm',
+                        'relative w-full text-left flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]',
                         isSelected ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
                       )}
                     >
@@ -307,7 +294,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
                       <span className="relative z-10 font-medium truncate">
                         {item.title}
                       </span>
-                    </div>
+                    </button>
                   );
                 })
               ) : (
@@ -316,9 +303,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
                 </div>
               )}
             </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+          </div>
+    </AccessibleDialog>
   );
 };

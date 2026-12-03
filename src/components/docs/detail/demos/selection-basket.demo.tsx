@@ -28,14 +28,14 @@ export const SelectionBasketShowcase: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full max-w-xl mx-auto min-h-[340px] pb-16 p-4 rounded-2xl border border-[#1F1F1F] bg-[#0E0E0E] flex flex-col justify-between select-none shadow-md">
+    <div className="relative w-full max-w-xl mx-auto min-h-[340px] pb-16 p-4 rounded-2xl border border-border bg-surface flex flex-col justify-between select-none shadow-md">
       <div className="space-y-3">
-        <div className="flex items-center justify-between px-1 text-xs text-[#6B6B6B] font-mono">
+        <div className="flex items-center justify-between px-1 text-xs text-text-subtle font-mono">
           <span>Select items to trigger bottom toolbar</span>
           <button
             type="button"
             onClick={handleSelectAll}
-            className="text-[11px] text-[#A1A1A1] hover:text-white transition-colors underline underline-offset-2 cursor-pointer"
+            className="text-[11px] text-text-secondary hover:text-white transition-colors underline underline-offset-2 cursor-pointer"
           >
             {selectedIds.length === items.length ? 'Deselect All' : 'Select All'}
           </button>
@@ -51,8 +51,8 @@ export const SelectionBasketShowcase: React.FC = () => {
                 className={cn(
                   'flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer',
                   isChecked
-                    ? 'bg-[#141414] border-[#4A4A4A] text-white shadow-xs'
-                    : 'bg-[#0E0E0E] border-[#1F1F1F] text-[#A1A1A1] hover:bg-[#141414] hover:text-[#FAFAFA]'
+                    ? 'bg-surface-raised border-border-hover text-white shadow-xs'
+                    : 'bg-surface border-border text-text-secondary hover:bg-surface-raised hover:text-text-primary'
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -61,14 +61,14 @@ export const SelectionBasketShowcase: React.FC = () => {
                       'w-4 h-4 rounded border flex items-center justify-center transition-colors',
                       isChecked
                         ? 'bg-[#FAFAFA] border-[#FAFAFA] text-[#050505]'
-                        : 'border-[#1F1F1F] bg-[#141414]'
+                        : 'border-border bg-surface-raised'
                     )}
                   >
                     {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
                   <span className="text-xs font-mono">{item.name}</span>
                 </div>
-                <div className="flex items-center gap-2 text-[10px] font-mono text-[#6B6B6B]">
+                <div className="flex items-center gap-2 text-[10px] font-mono text-text-subtle">
                   <span>{item.type}</span>
                   <span>·</span>
                   <span>{item.size}</span>

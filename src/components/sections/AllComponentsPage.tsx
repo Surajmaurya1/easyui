@@ -180,10 +180,11 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
               <Search className="w-3.5 h-3.5 text-text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
+                aria-label="Search components"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search..."
-                className="w-full pl-9 pr-3 py-2 text-[14px] rounded-lg bg-surface border border-border focus:border-text-subtle text-text-primary placeholder-text-muted focus:outline-none transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-[14px] rounded-lg bg-surface border border-border focus:border-text-subtle text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] transition-colors"
               />
             </div>
           </div>

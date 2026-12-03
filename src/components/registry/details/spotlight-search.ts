@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Overlays"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/spotlight-search",
-  "installPromptHash": "2cb9567146bfe184911170c8eb2059f1f694c54bb1cf7458890fb489ca99767b",
+  "installPromptHash": "bddcad7cdf87a3c79485fbcd66f179d9fe273ba313264048f7009cb364839614",
   "features": [
     "Global keyboard listener for ⌘K / Ctrl+K and Escape dismissal",
     "Animated active highlight tracking item selection with layoutId spring physics",
@@ -86,6 +86,11 @@ const component: EasyComponentMeta = {
       "path": "src/lib/constants.ts",
       "type": "registry:lib",
       "target": "lib/constants.ts"
+    },
+    {
+      "path": "src/lib/AccessibleDialog.tsx",
+      "type": "registry:lib",
+      "target": "lib/AccessibleDialog.tsx"
     }
   ]
 };

@@ -100,7 +100,7 @@ export const SmallFloatingDock: React.FC<SmallFloatingDockProps> = ({
             setActiveTooltip(null);
           }}
           className={cn(
-            'fixed z-50 flex items-center rounded-full bg-[#0E0E0E]/90 backdrop-blur-xl border border-[#1F1F1F] shadow-[0_12px_40px_rgba(0,0,0,0.6)]',
+            'fixed z-50 flex items-center rounded-full bg-surface/90 backdrop-blur-xl border border-border shadow-[0_12px_40px_rgba(0,0,0,0.6)]',
             sizeClasses[size],
             positionClasses[position],
             className
@@ -129,7 +129,7 @@ export const SmallFloatingDock: React.FC<SmallFloatingDockProps> = ({
                     item.disabled && 'opacity-40 cursor-not-allowed',
                     isActive
                       ? 'bg-[#FAFAFA] text-[#050505] font-semibold shadow-xs'
-                      : 'bg-[#141414] text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#0E0E0E] border border-[#1F1F1F]'
+                      : 'bg-surface-raised text-text-secondary hover:text-text-primary hover:bg-surface border border-border'
                   )}
                 >
                   <span className="w-4 h-4 flex items-center justify-center shrink-0">
@@ -159,7 +159,7 @@ export const SmallFloatingDock: React.FC<SmallFloatingDockProps> = ({
                     animate={{ opacity: 1, y: -36, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.9 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute left-1/2 -translate-x-1/2 px-2 py-1 rounded-md bg-[#141414] border border-[#1F1F1F] text-[10px] font-medium text-[#FAFAFA] shadow-md pointer-events-none whitespace-nowrap z-20"
+                    className="absolute left-1/2 -translate-x-1/2 px-2 py-1 rounded-md bg-surface-raised border border-border text-[10px] font-medium text-text-primary shadow-md pointer-events-none whitespace-nowrap z-20"
                   >
                     {item.label}
                   </motion.div>

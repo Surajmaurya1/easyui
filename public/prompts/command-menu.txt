@@ -18,7 +18,7 @@ Compare the project with requirements declared by the component. The available m
 
 npx shadcn@latest add Surajmaurya1/easyui/command-menu
 
-Dependencies (install only those missing): framer-motion, lucide-react.
+Dependencies (install only those missing): lucide-react.
 
 ## Usage
 

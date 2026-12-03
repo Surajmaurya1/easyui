@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Lightweight"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/orbital-loading-ring",
-  "installPromptHash": "21cf834b1229289fb57f0fbc493e47cfbe666395b924c92c423d7fc42304123b",
+  "installPromptHash": "ec16a79ff6dd099effe4263608d40fedda910dfca580480a1cc9cbd5684dd8e6",
   "features": [
     "Two coordinated orbital rhythms with a subtle center pulse",
     "Size, speed, and density variants",

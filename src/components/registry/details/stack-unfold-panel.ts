@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/stack-unfold-panel",
-  "installPromptHash": "569a59b23f3e05658343204209b44b1c2d0b81df4ad77eed352036a8d64569bc",
+  "installPromptHash": "6d63f09b496e470208d550448b8860b7f7836ba6d048db1c561a9dc143b8730f",
   "features": [
     "Progressive vertical expansion with GPU-accelerated height calculation",
     "Automatic single-card accordion mode or multi-card unfolding",

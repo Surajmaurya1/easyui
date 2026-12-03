@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Touch & Pointer"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/pull-to-refresh",
-  "installPromptHash": "13c405fa514f5dd3e662fcaa9cd97ff28319b0dd0b1a73da6d766d02974fadb9",
+  "installPromptHash": "46ad67f9a985eec270f151807fe3d733e0514d64f97aad7f8cfe72c56106cecd",
   "features": [
     "Seamless Light and Dark mode theming with tuned contrast and crisp aesthetics",
     "Physical logarithmic spring resistance matching iOS and native touch physics",

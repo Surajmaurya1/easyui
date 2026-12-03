@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/index.css'
 import App from './App.tsx'
@@ -47,12 +48,14 @@ const rootElement = document.getElementById('root')!
 
 const appElement = (
   <StrictMode>
-    <ErrorBoundary>
-      <ThemeProvider initialTheme="dark">
-        <TracwellAnalytics />
-        <App />
-      </ThemeProvider>
-    </ErrorBoundary>
+    <MotionConfig reducedMotion="user">
+      <ErrorBoundary>
+        <ThemeProvider initialTheme="dark">
+          <TracwellAnalytics />
+          <App />
+        </ThemeProvider>
+      </ErrorBoundary>
+    </MotionConfig>
   </StrictMode>
 )
 

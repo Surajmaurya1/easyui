@@ -25,7 +25,7 @@ return (
             ]}
             activeId="1"
           />
-          <p className="text-xs text-[#6B6B6B]">Hover icons to test magnification curve</p>
+          <p className="text-xs text-text-subtle">Hover icons to test magnification curve</p>
         </div>
       );
 }

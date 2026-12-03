@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/liquid-toggle",
-  "installPromptHash": "beb1e8eb089131b050a809d78764dc42fe41c1dd5a03a3b91c2ef4588652beab",
+  "installPromptHash": "33fac9359b82728633a267f759b50afd083908a1c04b837d34950a20176e38d6",
   "features": [
     "Internal blob shape continuously morphs between states",
     "Transient stretch pulse along the travel axis when toggling",

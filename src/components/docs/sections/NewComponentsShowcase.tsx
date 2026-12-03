@@ -977,7 +977,7 @@ export const DotShaderLiveShowcase: React.FC = () => {
               onChange={(e) => setSpacing(Number(e.target.value))}
               className="w-16 sm:w-20 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-5">{spacing}</span>
+            <span className="font-mono text-[11px] text-text-primary w-5">{spacing}</span>
           </label>
 
           <label className="flex items-center gap-1.5 text-[11px] sm:text-xs">
@@ -990,13 +990,13 @@ export const DotShaderLiveShowcase: React.FC = () => {
               onChange={(e) => setCursorRadius(Number(e.target.value))}
               className="w-16 sm:w-20 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-6">{cursorRadius}</span>
+            <span className="font-mono text-[11px] text-text-primary w-6">{cursorRadius}</span>
           </label>
         </div>
       </div>
 
       {/* Live Interactive Canvas */}
-      <div className="relative w-full h-[380px] rounded-2xl overflow-hidden border border-[#363636] bg-[#151515] shadow-2xl">
+      <div className="relative w-full h-[380px] rounded-2xl overflow-hidden border border-[#363636] bg-background shadow-2xl">
         <DotShader
           dotColor="rgba(255, 255, 255, 0.14)"
           accentColor={accentColor}
@@ -1011,7 +1011,7 @@ export const DotShaderLiveShowcase: React.FC = () => {
             <span className="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-md border border-[#363636] bg-[#242424]/90 text-[#A3A3A3] mb-3 backdrop-blur-md shadow-sm">
               Point Primitive Dot Matrix
             </span>
-            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F5F5]">
+            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary">
               Interactive Dot Shader
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-[#A3A3A3] max-w-md">
@@ -1110,7 +1110,7 @@ export const GlitchTextLiveShowcase: React.FC = () => {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type text to animate..."
-          className="flex-1 px-3 py-2 rounded-xl bg-[#202020] border border-[#363636] text-xs sm:text-sm text-[#F5F5F5] placeholder:text-[#737373] focus:outline-none focus:ring-1 focus:ring-white"
+          className="flex-1 px-3 py-2 rounded-xl bg-[#202020] border border-[#363636] text-xs sm:text-sm text-text-primary placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:ring-1 focus:ring-white"
         />
         <button
           type="button"
@@ -1123,7 +1123,7 @@ export const GlitchTextLiveShowcase: React.FC = () => {
       </div>
 
       {/* Live Showcase Box */}
-      <div className="relative w-full min-h-[260px] sm:min-h-[280px] rounded-2xl overflow-hidden border border-[#363636] bg-[#151515] flex flex-col items-center justify-center p-4 sm:p-8 text-center select-none shadow-2xl">
+      <div className="relative w-full min-h-[260px] sm:min-h-[280px] rounded-2xl overflow-hidden border border-[#363636] bg-background flex flex-col items-center justify-center p-4 sm:p-8 text-center select-none shadow-2xl">
         <div className="relative z-10 flex flex-col items-center gap-3 sm:gap-4 max-w-full overflow-hidden">
           <GlitchText
             key={`${key}-${variant}-${trigger}-${intensity}`}
@@ -1134,16 +1134,16 @@ export const GlitchTextLiveShowcase: React.FC = () => {
             intensity={intensity}
             color1="#FFFFFF"
             color2="#737373"
-            className="text-2xl sm:text-5xl font-black tracking-widest text-[#F5F5F5] font-mono break-all"
+            className="text-2xl sm:text-5xl font-black tracking-widest text-text-primary font-mono break-all"
           />
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-[#A3A3A3]">
-            <span className="px-2 py-0.5 rounded bg-[#202020] border border-[#363636] text-[#F5F5F5]">
+            <span className="px-2 py-0.5 rounded bg-[#202020] border border-[#363636] text-text-primary">
               variant: {variant}
             </span>
-            <span className="px-2 py-0.5 rounded bg-[#202020] border border-[#363636] text-[#F5F5F5]">
+            <span className="px-2 py-0.5 rounded bg-[#202020] border border-[#363636] text-text-primary">
               trigger: {trigger}
             </span>
-            <span className="px-2 py-0.5 rounded bg-[#202020] border border-[#363636] text-[#F5F5F5]">
+            <span className="px-2 py-0.5 rounded bg-[#202020] border border-[#363636] text-text-primary">
               intensity: {intensity}
             </span>
           </div>
@@ -1196,7 +1196,7 @@ export const MeteorsLiveShowcase: React.FC = () => {
                 className={cn(
                   'px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-medium border whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shrink-0',
                   colorPreset === preset.head
-                    ? 'border-white bg-[#242424] text-[#F5F5F5] shadow-sm'
+                    ? 'border-white bg-[#242424] text-text-primary shadow-sm'
                     : 'border-[#363636] text-[#A3A3A3] hover:text-white'
                 )}
               >
@@ -1218,7 +1218,7 @@ export const MeteorsLiveShowcase: React.FC = () => {
               onChange={(e) => setMeteorCount(Number(e.target.value))}
               className="w-16 sm:w-20 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-5">{meteorCount}</span>
+            <span className="font-mono text-[11px] text-text-primary w-5">{meteorCount}</span>
           </label>
         </div>
       </div>
@@ -1240,7 +1240,7 @@ export const MeteorsLiveShowcase: React.FC = () => {
             <span className="h-2 w-2 rounded-full animate-ping bg-[#E5E5E5]" />
           </div>
           <div className="relative z-10 mt-6">
-            <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5] tracking-tight">Meteor Stream Engine</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight">Meteor Stream Engine</h3>
             <p className="text-xs sm:text-sm text-[#A3A3A3] mt-2">
               Hardware-accelerated CSS keyframe streaks streaming seamlessly across cards and hero containers.
             </p>
@@ -1257,7 +1257,7 @@ export const MeteorsLiveShowcase: React.FC = () => {
           />
           <div className="relative z-10">
             <span className="text-xs font-mono text-[#737373] uppercase tracking-wider">Card Micro-Motion</span>
-            <h4 className="text-lg sm:text-xl font-bold text-[#F5F5F5] mt-1">Zero JavaScript Runtime</h4>
+            <h4 className="text-lg sm:text-xl font-bold text-text-primary mt-1">Zero JavaScript Runtime</h4>
             <p className="text-xs text-[#A3A3A3] mt-2">
               Pure CSS keyframe transforms with randomized distribution and automatic prefers-reduced-motion support.
             </p>
@@ -1352,13 +1352,13 @@ export const RainbowButtonLiveShowcase: React.FC = () => {
               onChange={(e) => setSpeed(Number(e.target.value))}
               className="w-14 sm:w-16 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-4">{speed}s</span>
+            <span className="font-mono text-[11px] text-text-primary w-4">{speed}s</span>
           </label>
         </div>
       </div>
 
       {/* Live Interactive Button Showcase */}
-      <div className="relative w-full min-h-[260px] sm:min-h-[280px] rounded-2xl overflow-hidden border border-[#363636] bg-[#151515] flex flex-col items-center justify-center p-6 sm:p-8 gap-6 shadow-2xl select-none">
+      <div className="relative w-full min-h-[260px] sm:min-h-[280px] rounded-2xl overflow-hidden border border-[#363636] bg-background flex flex-col items-center justify-center p-6 sm:p-8 gap-6 shadow-2xl select-none">
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <RainbowButton
             variant={variant}
@@ -1384,7 +1384,7 @@ export const RainbowButtonLiveShowcase: React.FC = () => {
         </div>
 
         {clickCount > 0 && (
-          <span className="text-xs font-mono text-[#F5F5F5] bg-[#242424] border border-[#363636] px-3 py-1 rounded-full">
+          <span className="text-xs font-mono text-text-primary bg-[#242424] border border-[#363636] px-3 py-1 rounded-full">
             Clicked {clickCount} {clickCount === 1 ? 'time' : 'times'}
           </span>
         )}
@@ -1422,7 +1422,7 @@ export const ScrollVelocityTextLiveShowcase: React.FC = () => {
           <button
             type="button"
             onClick={scrollDown}
-            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#242424] border border-[#363636] text-[#F5F5F5] hover:bg-[#2C2C2C] transition-colors cursor-pointer flex items-center gap-1.5 font-medium text-[11px] sm:text-xs"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#242424] border border-[#363636] text-text-primary hover:bg-[#2C2C2C] transition-colors cursor-pointer flex items-center gap-1.5 font-medium text-[11px] sm:text-xs"
           >
             <MoveDown className="w-3.5 h-3.5 text-white" />
             <span>Scroll Down</span>
@@ -1430,7 +1430,7 @@ export const ScrollVelocityTextLiveShowcase: React.FC = () => {
           <button
             type="button"
             onClick={scrollUp}
-            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#242424] border border-[#363636] text-[#F5F5F5] hover:bg-[#2C2C2C] transition-colors cursor-pointer flex items-center gap-1.5 font-medium text-[11px] sm:text-xs"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#242424] border border-[#363636] text-text-primary hover:bg-[#2C2C2C] transition-colors cursor-pointer flex items-center gap-1.5 font-medium text-[11px] sm:text-xs"
           >
             <MoveUp className="w-3.5 h-3.5 text-white" />
             <span>Scroll Up</span>
@@ -1457,7 +1457,7 @@ export const ScrollVelocityTextLiveShowcase: React.FC = () => {
               onChange={(e) => setIntensity(Number(e.target.value))}
               className="w-16 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-6">{intensity}x</span>
+            <span className="font-mono text-[11px] text-text-primary w-6">{intensity}x</span>
           </label>
         </div>
       </div>
@@ -1465,7 +1465,7 @@ export const ScrollVelocityTextLiveShowcase: React.FC = () => {
       {/* Scoped Scroll Area */}
       <div
         ref={containerRef}
-        className="relative w-full h-[340px] sm:h-[380px] overflow-y-auto rounded-2xl border border-[#363636] bg-[#151515] p-4 sm:p-6 shadow-2xl select-none scrollbar-thin scrollbar-thumb-zinc-800"
+        className="relative w-full h-[340px] sm:h-[380px] overflow-y-auto rounded-2xl border border-[#363636] bg-background p-4 sm:p-6 shadow-2xl select-none scrollbar-thin scrollbar-thumb-zinc-800"
       >
         <div className="min-h-[900px] flex flex-col items-center justify-between py-8 sm:py-12 text-center">
           <div className="sticky top-2 sm:top-4 z-20 px-2.5 sm:px-3 py-1 rounded-md bg-[#202020] border border-[#363636] text-[10px] sm:text-[11px] font-mono text-[#A3A3A3] backdrop-blur max-w-full">
@@ -1483,7 +1483,7 @@ export const ScrollVelocityTextLiveShowcase: React.FC = () => {
               maxLetterSpacing={0.6}
               maxScale={1.4}
               fadeStart={0.6}
-              className="text-2xl sm:text-6xl font-black tracking-tight text-[#F5F5F5] uppercase text-center font-mono"
+              className="text-2xl sm:text-6xl font-black tracking-tight text-text-primary uppercase text-center font-mono"
             />
             <p className="text-xs sm:text-sm text-[#A3A3A3] max-w-sm px-2">
               Direction-aware letter-spacing expanding on downward momentum with zero per-frame React re-renders.
@@ -1562,13 +1562,13 @@ export const ShootingStarsLiveShowcase: React.FC = () => {
               onChange={(e) => setStarCount(Number(e.target.value))}
               className="w-16 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-6">{starCount}</span>
+            <span className="font-mono text-[11px] text-text-primary w-6">{starCount}</span>
           </label>
         </div>
       </div>
 
       {/* Live Cosmos Canvas */}
-      <div className="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-[#363636] bg-[#151515] shadow-2xl select-none">
+      <div className="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-[#363636] bg-background shadow-2xl select-none">
         <ShootingStars
           background="#151515"
           starCount={starCount}
@@ -1585,7 +1585,7 @@ export const ShootingStarsLiveShowcase: React.FC = () => {
             <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#A3A3A3] bg-[#242424]/90 border border-[#363636] px-2.5 sm:px-3 py-1 rounded-md mb-2 sm:mb-3 backdrop-blur-md shadow-sm">
               Celestial Shooting Stars
             </span>
-            <h2 className="text-2xl sm:text-5xl font-extrabold text-[#F5F5F5] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
               Shooting Stars Canvas
             </h2>
             <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#A3A3A3] max-w-md">
@@ -1669,13 +1669,13 @@ export const SparklesCoreLiveShowcase: React.FC = () => {
               onChange={(e) => setDensity(Number(e.target.value))}
               className="w-16 accent-white cursor-pointer"
             />
-            <span className="font-mono text-[11px] text-[#F5F5F5] w-6">{density}</span>
+            <span className="font-mono text-[11px] text-text-primary w-6">{density}</span>
           </label>
         </div>
       </div>
 
       {/* Live Sparkles Canvas Box */}
-      <div className="relative w-full h-[340px] sm:h-[380px] rounded-2xl overflow-hidden border border-[#363636] bg-[#151515] flex items-center justify-center shadow-2xl select-none">
+      <div className="relative w-full h-[340px] sm:h-[380px] rounded-2xl overflow-hidden border border-[#363636] bg-background flex items-center justify-center shadow-2xl select-none">
         <SparklesCore
           background="#151515"
           minSize={0.6}
@@ -1691,7 +1691,7 @@ export const SparklesCoreLiveShowcase: React.FC = () => {
             <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#A3A3A3] bg-[#242424]/90 border border-[#363636] px-2.5 sm:px-3 py-1 rounded-md mb-2 sm:mb-3 backdrop-blur-md shadow-sm">
               Particle Sparkles Engine
             </span>
-            <h2 className="text-2xl sm:text-5xl font-bold text-[#F5F5F5] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl font-bold text-text-primary tracking-tight">
               Sparkles Core
             </h2>
             <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#A3A3A3] max-w-sm">
@@ -1721,12 +1721,12 @@ export const StickyPagesLiveShowcase: React.FC = () => {
       </div>
 
       {/* Scoped Sticky Container Demo */}
-      <div className="relative w-full h-[400px] sm:h-[460px] overflow-y-auto rounded-2xl border border-[#363636] bg-[#151515] p-3 sm:p-4 select-none scrollbar-thin scrollbar-thumb-zinc-800">
+      <div className="relative w-full h-[400px] sm:h-[460px] overflow-y-auto rounded-2xl border border-[#363636] bg-background p-3 sm:p-4 select-none scrollbar-thin scrollbar-thumb-zinc-800">
         <div className="space-y-4 pb-20">
           {/* Intro Card */}
           <div className="h-40 sm:h-48 rounded-xl bg-[#202020] border border-[#363636] p-4 sm:p-6 flex flex-col justify-center items-center text-center">
             <span className="text-xs font-mono text-[#737373] uppercase tracking-wider">Scroll Container</span>
-            <h3 className="text-lg sm:text-xl font-bold text-[#F5F5F5] mt-1">Scroll Down to Stack Pages</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-text-primary mt-1">Scroll Down to Stack Pages</h3>
             <p className="text-xs text-[#A3A3A3] mt-1 max-w-sm">
               Each section locks at the top and stacks over the previous one with elevated top drop shadows.
             </p>
@@ -1735,13 +1735,13 @@ export const StickyPagesLiveShowcase: React.FC = () => {
           {/* Stacking Page 1 */}
           <div className="sticky top-0 z-10 rounded-2xl bg-[#202020] border border-[#363636] p-5 sm:p-8 shadow-2xl min-h-[260px] sm:min-h-[300px] flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-[#F5F5F5] px-2.5 py-1 rounded-md bg-[#242424] border border-[#363636]">
+              <span className="text-xs font-mono text-text-primary px-2.5 py-1 rounded-md bg-[#242424] border border-[#363636]">
                 01. ARCHITECTURE
               </span>
               <span className="text-xs font-mono text-[#737373]">Engine Layer</span>
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5]">High-Performance Sub-system</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-text-primary">High-Performance Sub-system</h3>
               <p className="text-xs sm:text-sm text-[#A3A3A3] mt-2 max-w-md">
                 Distributed architecture designed for low-latency web interactions with zero layout shifts.
               </p>
@@ -1751,13 +1751,13 @@ export const StickyPagesLiveShowcase: React.FC = () => {
           {/* Stacking Page 2 */}
           <div className="sticky top-4 z-20 rounded-2xl bg-[#242424] border border-[#363636] p-5 sm:p-8 shadow-2xl min-h-[260px] sm:min-h-[300px] flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-[#F5F5F5] px-2.5 py-1 rounded-md bg-[#2C2C2C] border border-[#363636]">
+              <span className="text-xs font-mono text-text-primary px-2.5 py-1 rounded-md bg-[#2C2C2C] border border-[#363636]">
                 02. DESIGN SYSTEM
               </span>
               <span className="text-xs font-mono text-[#737373]">Visual Tokens</span>
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5]">Modern Monochromatic Aesthetic</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-text-primary">Modern Monochromatic Aesthetic</h3>
               <p className="text-xs sm:text-sm text-[#A3A3A3] mt-2 max-w-md">
                 Curated typography, precision spring physics, and physical shadow depth.
               </p>
@@ -1767,13 +1767,13 @@ export const StickyPagesLiveShowcase: React.FC = () => {
           {/* Stacking Page 3 */}
           <div className="sticky top-8 z-30 rounded-2xl bg-[#2C2C2C] border border-[#363636] p-5 sm:p-8 shadow-2xl min-h-[260px] sm:min-h-[300px] flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-[#F5F5F5] px-2.5 py-1 rounded-md bg-[#363636] border border-[#4A4A4A]">
+              <span className="text-xs font-mono text-text-primary px-2.5 py-1 rounded-md bg-[#363636] border border-border-hover">
                 03. PRODUCTION READY
               </span>
               <span className="text-xs font-mono text-[#737373]">Release Flow</span>
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5]">Zero Third-Party Lock-in</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-text-primary">Zero Third-Party Lock-in</h3>
               <p className="text-xs sm:text-sm text-[#A3A3A3] mt-2 max-w-md">
                 Direct code ownership delivered seamlessly via shadcn CLI with full typing.
               </p>
@@ -1782,7 +1782,7 @@ export const StickyPagesLiveShowcase: React.FC = () => {
 
           {/* Subsequent Natural Flow Card */}
           <div className="h-36 sm:h-40 rounded-xl bg-[#202020] border border-[#363636] p-4 sm:p-6 flex flex-col justify-center items-center text-center">
-            <span className="text-xs font-mono text-[#F5F5F5]">Natural Flow Resumes</span>
+            <span className="text-xs font-mono text-text-primary">Natural Flow Resumes</span>
             <p className="text-xs text-[#737373] mt-1">Normal page scrolling continues smoothly after stack release.</p>
           </div>
         </div>

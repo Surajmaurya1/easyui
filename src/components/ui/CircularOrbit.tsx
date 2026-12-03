@@ -178,7 +178,7 @@ export const CircularOrbit: React.FC<CircularOrbitProps> = ({
             className={cn(
               'whitespace-nowrap font-normal leading-none tracking-[-0.065em]',
               'text-5xl sm:text-7xl md:text-8xl',
-              'text-[#050505] dark:text-[#FAFAFA]',
+              'text-[#050505] dark:text-text-primary',
               titleClassName
             )}
           >

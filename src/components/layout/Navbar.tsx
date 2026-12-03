@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Search, Menu, X, Sun, Moon } from 'lucide-react';
 import { GithubIcon } from '../icons/GithubIcon';
 import { GITHUB_URL } from '../../lib/constants';
 import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../../lib/theme/useTheme';
 import { motionTransitions } from '../../lib/motion-tokens';
+import { AccessibleDialog } from '../../lib/AccessibleDialog';
 
 export interface NavbarProps {
   onOpenSearch: () => void;
@@ -143,6 +144,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenSearch}
+            aria-haspopup="dialog"
+            aria-controls="spotlight-search-dialog"
             className="p-1.5 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors focus-ring cursor-pointer"
             aria-label="Search components (Cmd+K)"
           >
@@ -162,33 +165,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       </div>
 
-      {/* Mobile Backdrop to close menu when tapping outside */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            onClick={() => setMobileOpen(false)}
-            className="md:hidden fixed inset-0 bg-background/50 backdrop-blur-xs z-30"
-          />
-        )}
-      </AnimatePresence>
-
       {/* Mobile Bottom Dock & Popup Menu that opens on top */}
       <div className="md:hidden fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center pointer-events-auto">
-        <AnimatePresence>
-          {mobileOpen && (
+        <AccessibleDialog open={mobileOpen} onOpenChange={setMobileOpen} label="Mobile navigation menu" positionClassName="md:hidden fixed inset-0 z-30 flex items-end justify-center pb-20" backdropClassName="bg-background/50 backdrop-blur-xs" className="w-[calc(100vw-32px)] max-w-[280px] mb-2.5 rounded-2xl border border-border bg-surface/95 backdrop-blur-2xl shadow-elevated overflow-hidden p-1.5">
             <motion.div
               id="mobile-nav"
-              role="dialog"
-              aria-label="Mobile Navigation Menu"
               initial={{ opacity: 0, y: 12, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.95 }}
               transition={motionTransitions.springSmooth}
-              className="w-[calc(100vw-32px)] max-w-[280px] mb-2.5 rounded-2xl border border-border bg-surface/95 backdrop-blur-2xl shadow-elevated overflow-hidden p-1.5"
+              className=""
             >
               <nav className="space-y-0.5" aria-label="Mobile Navigation">
                 <a
@@ -245,8 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </a>
               </nav>
             </motion.div>
-          )}
-        </AnimatePresence>
+        </AccessibleDialog>
 
         {/* Mobile Bottom Dock Pill: Search -> Theme -> Menu */}
         <motion.aside
@@ -263,6 +248,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onOpenSearch();
             }}
             aria-label="Search components (Cmd+K)"
+            aria-haspopup="dialog"
+            aria-controls="spotlight-search-dialog"
             title="Search components"
             className="flex items-center justify-center w-10 h-10 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover active:scale-95 transition-all focus-ring cursor-pointer"
           >

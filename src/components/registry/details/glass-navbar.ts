@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Tailwind"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/glass-navbar",
-  "installPromptHash": "f3346225ad43a81685785afc22b84c5343a10674f8b7130420792627264bc0a2",
+  "installPromptHash": "f912f80e94ae77658cc21732a2e662baa5c74ba353d131d52feca21a6bebc397",
   "features": [
     "Subtle glassmorphic blur backdrop (bg-[#050505]/85 backdrop-blur-md)",
     "Dual layout modes: Floating pill or full-width sticky bar",

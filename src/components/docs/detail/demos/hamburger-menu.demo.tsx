@@ -7,13 +7,13 @@ export const HamburgerMenuShowcase: React.FC = () => {
 
   return (
     <div className="py-12 flex flex-col items-center justify-center gap-4">
-      <div className="p-8 rounded-2xl bg-[#0E0E0E] border border-[#1F1F1F] flex flex-col items-center gap-4 shadow-md">
+      <div className="p-8 rounded-2xl bg-surface border border-border flex flex-col items-center gap-4 shadow-md">
         <HamburgerMenu
           isOpen={isOpen}
           onChange={setIsOpen}
           size={28}
         />
-        <span className="text-xs font-mono text-[#A1A1A1]">
+        <span className="text-xs font-mono text-text-secondary">
           Click to morph ({isOpen ? 'Open (✕)' : 'Closed (☰)'})
         </span>
       </div>

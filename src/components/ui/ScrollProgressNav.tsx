@@ -178,7 +178,7 @@ export const ScrollProgressNav: React.FC<ScrollProgressNavProps> = ({
         layout
         transition={motionTransitions.springMorph}
         className={cn(
-          'relative rounded-full border border-[#1F1F1F] bg-[#0E0E0E]/95 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-1 flex items-center gap-1',
+          'relative rounded-full border border-border bg-surface/95 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-1 flex items-center gap-1',
           isFloating ? 'ring-1 ring-white/5' : ''
         )}
         role="navigation"
@@ -195,11 +195,11 @@ export const ScrollProgressNav: React.FC<ScrollProgressNavProps> = ({
         {/* Floating compact indicator (mobile or compact state) */}
         <div className="flex md:hidden items-center px-2 py-1 gap-2">
           <span className="text-[10px] font-mono text-white/50">{currentActiveItem?.index}</span>
-          <span className="text-xs font-medium text-[#FAFAFA]">{currentActiveItem?.label}</span>
+          <span className="text-xs font-medium text-text-primary">{currentActiveItem?.label}</span>
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1 rounded-full text-[#6B6B6B] hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded-full text-text-subtle hover:text-white transition-colors cursor-pointer"
             aria-label="Toggle section menu"
           >
             <ChevronRight className={cn('w-3.5 h-3.5 transition-transform', isExpanded && 'rotate-90')} />
@@ -207,7 +207,7 @@ export const ScrollProgressNav: React.FC<ScrollProgressNavProps> = ({
         </div>
 
         {/* Full navigation buttons (Desktop / Expanded) */}
-        <div className={cn('hidden md:flex items-center gap-0.5', isExpanded ? '!flex flex-col md:flex-row absolute top-12 left-0 right-0 p-2 rounded-2xl bg-[#0E0E0E] border border-[#1F1F1F] md:relative md:top-auto md:p-0 md:bg-transparent md:border-none' : '')}>
+        <div className={cn('hidden md:flex items-center gap-0.5', isExpanded ? '!flex flex-col md:flex-row absolute top-12 left-0 right-0 p-2 rounded-2xl bg-surface border border-border md:relative md:top-auto md:p-0 md:bg-transparent md:border-none' : '')}>
           {sections.map((section, idx) => {
             const isActive = activeSection === section.id;
             const indexStr = section.index || `0${idx + 1}`;
@@ -219,17 +219,17 @@ export const ScrollProgressNav: React.FC<ScrollProgressNavProps> = ({
                 onClick={() => scrollToSection(section.id)}
                 className={cn(
                   'relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus-ring inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer',
-                  isActive ? 'text-[#FAFAFA]' : 'text-[#6B6B6B] hover:text-[#A1A1A1]'
+                  isActive ? 'text-text-primary' : 'text-text-subtle hover:text-text-secondary'
                 )}
               >
                 {isActive && (
                   <motion.div
                     layoutId={`active-scroll-pill-${uniqueId}`}
                     transition={motionTransitions.springMorph}
-                    className="absolute inset-0 rounded-full bg-[#141414] border border-[#1F1F1F] z-0 shadow-xs"
+                    className="absolute inset-0 rounded-full bg-surface-raised border border-border z-0 shadow-xs"
                   />
                 )}
-                <span className={cn('text-[10px] font-mono relative z-10', isActive ? 'text-[#FAFAFA]/80' : 'text-[#6B6B6B]')}>
+                <span className={cn('text-[10px] font-mono relative z-10', isActive ? 'text-text-primary/80' : 'text-text-subtle')}>
                   {indexStr}
                 </span>
                 <span className="relative z-10">{section.label}</span>
@@ -243,7 +243,7 @@ export const ScrollProgressNav: React.FC<ScrollProgressNavProps> = ({
           <button
             type="button"
             onClick={scrollToTop}
-            className="w-6 h-6 rounded-full bg-[#141414] hover:bg-[#0E0E0E] border border-[#1F1F1F] hover:border-[#4A4A4A] flex items-center justify-center text-[#525252] hover:text-[#FAFAFA] transition-colors focus-ring shrink-0 ml-0.5 cursor-pointer"
+            className="w-6 h-6 rounded-full bg-surface-raised hover:bg-surface border border-border hover:border-border-hover flex items-center justify-center text-text-subtle hover:text-text-primary transition-colors focus-ring shrink-0 ml-0.5 cursor-pointer"
             title="Scroll to top"
             aria-label="Scroll back to top"
           >
