@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Background"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/dot-shader",
-  "installPromptHash": "48d363ae447ebfc179ec199cd4c0c9af1ca9645ad721d241f5924f4e94414bbb",
+  "installPromptHash": "77a8e7004b4256da1da7c4a3d8f02f17e3a2cb448fd5c3c73ae42ececf3eb24d",
   "features": [
     "Hardware-accelerated WebGL point primitive vertex & fragment shader with Canvas 2D fallback",
     "Interactive cursor proximity illumination transitioning smoothly to accent color",

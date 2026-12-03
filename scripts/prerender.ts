@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { promises as fsPromises } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import React from 'react';
@@ -20,6 +21,7 @@ import {
 import { preloadComponentDemo } from '../src/components/docs/ComponentDetailPage';
 import { CATALOG_INDEX } from '../src/components/registry/catalog-index';
 import { preloadComponentMeta } from '../src/components/registry/component-details';
+import { preloadDocTopic } from '../src/components/docs/doc-topic-sections';
 import { ITEMS_PER_PAGE } from '../src/lib/components';
 import { SEO_CONFIG } from '../src/lib/seo/config';
 import {
@@ -63,6 +65,24 @@ interface RouteToPrerender {
 
 function renderRouteElement(element: React.ReactElement): string {
   return renderToString(element);
+}
+
+async function runWithConcurrency<T>(items: T[], limit: number, task: (item: T) => Promise<void>): Promise<void> {
+  let nextIndex = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex++;
+      await task(items[index]);
+    }
+  }));
+}
+
+async function mapWithConcurrency<T, R>(items: T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  await runWithConcurrency(items.map((item, index) => ({ item, index })), limit, async ({ item, index }) => {
+    results[index] = await task(item);
+  });
+  return results;
 }
 
 function escapeHtml(str: string): string {
@@ -195,7 +215,7 @@ export async function prerenderAllRoutes(): Promise<void> {
   const routes: RouteToPrerender[] = [];
 
   console.log('Preloading route components and component demos for static HTML prerender...');
-  const componentDetailsPromise = Promise.all(CATALOG_INDEX.map(({ id }) => preloadComponentMeta(id)));
+  const componentDetailsPromise = mapWithConcurrency(CATALOG_INDEX, 8, ({ id }) => preloadComponentMeta(id));
   await Promise.all([
     SpotlightSearch.preload(),
     AllComponentsPage.preload(),
@@ -204,7 +224,6 @@ export async function prerenderAllRoutes(): Promise<void> {
     SponsorsPage.preload(),
     SponsorSuccessPage.preload(),
     SkillPage.preload(),
-    ...CATALOG_INDEX.map((comp) => preloadComponentDemo(comp.id)),
     componentDetailsPromise,
   ]);
   const componentDetails = (await componentDetailsPromise).filter((comp) => comp !== undefined);
@@ -374,13 +393,17 @@ export async function prerenderAllRoutes(): Promise<void> {
 
   // Resolve lazy previews and write canonical outputs concurrently. This avoids
   // serially repeating the same render work while preserving complete SSR HTML.
-  await Promise.all(routes.map(async (r) => {
+  await runWithConcurrency(routes, 8, async (r) => {
+    const componentId = r.path.match(/^\/components\/([^/]+)$/)?.[1];
+    if (componentId && componentId !== 'page') await preloadComponentDemo(componentId);
+    const docTopic = r.path.match(/^\/docs\/([^/]+)$/)?.[1];
+    if (docTopic) await preloadDocTopic(docTopic);
     const renderedHtml = await renderRouteElement(r.element);
     const finalHtml = buildHtml(template, r, renderedHtml);
     const dir = path.dirname(r.outputPath);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(r.outputPath, finalHtml, 'utf-8');
-  }));
+    await fsPromises.mkdir(dir, { recursive: true });
+    await fsPromises.writeFile(r.outputPath, finalHtml, 'utf-8');
+  });
 
   // Fail the build instead of publishing broken demos or local source paths.
   const componentRoutes = routes.filter(
@@ -390,7 +413,7 @@ export async function prerenderAllRoutes(): Promise<void> {
   const localPathPattern = /(?:\b[A-Za-z]:[\\/]|\/(?:Users|home|workspace|tmp)\/[^\s"'<>]+)/;
   const invalidComponentPages: string[] = [];
   for (const route of componentRoutes) {
-    const html = fs.readFileSync(route.outputPath, 'utf-8');
+    const html = await fsPromises.readFile(route.outputPath, 'utf-8');
     if (loadingPreviewPattern.test(html) || localPathPattern.test(html) || html.includes('data-cstck=')) {
       invalidComponentPages.push(route.path);
     }

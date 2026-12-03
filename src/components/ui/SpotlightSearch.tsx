@@ -188,14 +188,14 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
   }, [customItems, onSelectComponent, onNavigateDocs, handleClose]);
 
   const filteredItems = useMemo(() => {
-    if (!query.trim()) return items;
+    if (!query.trim()) return items.slice(0, 20);
     const q = query.toLowerCase();
     return items.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q) ||
         item.description?.toLowerCase().includes(q)
-    );
+    ).slice(0, 20);
   }, [items, query]);
 
   useEffect(() => {
@@ -285,7 +285,6 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
                       {/* Smooth Active Highlight Pill */}
                       {isSelected && (
                         <motion.div
-                          layoutId={`spotlight-active-${uniqueId}`}
                           transition={motionTransitions.springGentle}
                           className="absolute inset-0 rounded-xl bg-surface-hover border border-border-hover z-0"
                         />

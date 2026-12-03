@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import type { EasyUIComponentMeta } from '../src/types/component';
+import { FEATURED_COMPONENT_IDS } from '../src/lib/components';
 import { generateSitemap } from './generate-sitemap';
 import { generateLlmsTxt } from './generate-llms';
 import { generatePrompt, promptInputHash, type PromptData } from './generate-prompt';
@@ -13,6 +14,8 @@ const UI_DIR = path.join(ROOT_DIR, 'src', 'components', 'ui');
 const REGISTRY_PATH = path.join(ROOT_DIR, 'registry.json');
 const PUBLIC_REGISTRY_PATH = path.join(ROOT_DIR, 'public', 'registry.json');
 const CATALOG_INDEX_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'catalog-index.ts');
+const COMPONENT_ROUTES_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'component-routes.ts');
+const FEATURED_CATALOG_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'featured-catalog.ts');
 const COMPONENT_DETAILS_DIR = path.join(ROOT_DIR, 'src', 'components', 'registry', 'details');
 const COMPONENT_DETAIL_LOADERS_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'component-details.ts');
 const SOURCE_DIR = path.join(ROOT_DIR, 'public', 'source');
@@ -536,6 +539,19 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = ${JSON.stringify(entries, 
 
   fs.writeFileSync(CATALOG_INDEX_PATH, content, 'utf-8');
   console.log(`✓ Generated ${normalizeRelativePath(path.relative(ROOT_DIR, CATALOG_INDEX_PATH))} (${components.length} index entries)`);
+
+  const routes = entries.map(({ id, name }) => ({ id, name }));
+  fs.writeFileSync(
+    COMPONENT_ROUTES_PATH,
+    `// AUTO-GENERATED — DO NOT EDIT MANUALLY.\nexport const COMPONENT_ROUTES = ${JSON.stringify(routes)} as const;\n`,
+    'utf-8'
+  );
+  const featured = entries.filter(({ id }) => FEATURED_COMPONENT_IDS.includes(id));
+  fs.writeFileSync(
+    FEATURED_CATALOG_PATH,
+    `// AUTO-GENERATED — DO NOT EDIT MANUALLY.\nimport type { ComponentCatalogIndex } from '../../types/component';\nexport const FEATURED_CATALOG: ComponentCatalogIndex[] = ${JSON.stringify(featured, null, 2)};\n`,
+    'utf-8'
+  );
 }
 
 async function main() {

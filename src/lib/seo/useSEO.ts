@@ -20,7 +20,6 @@ import {
 } from './structured-data';
 import { updatePageMetadata } from './metadata';
 import type { ComponentCatalogIndex } from '../../types/component';
-import { CATALOG_INDEX } from '../../components/registry/catalog-index';
 import { getSortedComponents, getPaginatedComponents, ITEMS_PER_PAGE } from '../components';
 
 interface UseSEOProps {
@@ -37,7 +36,7 @@ interface UseSEOProps {
   componentPage?: number;
   activeDocTopic?: string;
   selectedModalComponent?: ComponentCatalogIndex | null;
-  selectedComponent?: ComponentCatalogIndex | null;
+  selectedComponent?: Pick<ComponentCatalogIndex, 'id'> | null;
 }
 
 /**
@@ -52,8 +51,6 @@ export function useSEO({
   selectedComponent,
 }: UseSEOProps): void {
   useEffect(() => {
-    const activeComponent = selectedComponent || selectedModalComponent;
-
     if (activeView === 'component-not-found' || activeView === 'route-not-found') {
       updatePageMetadata({
         title: 'Page Not Found — EasyUI',
@@ -96,15 +93,24 @@ export function useSEO({
     }
 
     // 2. If viewing dedicated component page or component detail, apply component-specific SEO
-    if (activeComponent) {
-      const compSEO = getComponentSEO(activeComponent);
-      const structuredData = generateComponentSchema(activeComponent);
-
+    if (selectedModalComponent) {
       updatePageMetadata({
-        ...compSEO,
-        structuredData,
+        ...getComponentSEO(selectedModalComponent),
+        structuredData: generateComponentSchema(selectedModalComponent),
       });
       return;
+    }
+
+    if (selectedComponent) {
+        let current = true;
+        import('../../components/registry/component-details').then(({ preloadComponentMeta }) =>
+          preloadComponentMeta(selectedComponent.id).then((meta) => {
+            if (current && meta) {
+              updatePageMetadata({ ...getComponentSEO(meta), structuredData: generateComponentSchema(meta) });
+            }
+          })
+        );
+        return () => { current = false; };
     }
 
     // 2. Docs View
@@ -133,32 +139,26 @@ export function useSEO({
       // directory, so keep them out of the canonical URL space. Clean
       // /components/page/:n routes remain independently canonical.
       const canonical = getCanonicalUrl(componentPage > 1 ? `components/page/${componentPage}` : 'components');
-      const pageItems = getPaginatedComponents(getSortedComponents(CATALOG_INDEX), componentPage, ITEMS_PER_PAGE).items;
-      const description = componentPage > 1
-        ? `Browse components ${((componentPage - 1) * ITEMS_PER_PAGE) + 1}–${Math.min(componentPage * ITEMS_PER_PAGE, CATALOG_INDEX.length)} of ${CATALOG_INDEX.length} in the EasyUI React component library.`
-        : SEO_CONFIG.componentsDescription;
-
-      updatePageMetadata({
-        title: pageTitle,
-        description,
-        canonical,
-        ogTitle: pageTitle,
-        ogDescription: description,
-        ogType: 'website',
-        keywords: [
-          'React components list',
-          'Tailwind UI components',
-          'Framer motion buttons cards modals',
-          'UI library catalog',
-          ...SEO_CONFIG.keywords,
-        ],
-        breadcrumbs: [
-          { name: 'EasyUI', item: getCanonicalUrl('/') },
-          { name: 'Components', item: canonical },
-        ],
-        structuredData: generateComponentCatalogSchema(pageItems, componentPage),
+      let current = true;
+      import('../../components/registry/catalog-index').then(({ CATALOG_INDEX }) => {
+        if (!current) return;
+        const pageItems = getPaginatedComponents(getSortedComponents(CATALOG_INDEX), componentPage, ITEMS_PER_PAGE).items;
+        const description = componentPage > 1
+          ? `Browse components ${((componentPage - 1) * ITEMS_PER_PAGE) + 1}–${Math.min(componentPage * ITEMS_PER_PAGE, CATALOG_INDEX.length)} of ${CATALOG_INDEX.length} in the EasyUI React component library.`
+          : SEO_CONFIG.componentsDescription;
+        updatePageMetadata({
+          title: pageTitle,
+          description,
+          canonical,
+          ogTitle: pageTitle,
+          ogDescription: description,
+          ogType: 'website',
+          keywords: ['React components list', 'Tailwind UI components', 'Framer motion buttons cards modals', 'UI library catalog', ...SEO_CONFIG.keywords],
+          breadcrumbs: [{ name: 'EasyUI', item: getCanonicalUrl('/') }, { name: 'Components', item: canonical }],
+          structuredData: generateComponentCatalogSchema(pageItems, componentPage),
+        });
       });
-      return;
+      return () => { current = false; };
     }
 
     // 4. Showcase / Homepage

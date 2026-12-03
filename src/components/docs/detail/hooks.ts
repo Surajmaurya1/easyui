@@ -62,13 +62,15 @@ export function useDetailUiState(
 export function useSidebarComponents(sidebarFilter: string, component: EasyComponentMeta | undefined) {
   // Filtered components list for the sidebar
   const filteredComponents = useMemo<ComponentCatalogIndex[]>(() => {
-    return CATALOG_INDEX.filter(
-      (i) =>
-        !sidebarFilter ||
-        i.name.toLowerCase().includes(sidebarFilter.toLowerCase()) ||
-        i.category.toLowerCase().includes(sidebarFilter.toLowerCase())
-    );
-  }, [sidebarFilter]);
+    const query = sidebarFilter.trim().toLowerCase();
+    const matching = CATALOG_INDEX.filter((item) => {
+      if (query) {
+        return item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+      }
+      return !component || item.category === component.category;
+    });
+    return matching.slice(0, 40);
+  }, [sidebarFilter, component]);
 
   // Related components from same or other categories
   const relatedComponents = useMemo<ComponentCatalogIndex[]>(() => {

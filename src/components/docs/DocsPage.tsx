@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { Menu, X, ArrowLeft } from 'lucide-react';
 import { Container } from '../layout/Container';
 import { DocSidebar } from './DocSidebar';
-import { DocIntroduction } from './sections/DocIntroduction';
-import { DocQuickStart } from './sections/DocQuickStart';
-import { DocArchitecture } from './sections/DocArchitecture';
-import { DocCollaboration } from './sections/DocCollaboration';
-import { DocSEO } from './sections/DocSEO';
 import { AccessibleDialog } from '../../lib/AccessibleDialog';
+import { docTopicSections } from './doc-topic-sections';
+
+const DocIntroduction = docTopicSections.introduction;
+const DocQuickStart = docTopicSections['quick-start'];
+const DocArchitecture = docTopicSections.architecture;
+const DocCollaboration = docTopicSections.collaboration;
+const DocSEO = docTopicSections.seo;
 
 export interface DocsPageProps {
   activeTopic: string;

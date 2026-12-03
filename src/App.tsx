@@ -2,7 +2,7 @@ import { Suspense, useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ComponentDirectory } from './components/sections/ComponentDirectory';
-import { CATALOG_INDEX } from './components/registry/catalog-index';
+import { COMPONENT_ROUTES } from './components/registry/component-routes';
 import type { ComponentCatalogIndex } from './types/component';
 import { useAnalyticsTracker } from './lib/analytics';
 import { useSEO } from './lib/seo';
@@ -25,8 +25,8 @@ export const HeroSection = HeroSectionComponent;
 
 // Fast route lookup uses the lightweight catalog index. Component detail metadata
 // loads separately, on demand, for the selected component only.
-const COMPONENT_MAP = new Map<string, ComponentCatalogIndex>(
-  CATALOG_INDEX.map((c) => [c.id, c])
+const COMPONENT_MAP = new Map<string, Pick<ComponentCatalogIndex, 'id'>>(
+  COMPONENT_ROUTES.map(({ id }) => [id, { id }])
 );
 
 export interface RouteState {
@@ -40,7 +40,7 @@ export interface RouteState {
     | 'sponsors'
     | 'sponsor-success'
     | 'skill';
-  selectedComponent: ComponentCatalogIndex | null;
+  selectedComponent: Pick<ComponentCatalogIndex, 'id'> | null;
   invalidComponentSlug: string | null;
   invalidRoutePath: string | null;
   activeDocTopic: string;
