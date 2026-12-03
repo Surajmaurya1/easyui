@@ -36,7 +36,10 @@ import {
   generateComponentSchema,
   generateDocArticleSchema,
   generateComponentCatalogSchema,
+  generateBreadcrumbSchema,
+  generateSponsorsFAQSchema,
 } from '../src/lib/seo/structured-data';
+import { getSortedComponents, getPaginatedComponents } from '../src/lib/components';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,6 +54,7 @@ interface RouteToPrerender {
   description: string;
   canonical: string;
   ogType?: string;
+  ogImageAlt?: string;
   keywords?: string[];
   noindex?: boolean;
   structuredData?: Record<string, any> | Array<Record<string, any>>;
@@ -120,6 +124,16 @@ function buildHtml(
     html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${route.canonical}" />`);
   }
 
+  if (html.includes('property="og:type"')) {
+    html = html.replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${route.ogType || 'website'}" />`);
+  }
+  if (html.includes('property="og:image:alt"')) {
+    html = html.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${escapeHtml(route.ogImageAlt || route.title)}" />`);
+  }
+  if (html.includes('name="twitter:image:alt"')) {
+    html = html.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image:alt" content="${escapeHtml(route.ogImageAlt || route.title)}" />`);
+  }
+
   // Replace or inject twitter:title
   if (html.includes('name="twitter:title"')) {
     html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`);
@@ -144,6 +158,8 @@ function buildHtml(
     } else {
       html = html.replace('</head>', `    ${jsonLdTag}\n  </head>`);
     }
+  } else {
+    html = html.replace(/\s*<script\s+id="easyui-seo-jsonld"[^>]*>[\s\S]*?<\/script>/i, '');
   }
 
   // React 19 hoists <link rel="preload"> resources to the start of renderToString.
@@ -223,7 +239,10 @@ export async function prerenderAllRoutes(): Promise<void> {
 
   // 2. All Components Directory (/components)
   const componentsCanonical = getCanonicalUrl('components');
-  const catalogSchema = generateComponentCatalogSchema(CATALOG_INDEX, 1);
+  const catalogSchema = generateComponentCatalogSchema(
+    getPaginatedComponents(getSortedComponents(CATALOG_INDEX), 1, ITEMS_PER_PAGE).items,
+    1
+  );
   const catalogElement = makePrerenderElement('/components');
 
   routes.push({
@@ -239,17 +258,6 @@ export async function prerenderAllRoutes(): Promise<void> {
 
     // 3. Documentation Topics
     const docTopicIds = ['introduction', 'quick-start', 'architecture', 'collaboration', 'seo'];
-    const docsCanonical = getCanonicalUrl('docs');
-    const docsElement = makePrerenderElement('/docs/introduction');
-    routes.push({
-      path: '/docs',
-      outputPath: path.join(DIST_DIR, 'docs', 'index.html'),
-      title: 'Documentation — EasyUI',
-      description: 'Comprehensive documentation and guides for EasyUI components, architecture, and SEO.',
-      canonical: docsCanonical,
-      structuredData: generateDocArticleSchema({ id: 'introduction', title: 'Documentation — EasyUI', description: 'Comprehensive documentation and guides for EasyUI.' }),
-      element: docsElement,
-    });
     // Legacy documentation aliases are redirected in public/_redirects. Only
     // write the canonical /docs/:topic pages so duplicate HTML is never emitted.
     const docPaths = docTopicIds.map((topicId) => ({
@@ -269,6 +277,8 @@ export async function prerenderAllRoutes(): Promise<void> {
           title: docSEO.title,
           description: docSEO.description,
         }),
+        ogType: docSEO.ogType,
+        ogImageAlt: docSEO.ogImageAlt,
         element: makePrerenderElement(routePath),
       });
     }
@@ -282,6 +292,15 @@ export async function prerenderAllRoutes(): Promise<void> {
       description: sponsorsSEO.description,
       canonical: sponsorsSEO.canonical,
       keywords: sponsorsSEO.keywords,
+      ogType: sponsorsSEO.ogType,
+      ogImageAlt: sponsorsSEO.ogImageAlt,
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          generateBreadcrumbSchema(sponsorsSEO.breadcrumbs || []),
+          generateSponsorsFAQSchema(),
+        ],
+      },
       element: makePrerenderElement('/sponsors'),
     });
 
@@ -293,6 +312,9 @@ export async function prerenderAllRoutes(): Promise<void> {
       description: skillSEO.description,
       canonical: skillSEO.canonical,
       keywords: skillSEO.keywords,
+      ogType: skillSEO.ogType,
+      ogImageAlt: skillSEO.ogImageAlt,
+      structuredData: generateBreadcrumbSchema(skillSEO.breadcrumbs || []),
       element: makePrerenderElement('/skill'),
     });
 
@@ -304,6 +326,9 @@ export async function prerenderAllRoutes(): Promise<void> {
       description: sponsorSuccessSEO.description,
       canonical: sponsorSuccessSEO.canonical,
       noindex: true,
+      ogType: sponsorSuccessSEO.ogType,
+      ogImageAlt: sponsorSuccessSEO.ogImageAlt,
+      structuredData: generateBreadcrumbSchema(sponsorSuccessSEO.breadcrumbs || []),
       element: makePrerenderElement('/sponsor/success'),
     });
 
@@ -317,9 +342,12 @@ export async function prerenderAllRoutes(): Promise<void> {
         path: routePath,
         outputPath: path.join(DIST_DIR, 'components', 'page', String(page), 'index.html'),
         title: `React UI Components (Page ${page}) — EasyUI Component Library`,
-        description: SEO_CONFIG.componentsDescription,
+        description: `Browse components ${((page - 1) * ITEMS_PER_PAGE) + 1}–${Math.min(page * ITEMS_PER_PAGE, CATALOG_INDEX.length)} of ${CATALOG_INDEX.length} in the EasyUI React component library.`,
         canonical: getCanonicalUrl(`components/page/${page}`),
-        structuredData: generateComponentCatalogSchema(CATALOG_INDEX, page),
+        structuredData: generateComponentCatalogSchema(
+          getPaginatedComponents(getSortedComponents(CATALOG_INDEX), page, ITEMS_PER_PAGE).items,
+          page
+        ),
         element: makePrerenderElement(routePath),
       });
     }

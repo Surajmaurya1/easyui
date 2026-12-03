@@ -15,6 +15,11 @@ export const ComponentPagination: React.FC<ComponentPaginationProps> = ({
   onPageChange,
   className,
 }) => {
+  const navigateLink = (event: React.MouseEvent<HTMLAnchorElement>, page: number) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onPageChange(page);
+  };
   // Sliding 2-page numbers window (e.g. [1, 2] -> [2, 3] -> [3, 4] ...)
   const pages = React.useMemo(() => {
     if (totalPages <= 1) return [1];
@@ -39,10 +44,10 @@ export const ComponentPagination: React.FC<ComponentPaginationProps> = ({
       className={cn('flex items-center justify-center gap-3 sm:gap-4 py-4 select-none', className)}
     >
       {/* Previous Page Link */}
-      <button
-        type="button"
-        onClick={() => !isFirstPage && onPageChange(currentPage - 1)}
-        disabled={isFirstPage}
+      <a
+        href={currentPage <= 2 ? '/components' : `/components/page/${currentPage - 1}`}
+        onClick={(event) => isFirstPage ? event.preventDefault() : navigateLink(event, currentPage - 1)}
+        aria-disabled={isFirstPage || undefined}
         aria-label="Previous page"
         className={cn(
           'w-7 h-7 flex items-center justify-center rounded-lg transition-colors focus-ring',
@@ -52,7 +57,7 @@ export const ComponentPagination: React.FC<ComponentPaginationProps> = ({
         )}
       >
         <ChevronLeft className="w-4 h-4" />
-      </button>
+      </a>
 
       {/* Sliding 2-Page Numbers Window */}
       <div className="flex items-center gap-1.5">
@@ -60,10 +65,10 @@ export const ComponentPagination: React.FC<ComponentPaginationProps> = ({
           const isActive = page === currentPage;
 
           return (
-            <button
+            <a
               key={`page-${page}`}
-              type="button"
-              onClick={() => onPageChange(page)}
+              href={page === 1 ? '/components' : `/components/page/${page}`}
+              onClick={(event) => navigateLink(event, page)}
               aria-label={`Page ${page}`}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
@@ -74,16 +79,16 @@ export const ComponentPagination: React.FC<ComponentPaginationProps> = ({
               )}
             >
               {page}
-            </button>
+            </a>
           );
         })}
       </div>
 
       {/* Next Page Link */}
-      <button
-        type="button"
-        onClick={() => !isLastPage && onPageChange(currentPage + 1)}
-        disabled={isLastPage}
+      <a
+        href={`/components/page/${isLastPage ? currentPage : currentPage + 1}`}
+        onClick={(event) => isLastPage ? event.preventDefault() : navigateLink(event, currentPage + 1)}
+        aria-disabled={isLastPage || undefined}
         aria-label="Next page"
         className={cn(
           'w-7 h-7 flex items-center justify-center rounded-lg transition-colors focus-ring',
@@ -93,7 +98,7 @@ export const ComponentPagination: React.FC<ComponentPaginationProps> = ({
         )}
       >
         <ChevronRight className="w-4 h-4" />
-      </button>
+      </a>
     </nav>
   );
 };

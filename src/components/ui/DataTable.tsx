@@ -882,7 +882,7 @@ export function DataTableDemo() {
     <div className="min-h-dvh bg-neutral-100 px-3 py-6 antialiased dark:bg-black sm:px-8 sm:py-10">
       <div className="mx-auto max-w-5xl">
         <div className="mb-5">
-          <h1 className="text-[20px] font-semibold tracking-[-0.02em] text-neutral-900 dark:text-neutral-50">Top products</h1>
+          <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-neutral-900 dark:text-neutral-50">Top products</h2>
           <p className="mt-1 text-[13.5px] text-neutral-500">Sort any column, select rows, or search. On a phone it turns into cards.</p>
         </div>
         <DataTable

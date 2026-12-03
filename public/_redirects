@@ -6,6 +6,8 @@
 /docs/motion/ /docs/architecture 301
 
 # Retire duplicate catalog and documentation aliases.
+/docs /docs/introduction 301
+/docs/ /docs/introduction 301
 /all-components /components 301
 /all-components/ /components 301
 /components/page/1 /components 301
@@ -22,7 +24,6 @@
 # Keep the slash-free path form canonical for prerendered HTML routes.
 /components/ /components 301
 /components/*/ /components/:splat 301
-/docs/ /docs 301
 /docs/*/ /docs/:splat 301
 /skill/ /skill 301
 /sponsors/ /sponsors 301

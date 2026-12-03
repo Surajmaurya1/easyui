@@ -165,7 +165,7 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
               Directory
             </span>
             <h1 className="mt-3 text-4xl sm:text-[52px] font-semibold text-text-primary tracking-[-0.025em] leading-[1.05]">
-              <span className="md:block">React Component Library</span>{" "}
+              <span className="md:block">React Component Library{currentPage > 1 ? ` — Page ${currentPage}` : ''}</span>{" "}
               <span className="md:block">with Copy Paste UI</span>
             </h1>
             <p className="mt-4 text-[14px] text-text-secondary max-w-md leading-relaxed">

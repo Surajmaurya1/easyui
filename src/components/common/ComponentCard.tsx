@@ -89,9 +89,9 @@ export const ComponentCard: React.FC<ComponentCardProps> = ({
       {/* Component Footer — large title, prominent persistent arrow */}
       <div className="pt-5 pb-2 px-2 flex items-center justify-between gap-3 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 motion-reduce:transition-none">
         <div className="flex items-center gap-2 min-w-0">
-          <h3 className="text-base sm:text-lg font-semibold text-text-primary transition-colors truncate">
+          <h2 className="text-base sm:text-lg font-semibold text-text-primary transition-colors truncate">
             {component.name}
-          </h3>
+          </h2>
           {showNew && <NewBadge size="xs" />}
         </div>
         <ArrowUpRight

@@ -72,32 +72,50 @@ export const DocsPage: React.FC<DocsPageProps> = ({
               aria-label="Breadcrumb"
               className="flex items-center gap-1.5 text-[12px] text-text-muted truncate"
             >
-              <button
-                onClick={onNavigateHome}
+              <a
+                href="/"
+                onClick={(event) => {
+                  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    event.preventDefault();
+                    onNavigateHome();
+                  }
+                }}
                 className="hover:text-text-primary transition-colors shrink-0"
               >
                 EasyUI
-              </button>
+              </a>
               <span className="text-text-subtle">/</span>
-              <button
-                onClick={() => handleSelectTopicWithMobileClose('introduction')}
+              <a
+                href="/docs/introduction"
+                onClick={(event) => {
+                  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    event.preventDefault();
+                    handleSelectTopicWithMobileClose('introduction');
+                  }
+                }}
                 className="hover:text-text-primary transition-colors shrink-0"
               >
                 Docs
-              </button>
+              </a>
               <span className="text-text-subtle">/</span>
               <span className="text-text-primary truncate">{getBreadcrumbLabel()}</span>
             </nav>
           </div>
 
           {/* Right Action — quiet back arrow */}
-          <button
-            onClick={onNavigateComponents}
+          <a
+            href="/components"
+            onClick={(event) => {
+              if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                event.preventDefault();
+                onNavigateComponents();
+              }
+            }}
             aria-label="Back to Components"
             className="p-1.5 rounded-md text-text-subtle hover:text-text-primary hover:bg-surface transition-colors focus-ring cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         {/* Layout Grid: Sticky Sidebar + Centered Clean Content */}

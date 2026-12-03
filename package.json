@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npm run component:sync && npm run seo:sitemap && tsc -b && vite build && npm run prerender && npm run seo:audit",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npm run component:sync && npm run seo:llms && tsc -b && vite build && npm run prerender && npm run seo:audit",
     "prerender": "tsx scripts/prerender-bootstrap.ts",
     "registry:generate": "tsx scripts/generate-registry.ts",
     "registry:validate": "tsx scripts/validate-registry.ts",

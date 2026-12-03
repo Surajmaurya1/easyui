@@ -56,17 +56,23 @@ export const DocSidebar: React.FC<DocSidebarProps> = ({
       <div className="space-y-6">
         {docNavSections.map((section) => (
           <div key={section.group} className="space-y-2">
-            <h4 className="text-[10px] font-mono text-text-subtle uppercase tracking-[0.18em]">
+            <h2 className="text-[10px] font-mono text-text-subtle uppercase tracking-[0.18em]">
               {section.group}
-            </h4>
+            </h2>
             <div className="space-y-0.5">
               {section.items.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTopic === item.id;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    onClick={() => onSelectTopic(item.id)}
+                    href={`/docs/${item.id}`}
+                    onClick={(event) => {
+                      if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                        event.preventDefault();
+                        onSelectTopic(item.id);
+                      }
+                    }}
                     aria-current={isActive ? 'page' : undefined}
                     className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] transition-colors text-left group ${
                       isActive
@@ -82,7 +88,7 @@ export const DocSidebar: React.FC<DocSidebarProps> = ({
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
