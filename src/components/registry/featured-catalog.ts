@@ -2,22 +2,6 @@
 import type { ComponentCatalogIndex } from '../../types/component';
 export const FEATURED_CATALOG: ComponentCatalogIndex[] = [
   {
-    "id": "gooey-menu",
-    "name": "Gooey Menu",
-    "tagline": "Liquid gooey spring dropdown menu with SVG filter physics",
-    "description": "A tactile liquid dropdown menu with organic SVG metaball fusion filter and spring-driven extrusion animation.",
-    "category": "Navigation",
-    "badges": [
-      "SVG Filter",
-      "Framer Motion",
-      "Metaball",
-      "Spring Physics"
-    ],
-    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/gooey-menu",
-    "createdAt": "2026-08-31",
-    "featured": true
-  },
-  {
     "id": "interactive-area-chart",
     "name": "Interactive Area Chart",
     "tagline": "Zero-dependency interactive SVG area chart with range morphing and scrubbing",
@@ -31,21 +15,6 @@ export const FEATURED_CATALOG: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/interactive-area-chart",
     "createdAt": "2026-10-13",
-    "featured": true
-  },
-  {
-    "id": "liquid-toggle",
-    "name": "Liquid Toggle",
-    "tagline": "Morphing liquid blob toggle",
-    "description": "A toggle with a liquid/blob-like transition. The internal shape deforms organically as it travels from off to on — stretching along the travel axis and settling into a natural blob shape rather than simply translating.",
-    "category": "Buttons",
-    "badges": [
-      "SVG Morph",
-      "Spring",
-      "Accessible"
-    ],
-    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/liquid-toggle",
-    "createdAt": "2026-09-02",
     "featured": true
   },
   {
@@ -65,21 +34,6 @@ export const FEATURED_CATALOG: ComponentCatalogIndex[] = [
     "featured": true
   },
   {
-    "id": "neon-edge-button",
-    "name": "Neon Edge Button",
-    "tagline": "Precise travelling edge light button",
-    "description": "A button with a restrained light source travelling around the border while the label remains primary.",
-    "category": "Buttons",
-    "badges": [
-      "Button",
-      "CSS Motion",
-      "Reduced Motion"
-    ],
-    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/neon-edge-button",
-    "createdAt": "2026-08-28",
-    "featured": true
-  },
-  {
     "id": "origin-dropdown",
     "name": "OriginDropdown",
     "tagline": "Origin-aware expansion",
@@ -93,22 +47,6 @@ export const FEATURED_CATALOG: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/origin-dropdown",
     "createdAt": "2026-09-03",
-    "featured": true
-  },
-  {
-    "id": "pill-navigation",
-    "name": "Pill Navigation",
-    "tagline": "Minimal shared-pill navigation continuity with fluid submenus",
-    "description": "A restrained segmented navigation control with shared pill layout morphing and nested submenu dropdown support.",
-    "category": "Navigation",
-    "badges": [
-      "Layout Springs",
-      "Submenu Dropdown",
-      "Accessible",
-      "Minimal"
-    ],
-    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/pill-navigation",
-    "createdAt": "2026-08-28",
     "featured": true
   },
   {
@@ -141,6 +79,68 @@ export const FEATURED_CATALOG: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/unfold-accordion",
     "createdAt": "2026-09-03",
+    "featured": true
+  },
+  {
+    "id": "liquid-toggle",
+    "name": "Liquid Toggle",
+    "tagline": "Morphing liquid blob toggle",
+    "description": "A toggle with a liquid/blob-like transition. The internal shape deforms organically as it travels from off to on — stretching along the travel axis and settling into a natural blob shape rather than simply translating.",
+    "category": "Buttons",
+    "badges": [
+      "SVG Morph",
+      "Spring",
+      "Accessible"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/liquid-toggle",
+    "createdAt": "2026-09-02",
+    "featured": true
+  },
+  {
+    "id": "gooey-menu",
+    "name": "Gooey Menu",
+    "tagline": "Liquid gooey spring dropdown menu with SVG filter physics",
+    "description": "A tactile liquid dropdown menu with organic SVG metaball fusion filter and spring-driven extrusion animation.",
+    "category": "Navigation",
+    "badges": [
+      "SVG Filter",
+      "Framer Motion",
+      "Metaball",
+      "Spring Physics"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/gooey-menu",
+    "createdAt": "2026-08-31",
+    "featured": true
+  },
+  {
+    "id": "pill-navigation",
+    "name": "Pill Navigation",
+    "tagline": "Minimal shared-pill navigation continuity with fluid submenus",
+    "description": "A restrained segmented navigation control with shared pill layout morphing and nested submenu dropdown support.",
+    "category": "Navigation",
+    "badges": [
+      "Layout Springs",
+      "Submenu Dropdown",
+      "Accessible",
+      "Minimal"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/pill-navigation",
+    "createdAt": "2026-08-28",
+    "featured": true
+  },
+  {
+    "id": "neon-edge-button",
+    "name": "Neon Edge Button",
+    "tagline": "Precise travelling edge light button",
+    "description": "A button with a restrained light source travelling around the border while the label remains primary.",
+    "category": "Buttons",
+    "badges": [
+      "Button",
+      "CSS Motion",
+      "Reduced Motion"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/neon-edge-button",
+    "createdAt": "2026-08-28",
     "featured": true
   }
 ];

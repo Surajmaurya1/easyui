@@ -546,7 +546,10 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = ${JSON.stringify(entries, 
     `// AUTO-GENERATED — DO NOT EDIT MANUALLY.\nexport const COMPONENT_ROUTES = ${JSON.stringify(routes)} as const;\n`,
     'utf-8'
   );
-  const featured = entries.filter(({ id }) => FEATURED_COMPONENT_IDS.includes(id));
+  const entryById = new Map(entries.map((entry) => [entry.id, entry]));
+  const featured = FEATURED_COMPONENT_IDS
+    .map((id) => entryById.get(id))
+    .filter((entry): entry is (typeof entries)[number] => entry !== undefined);
   fs.writeFileSync(
     FEATURED_CATALOG_PATH,
     `// AUTO-GENERATED — DO NOT EDIT MANUALLY.\nimport type { ComponentCatalogIndex } from '../../types/component';\nexport const FEATURED_CATALOG: ComponentCatalogIndex[] = ${JSON.stringify(featured, null, 2)};\n`,
