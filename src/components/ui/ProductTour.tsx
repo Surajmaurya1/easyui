@@ -422,7 +422,7 @@ export function ProductTour({
       {open && (
         <motion.div
           key="tour"
-          className="fixed inset-0 z-[9999]"
+          className="fixed inset-0 z-[var(--z-modal)]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

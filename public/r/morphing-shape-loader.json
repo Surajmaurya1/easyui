@@ -1,0 +1,26 @@
+{
+  "name": "morphing-shape-loader",
+  "type": "registry:ui",
+  "title": "Morphing Shape Loader",
+  "description": "A loading indicator that continuously morphs between configurable SVG shapes via real path interpolation. The transition is a genuine geometric morph — never a fade out / in.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/MorphingShapeLoader.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/morphing-shape-loader.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/theme/useTheme.tsx",
+      "type": "registry:lib",
+      "target": "lib/theme/useTheme.tsx"
+    }
+  ]
+}

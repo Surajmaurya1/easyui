@@ -1,0 +1,21 @@
+{
+  "name": "spotlight-card",
+  "type": "registry:ui",
+  "title": "Spotlight Card",
+  "description": "A dark elevated surface that illuminates border and inner surfaces dynamically based on mouse pointer coordinates.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/SpotlightCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/spotlight-card.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

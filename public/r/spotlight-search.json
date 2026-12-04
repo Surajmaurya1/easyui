@@ -1,0 +1,37 @@
+{
+  "name": "spotlight-search",
+  "type": "registry:ui",
+  "title": "Spotlight Search",
+  "description": "A global command palette and search overlay triggered by ⌘K featuring real-time fuzzy filtering, moving active highlight springs, kbd shortcuts, and full keyboard navigation.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/SpotlightSearch.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/spotlight-search.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    },
+    {
+      "path": "src/lib/constants.ts",
+      "type": "registry:lib",
+      "target": "lib/constants.ts"
+    },
+    {
+      "path": "src/lib/AccessibleDialog.tsx",
+      "type": "registry:lib",
+      "target": "lib/AccessibleDialog.tsx"
+    }
+  ]
+}

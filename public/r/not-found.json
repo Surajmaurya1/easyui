@@ -1,0 +1,16 @@
+{
+  "name": "not-found",
+  "type": "registry:ui",
+  "title": "Not Found",
+  "description": "A minimal, production-ready 404 / route error component featuring floating spring-physics proximity displacement on individual glyphs, clear typography hierarchy, and accessible recovery actions.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/NotFound.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/not-found.tsx"
+    }
+  ]
+}

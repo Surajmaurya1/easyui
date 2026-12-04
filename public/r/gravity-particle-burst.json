@@ -1,0 +1,21 @@
+{
+  "name": "gravity-particle-burst",
+  "type": "registry:ui",
+  "title": "Gravity Particle Burst",
+  "description": "A pointer-triggered canvas particle burst with velocity, gravity, friction, and short-lived physical follow-through.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/GravityParticleBurst.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gravity-particle-burst.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

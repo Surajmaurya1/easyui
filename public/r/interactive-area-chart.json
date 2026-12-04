@@ -1,0 +1,16 @@
+{
+  "name": "interactive-area-chart",
+  "type": "registry:ui",
+  "title": "Interactive Area Chart",
+  "description": "A hand-written, dependency-free interactive SVG area chart with interruptible dataset morphing, Catmull-Rom spline resampling, scrubbing tooltip, and keyboard accessibility.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/InteractiveAreaChart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/interactive-area-chart.tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "hamburger-menu",
+  "type": "registry:ui",
+  "title": "Hamburger Menu",
+  "description": "An iconic three-line menu toggle that transforms smoothly into a symmetrical close symbol.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/HamburgerMenu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/hamburger-menu.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

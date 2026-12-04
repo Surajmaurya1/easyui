@@ -1,0 +1,26 @@
+{
+  "name": "typewriter-button",
+  "type": "registry:ui",
+  "title": "Typewriter Button",
+  "description": "An interactive button that reveals its label character-by-character with optional synthesized mechanical audio feedback.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/TypewriterButton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/typewriter-button.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

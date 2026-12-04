@@ -1,0 +1,21 @@
+{
+  "name": "donut-chart",
+  "type": "registry:ui",
+  "title": "Donut Chart",
+  "description": "A hand-written SVG donut and half-ring gauge with animated arcs, a live center readout, hover highlighting, and a legend that filters slices without collapsing the ring.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/DonutChart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/donut-chart.tsx"
+    },
+    {
+      "path": "src/lib/chart-primitives.tsx",
+      "type": "registry:lib",
+      "target": "lib/chart-primitives.tsx"
+    }
+  ]
+}

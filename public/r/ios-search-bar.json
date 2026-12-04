@@ -1,0 +1,27 @@
+{
+  "name": "ios-search-bar",
+  "type": "registry:ui",
+  "title": "iOS-style Search Bar",
+  "description": "A minimalist search pill that smoothly expands on focus and reveals quick-clear controls with spring animation.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/IOSSearchBar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/ios-search-bar.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

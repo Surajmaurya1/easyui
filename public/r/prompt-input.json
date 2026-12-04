@@ -1,0 +1,16 @@
+{
+  "name": "prompt-input",
+  "type": "registry:ui",
+  "title": "Prompt Input",
+  "description": "A production-ready AI chat composer with an auto-growing textarea, streaming stop control, attachment chips with drag-and-drop and paste, an accessible model picker, prompt history, and keyboard-first send behavior.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/PromptInput.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/prompt-input.tsx"
+    }
+  ]
+}

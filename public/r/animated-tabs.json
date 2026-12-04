@@ -1,0 +1,26 @@
+{
+  "name": "animated-tabs",
+  "type": "registry:ui",
+  "title": "Animated Tabs",
+  "description": "A tabbed switcher with physical pill indicator sliding smoothly between active items with content cross-fades.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AnimatedTabs.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/animated-tabs.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

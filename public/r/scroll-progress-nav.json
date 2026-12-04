@@ -1,0 +1,27 @@
+{
+  "name": "scroll-progress-nav",
+  "type": "registry:ui",
+  "title": "Scroll Progress Navigation",
+  "description": "A floating table-of-contents navigation pill that tracks scroll depth, dynamically morphs between resting and floating states, highlights active sections, and enables smooth scrolling.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ScrollProgressNav.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-progress-nav.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

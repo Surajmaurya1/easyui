@@ -1,0 +1,21 @@
+{
+  "name": "nimbu-mirchi",
+  "type": "registry:ui",
+  "title": "Nimbu Mirchi",
+  "description": "A hanging lemon-and-green-chilli charm that swings with realistic inertia in response to the pointer, built from layered physical springs rather than a single rigid illustration.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/NimbuMirchi.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/nimbu-mirchi.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

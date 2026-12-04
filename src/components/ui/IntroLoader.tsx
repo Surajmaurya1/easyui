@@ -147,7 +147,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({
           className={cn(
             'flex flex-col items-center justify-center select-none overflow-hidden',
             fullScreen
-              ? 'fixed inset-0 z-[100] bg-[#090909]'
+              ? 'fixed inset-0 z-[var(--z-overlay)] bg-[#090909]'
               : 'relative w-full h-80 sm:h-96',
             className
           )}

@@ -13,6 +13,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const UI_DIR = path.join(ROOT_DIR, 'src', 'components', 'ui');
 const REGISTRY_PATH = path.join(ROOT_DIR, 'registry.json');
 const PUBLIC_REGISTRY_PATH = path.join(ROOT_DIR, 'public', 'registry.json');
+const PUBLIC_R_DIR = path.join(ROOT_DIR, 'public', 'r');
 const CATALOG_INDEX_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'catalog-index.ts');
 const COMPONENT_ROUTES_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'component-routes.ts');
 const FEATURED_CATALOG_PATH = path.join(ROOT_DIR, 'src', 'components', 'registry', 'featured-catalog.ts');
@@ -357,6 +358,10 @@ function generateRegistryJson(components: DiscoveredComponent[]): void {
   const registryJson = JSON.stringify(registry, null, 2) + '\n';
   fs.writeFileSync(REGISTRY_PATH, registryJson, 'utf-8');
   fs.writeFileSync(PUBLIC_REGISTRY_PATH, registryJson, 'utf-8');
+  fs.mkdirSync(PUBLIC_R_DIR, { recursive: true });
+  for (const item of items) {
+    fs.writeFileSync(path.join(PUBLIC_R_DIR, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`, 'utf-8');
+  }
   console.log(`✓ Generated ${normalizeRelativePath(path.relative(ROOT_DIR, REGISTRY_PATH))} (${items.length} items)`);
 }
 

@@ -1,0 +1,21 @@
+{
+  "name": "text-scramble-decoder",
+  "type": "registry:ui",
+  "title": "Text Scramble Decoder",
+  "description": "A controlled text reveal that resolves scrambled glyphs into readable copy without changing the text semantics.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/TextScrambleDecoder.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/text-scramble-decoder.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

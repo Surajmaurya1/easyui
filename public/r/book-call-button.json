@@ -1,0 +1,21 @@
+{
+  "name": "book-call-button",
+  "type": "registry:ui",
+  "title": "Book Call Button",
+  "description": "A premium \"Book a call\" pill with a green expanding capsule. At rest, a 36% accent capsule holds a dotted arrow + label; on hover, the capsule fills the pill, the label slides out, and a phone icon with ringing lines fades in centered.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/BookCallButton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/book-call-button.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

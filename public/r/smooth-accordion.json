@@ -1,0 +1,27 @@
+{
+  "name": "smooth-accordion",
+  "type": "registry:ui",
+  "title": "Smooth Accordion",
+  "description": "An accordion component with physics height transition, rotating chevron indicators, and accessible keyboard toggles.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/SmoothAccordion.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/smooth-accordion.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

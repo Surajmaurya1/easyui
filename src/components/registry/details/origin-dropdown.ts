@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Light & Dark"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/origin-dropdown",
-  "installPromptHash": "838e3ddfa803e46ecf80c5cd4d800987b9a9d4d3e159c1fb3b9e77fb9cc51e71",
+  "installPromptHash": "30a0ed5a804e786314a0da4f000df2aa6502a4ecbb41a19024e93b80d88d9d2a",
   "features": [
     "Menu expansion originates from one of four sides (top/right/bottom/left)",
     "Snappy spring (springSnappy) with origin-based transform-origin per side",

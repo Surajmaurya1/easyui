@@ -1,0 +1,27 @@
+{
+  "name": "expandable-data-row",
+  "type": "registry:ui",
+  "title": "Expandable Data Row",
+  "description": "A polished table component with fluid accordion row unfolding, revealing deep metadata, audit activity feeds, and quick actions, with automatic card restructuring on mobile viewports.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ExpandableDataRow.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/expandable-data-row.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

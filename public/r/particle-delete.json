@@ -1,0 +1,16 @@
+{
+  "name": "particle-delete",
+  "type": "registry:ui",
+  "title": "Particle Delete",
+  "description": "Premium physics-driven particle dissolution delete animation that rasterizes components into thousands of authentic tiny pixels and disperses them smoothly before state removal.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ParticleDelete.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/particle-delete.tsx"
+    }
+  ]
+}

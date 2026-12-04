@@ -1,0 +1,16 @@
+{
+  "name": "ai-response",
+  "type": "registry:ui",
+  "title": "AI Response",
+  "description": "A production-ready, accessible AI response component supporting streaming markdown, syntax-styled code blocks, citations, feedback actions, and tool execution status.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AIResponse.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/ai-response.tsx"
+    }
+  ]
+}

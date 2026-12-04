@@ -1,0 +1,18 @@
+{
+  "name": "glyph-matrix",
+  "type": "registry:ui",
+  "title": "Glyph Matrix",
+  "description": "A high-performance, canvas-driven Matrix digital rain background effect featuring streaming Katakana and numeric glyphs, glowing head highlights, decaying phosphor trails, and interactive cursor disturbances.",
+  "files": [
+    {
+      "path": "src/components/ui/GlyphMatrix.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/glyph-matrix.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

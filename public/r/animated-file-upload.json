@@ -1,0 +1,27 @@
+{
+  "name": "animated-file-upload",
+  "type": "registry:ui",
+  "title": "Animated File Upload",
+  "description": "A minimal, physical drag-and-drop file uploader with smooth drop reaction, independent file upload tracking, progressive state morphing, and accessible retry flows.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AnimatedFileUpload.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/animated-file-upload.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

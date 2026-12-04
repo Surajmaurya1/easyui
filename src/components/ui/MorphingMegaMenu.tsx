@@ -260,18 +260,33 @@ export function MorphingMegaMenu({
 
   // Re-adjust anchor on window resize
   useEffect(() => {
+    const measure = (i: number) => {
+      const root = rootRef.current;
+      const el = triggerRefs.current[i];
+      if (!root || !el) return null;
+      const rootRect = root.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const rootW = rootRect.width || root.offsetWidth;
+      const center = elRect.left - rootRect.left + elRect.width / 2;
+      const size = sizes[i] ?? { w: 0, h: 0 };
+      const content = contentRefs.current[i];
+      const panelW = size.w > 0 ? size.w : content?.offsetWidth ?? 0;
+      const w = Math.min(panelW, rootW);
+      const x = clamp(center - w / 2, 0, Math.max(0, rootW - w));
+      return { rootW, center, x, w };
+    };
     const onResize = () => {
       if (open && rootRef.current && triggerRefs.current[index]) {
-        const g = geometry(index);
+        const g = measure(index);
         if (g) {
           setAnchor({ center: g.center, rootW: g.rootW });
-          arrowRaw.set(clampArrow(g.center, g));
+          arrowRaw.set(g.w > 44 ? clamp(g.center, g.x + 20, g.x + g.w - 20) : g.center);
         }
       }
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [open, index]);
+  }, [open, index, sizes, arrowRaw]);
 
   // Derived panel geometry
   const rawSize = getPanelSize(index);

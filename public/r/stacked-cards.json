@@ -1,0 +1,21 @@
+{
+  "name": "stacked-cards",
+  "type": "registry:ui",
+  "title": "Stacked Cards",
+  "description": "A responsive, scroll-driven stacking cards component built with Tailwind CSS and Framer Motion. Cards start aligned in a column and stack gracefully on scroll without hijacking page scrolling.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/StackedCards.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stacked-cards.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

@@ -30,15 +30,13 @@
 
 # 1. EXACT COLOR SYSTEM
 
-EasyUI uses a refined **dark neutral palette** matching the Claude interface aesthetic. Grayscale and dark charcoal surface steps establish surface elevation, visual hierarchy, and calm contrast without deep pitch blacks.
+EasyUI uses a neutral palette with light tokens in `:root` and dark tokens under `.dark`. Surface steps establish elevation and calm contrast in both themes.
 
 ### 1.1 Backgrounds & Surfaces
 
 #### Main Background (Page Canvas)
 - **Color name:** `bg` / Main Canvas
-- **Exact HEX:** `#151515`
-- **RGB:** `rgb(21, 21, 21)`
-- **HSL:** `hsl(0, 0%, 8.2%)`
+- **Exact HEX:** `#FAFAFA` light / `#111113` dark
 - **CSS variable:** `var(--bg)`
 - **Tailwind class:** `bg-background` or `bg-[#151515]`
 - **Where it is used:** `body`, `html`, main layout wrapper, App root, section canvas backgrounds, fullscreen preview stage, footer
@@ -47,9 +45,7 @@ EasyUI uses a refined **dark neutral palette** matching the Claude interface aes
 
 #### Surface Background (Default Cards & Containers)
 - **Color name:** `surface` / Component Surface
-- **Exact HEX:** `#202020`
-- **RGB:** `rgb(32, 32, 32)`
-- **HSL:** `hsl(0, 0%, 12.5%)`
+- **Exact HEX:** `#FFFFFF` light / `#1C1C1F` dark
 - **CSS variable:** `var(--surface)`
 - **Tailwind class:** `bg-surface` or `bg-[#202020]`
 - **Where it is used:** Component preview cards, catalog cards, showcase boxes, modal surface, CommandMenu container, SmoothAccordion, Philosophy cards
@@ -58,9 +54,7 @@ EasyUI uses a refined **dark neutral palette** matching the Claude interface aes
 
 #### Surface Raised (Elevated Elements, Controls & Inputs)
 - **Color name:** `surface-raised` / Elevated Surface
-- **Exact HEX:** `#242424`
-- **RGB:** `rgb(36, 36, 36)`
-- **HSL:** `hsl(0, 0%, 14.1%)`
+- **Exact HEX:** `#F1F1F2` light / `#18181A` dark
 - **CSS variable:** `var(--surface-raised)`
 - **Tailwind class:** `bg-surface-raised` or `bg-[#242424]`
 - **Where it is used:** Secondary buttons, raised control states, input fields, active tabs, floating docks, badges, table headers, toolbar containers
@@ -69,9 +63,7 @@ EasyUI uses a refined **dark neutral palette** matching the Claude interface aes
 
 #### Surface Hover (Interactive Hover Target)
 - **Color name:** `surface-hover`
-- **Exact HEX:** `#262626` / `#2C2C2C`
-- **RGB:** `rgb(38, 38, 38)`
-- **HSL:** `hsl(0, 0%, 14.9%)`
+- **Exact HEX:** `#F4F4F5` light / `#202023` dark
 - **CSS variable:** `var(--surface-hover)`
 - **Tailwind class:** `bg-surface-hover` or `hover:bg-[#262626]`
 - **Where it is used:** Hover background on buttons, accordion headers, dropdown rows, ghost buttons, command list rows
@@ -170,18 +162,18 @@ EasyUI uses a refined **dark neutral palette** matching the Claude interface aes
 
 ### 1.4 Accent & Indicators
 
-#### Primary Accent (Monochrome Light Neutral)
+#### Primary Accent (Theme-Aware Neutral)
 - **Color name:** `accent`
-- **Exact HEX:** `#F5F5F5`
+- **Exact HEX:** `#0A0A0A` light / `#F2F2F3` dark
 - **CSS variable:** `var(--accent)`
 - **Tailwind class:** `bg-accent` or `text-accent`
 - **Where it is used:** Primary buttons, active tabs, checked state pills
 - **Source:** `src/styles/tokens.css` (line 30), `tailwind.config.js` (line 28)
 
 #### Accent Subtle & Glow
-- **`accent-subtle`:** `rgba(255, 255, 255, 0.06)`
-- **`accent-glow`:** `rgba(255, 255, 255, 0.08)`
-- **`accent-ring`:** `rgba(255, 255, 255, 0.2)`
+- **`accent-subtle`:** `rgba(10, 10, 10, 0.05)` light / `rgba(242, 242, 243, 0.06)` dark
+- **`accent-glow`:** `rgba(10, 10, 10, 0.06)` light / `rgba(242, 242, 243, 0.08)` dark
+- **`accent-ring`:** `rgba(10, 10, 10, 0.15)` light / `rgba(242, 242, 243, 0.20)` dark
 
 #### Active Indicator Blue (Telemetry & Highlights)
 - **Exact HEX:** `#3B82F6`
@@ -457,9 +449,9 @@ Every motion transition is strictly defined in `src/lib/motion-tokens.ts`.
   ```ts
   {
     type: "spring",
-    stiffness: 280,
-    damping: 30,
-    mass: 0.8
+    stiffness: 170,
+    damping: 26,
+    mass: 0.9
   }
   ```
 * **Where used:** `AnimatedTabs.tsx` (content fade/slide), `SmoothAccordion.tsx` (height reveal)
@@ -470,8 +462,8 @@ Every motion transition is strictly defined in `src/lib/motion-tokens.ts`.
   ```ts
   {
     type: "spring",
-    stiffness: 400,
-    damping: 25,
+    stiffness: 380,
+    damping: 30,
     mass: 0.5
   }
   ```
@@ -483,9 +475,9 @@ Every motion transition is strictly defined in `src/lib/motion-tokens.ts`.
   ```ts
   {
     type: "spring",
-    stiffness: 320,
-    damping: 28,
-    mass: 0.9
+    stiffness: 220,
+    damping: 32,
+    mass: 1.0
   }
   ```
 * **Where used:** `AnimatedTabs.tsx` (`layoutId` active tab pill), `MorphingDialog.tsx` (`layoutId` dialog container)
@@ -496,9 +488,9 @@ Every motion transition is strictly defined in `src/lib/motion-tokens.ts`.
   ```ts
   {
     type: "spring",
-    stiffness: 350,
-    damping: 22,
-    mass: 0.6
+    stiffness: 320,
+    damping: 24,
+    mass: 0.7
   }
   ```
 * **Where used:** `NotificationStack.tsx` (card drag, enter, exit, and stack offset)
@@ -507,15 +499,15 @@ Every motion transition is strictly defined in `src/lib/motion-tokens.ts`.
 * **`easeSoft`:**
   ```ts
   {
-    duration: 0.22,
-    ease: [0.16, 1, 0.3, 1]
+    duration: 0.32,
+    ease: [0.22, 1, 0.36, 1]
   }
   ```
   *Where used:* `MorphingDialog.tsx` (backdrop fade), `Navbar.tsx` (mobile menu dropdown)
 * **`easeFast`:**
   ```ts
   {
-    duration: 0.15,
+    duration: 0.2,
     ease: [0.2, 0, 0, 1]
   }
   ```
@@ -566,15 +558,15 @@ EasyUI uses an accessible, restrained focus ring system.
   outline: none;
 }
 .focus-ring:focus-visible {
-  outline: 2px solid rgba(56, 189, 248, 0.5);
-  outline-offset: 2px;
+  outline: 1px solid var(--accent-ring);
+  outline-offset: 1px;
 }
 ```
-* **Ring Outline Width:** `2px`
-* **Ring Offset:** `2px`
-* **Ring Color:** `rgba(56, 189, 248, 0.5)` (Sky-400 at 50% opacity)
+* **Ring Outline Width:** `1px`
+* **Ring Offset:** `1px`
+* **Ring Color:** `var(--accent-ring)` (theme-aware: 15% black in light mode, 20% white in dark mode)
 * **Trigger:** strictly `:focus-visible` (no intrusive focus outline on mouse click, only on keyboard navigation)
-* **Input Elements:** `focus:outline-none` with surrounding container border highlight (`border-[#2A2A2A]`)
+* **Inputs:** use a visible `focus-visible` outline or an equally clear border/ring replacement. Do not remove keyboard focus indication.
 
 ---
 
@@ -655,7 +647,7 @@ EasyUI adheres to Tailwind's mobile-first responsive breakpoints:
 | **Default** | `#080808` / `#0A0A0A` | `#161616` / `#1D1D1D` | `#F5F5F5` (headings), `#808080` (body) | — |
 | **Hover** | `#101010` (controls) | `#2A2A2A` / `#262626` | `#F5F5F5` / `#FFFFFF` | Subtle scale, arrow nudge, spotlight glow |
 | **Active / Press** | `#1A1A1A` | `#282828` | `#FFFFFF` | `whileTap={{ scale: 0.96 }}` (springSnappy) |
-| **Focus** | (unchanged) | Container border `#2A2A2A` | (unchanged) | `outline: 2px solid rgba(56, 189, 248, 0.5)` offset 2px |
+| **Focus** | (unchanged) | Container border follows theme | (unchanged) | `.focus-ring` uses `1px solid var(--accent-ring)` offset 1px |
 | **Disabled** | `#070707` | `#161616` | `#555555` | `opacity-30 cursor-not-allowed` |
 | **Selected** | `#181818` | `#282828` / `#2A2A2A` | `#F5F5F5` | White indicator dot or morphing pill background |
 | **Success (Feedback)** | `#141414` | `#222222` | `#FFFFFF` | `<Check>` icon reveal, 2000ms duration |
@@ -664,10 +656,10 @@ EasyUI adheres to Tailwind's mobile-first responsive breakpoints:
 
 # 15. DESIGN PRINCIPLES
 
-1. **Monochrome Dominance:** The interface is built upon a tailored 10-step neutral dark grayscale hierarchy (`#050505` to `#F5F5F5`). No saturated accent backgrounds exist.
+1. **Monochrome Dominance:** The interface uses theme-aware neutral grays. Blue is reserved for active indicators and chart data.
 2. **Atmospheric Depth:** Visual depth is created by stacking slightly elevated dark surfaces with 1px borders and subtle ambient blur reflections rather than drop shadows.
 3. **Physical Motion:** Animations are never linear or basic ease-in-out; every interaction is driven by Framer Motion spring physics with real mass, damping, and stiffness.
-4. **Restrained Blue Focus:** `rgba(56, 189, 248, 0.5)` is strictly reserved for accessibility focus rings and sensor beams.
+4. **Visible Focus:** Keyboard focus uses the theme-aware `--accent-ring` token and a visible outline.
 5. **Unified Typography:** `Geist` is used for all narrative and headings; `JetBrains Mono` is used for technical data, commands, tags, and metrics.
 6. **Subtle Tactility:** Interactive elements respond to cursor proximity (magnetic pull, spotlight mask, 3D tilt glare).
 7. **Copy-Paste Architecture:** Components are self-contained TypeScript + Tailwind CSS files with zero vendor lock-in wrappers.
@@ -680,35 +672,30 @@ EasyUI adheres to Tailwind's mobile-first responsive breakpoints:
 # 16. MACHINE-READABLE TOKEN TABLE
 
 ```text
-EASYUI DESIGN TOKENS (CLAUDE DARK NEUTRAL SYSTEM)
+EASYUI DESIGN TOKENS (LIGHT AND DARK)
 
 Background & Surfaces:
-- main-canvas (bg): #151515
-- component-surface: #202020
-- surface-raised: #242424
-- surface-hover: #262626
-- code-inner: #151515
-- code-deck: #202020
-- code-titlebar: #242424
+- main-canvas (bg): #FAFAFA light / #111113 dark
+- component-surface: #FFFFFF light / #1C1C1F dark
+- surface-raised: #F1F1F2 light / #18181A dark
+- surface-hover: #F4F4F5 light / #202023 dark
 
 Foreground / Typography:
-- primary (text-primary): #F5F5F5
-- secondary (text-secondary): #A3A3A3
-- muted (text-muted): #737373
-- subtle-icon (text-subtle): #8A8A8A
+- primary (text-primary): #0A0A0A light / #F2F2F3 dark
+- secondary (text-secondary): #52525B light / #A1A1A6 dark
+- muted (text-muted): #71717A light / #6F6F75 dark
+- subtle-icon (text-subtle): #62626B light / #929298 dark
 - pure-white: #FFFFFF
 
 Accent & Indicators:
-- primary-accent: #F5F5F5
-- accent-subtle: rgba(255, 255, 255, 0.06)
-- accent-glow: rgba(255, 255, 255, 0.08)
-- accent-ring: rgba(255, 255, 255, 0.20)
+- primary-accent: #0A0A0A light / #F2F2F3 dark
+- accent-ring: rgba(10, 10, 10, 0.15) light / rgba(242, 242, 243, 0.20) dark
 - indicator-blue: #3B82F6
 
 Borders:
-- default (border): #363636
-- hover (border-hover): #484848 / #4A4A4A
-- subtle (border-subtle): #2C2C2C
+- default (border): #E4E4E7 light / #29292C dark
+- hover (border-hover): #D4D4D8 light / #343438 dark
+- subtle (border-subtle): #EDEDEF light / #18181A dark
 
 Radius:
 - small: 6px (rounded-md)
@@ -730,12 +717,12 @@ Typography:
 - tag: text-[10px] font-mono
 
 Animation Springs:
-- gentle: { stiffness: 280, damping: 30, mass: 0.8 }
-- snappy: { stiffness: 400, damping: 25, mass: 0.5 }
-- morph: { stiffness: 320, damping: 28, mass: 0.9 }
-- responsive: { stiffness: 350, damping: 22, mass: 0.6 }
-- ease-soft: { duration: 0.22, ease: [0.16, 1, 0.3, 1] }
-- ease-fast: { duration: 0.15, ease: [0.2, 0, 0, 1] }
+- gentle: { stiffness: 170, damping: 26, mass: 0.9 }
+- snappy: { stiffness: 380, damping: 30, mass: 0.5 }
+- morph: { stiffness: 220, damping: 32, mass: 1.0 }
+- responsive: { stiffness: 320, damping: 24, mass: 0.7 }
+- ease-soft: { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+- ease-fast: { duration: 0.2, ease: [0.2, 0, 0, 1] }
 ```
 
 ---
@@ -744,33 +731,40 @@ Animation Springs:
 
 | Token / Asset | Exact Value | Source File & Line Number |
 | :--- | :--- | :--- |
-| `var(--bg)` | `#151515` | `src/styles/tokens.css:3`, `tailwind.config.js:11` |
-| `var(--surface)` | `#202020` | `src/styles/tokens.css:4`, `tailwind.config.js:13` |
-| `var(--surface-hover)` | `#262626` | `src/styles/tokens.css:5`, `tailwind.config.js:14` |
-| `var(--surface-raised)` | `#242424` | `src/styles/tokens.css:6`, `tailwind.config.js:15` |
-| `var(--border)` | `#363636` | `src/styles/tokens.css:9`, `tailwind.config.js:18` |
-| `var(--border-hover)` | `#484848` | `src/styles/tokens.css:10`, `tailwind.config.js:19` |
-| `var(--border-subtle)` | `#2C2C2C` | `src/styles/tokens.css:11`, `tailwind.config.js:20` |
+| `var(--bg)` | `#FAFAFA` light / `#111113` dark | `src/styles/tokens.css` |
+| `var(--surface)` | `#FFFFFF` light / `#1C1C1F` dark | `src/styles/tokens.css` |
+| `var(--surface-hover)` | `#F4F4F5` light / `#202023` dark | `src/styles/tokens.css` |
+| `var(--surface-raised)` | `#F1F1F2` light / `#18181A` dark | `src/styles/tokens.css` |
+| `var(--border)` | `#E4E4E7` light / `#29292C` dark | `src/styles/tokens.css` |
+| `var(--border-hover)` | `#D4D4D8` light / `#343438` dark | `src/styles/tokens.css` |
+| `var(--border-subtle)` | `#ECECEF` light / `#242427` dark | `src/styles/tokens.css` |
 | `var(--font-sans)` | `'Geist', 'Geist Sans', 'Inter', ...` | `src/styles/tokens.css:14`, `tailwind.config.js:36` |
 | `var(--font-mono)` | `'JetBrains Mono', 'Fira Code', monospace` | `src/styles/tokens.css:17`, `tailwind.config.js:40` |
-| `var(--text-primary)` | `#F5F5F5` | `src/styles/tokens.css:24`, `tailwind.config.js:23` |
-| `var(--text-secondary)` | `#A3A3A3` | `src/styles/tokens.css:25`, `tailwind.config.js:24` |
-| `var(--text-muted)` | `#737373` | `src/styles/tokens.css:26`, `tailwind.config.js:25` |
-| `var(--text-subtle)` | `#8A8A8A` | `src/styles/tokens.css:27`, `tailwind.config.js:26` |
-| `var(--accent)` | `#F5F5F5` | `src/styles/tokens.css:30`, `tailwind.config.js:29` |
-| `var(--indicator-active)`| `#3B82F6` | `src/styles/tokens.css:34`, `tailwind.config.js:32` |
+| `var(--text-primary)` | `#111113` light / `#F2F2F3` dark | `src/styles/tokens.css` |
+| `var(--text-secondary)` | `#52525B` light / `#A1A1A6` dark | `src/styles/tokens.css` |
+| `var(--text-muted)` | `#71717A` light / `#6F6F75` dark | `src/styles/tokens.css` |
+| `var(--text-subtle)` | `#62626B` light / `#929298` dark | `src/styles/tokens.css` |
+| `var(--text-disabled)` | `#A1A1AA` light / `#6F6F75` dark | `src/styles/tokens.css` |
+| `var(--accent)` | `#0A0A0A` light / `#F2F2F3` dark | `src/styles/tokens.css` |
+| `var(--indicator-active)`| `#3B82F6` | `src/styles/tokens.css` |
 | `var(--radius-sm)` | `6px` | `src/styles/tokens.css:37` |
 | `var(--radius-md)` | `10px` | `src/styles/tokens.css:38` |
 | `var(--radius-lg)` | `14px` | `src/styles/tokens.css:39` |
 | `var(--radius-xl)` | `20px` | `src/styles/tokens.css:40` |
 | `var(--radius-full)` | `9999px` | `src/styles/tokens.css:41` |
+| `var(--z-sticky)` | `20` | `src/styles/tokens.css` |
+| `var(--z-dropdown)` | `40` | `src/styles/tokens.css` |
+| `var(--z-overlay)` | `60` | `src/styles/tokens.css` |
+| `var(--z-modal)` | `70` | `src/styles/tokens.css` |
+| `var(--z-toast)` | `80` | `src/styles/tokens.css` |
+| `var(--z-cursor)` | `90` | `src/styles/tokens.css` |
 | `var(--shadow-subtle)` | `0 1px 2px 0 rgba(0,0,0,0.25)...` | `src/styles/tokens.css:44` |
 | `var(--shadow-elevated)` | `0 10px 25px -8px rgba(0,0,0,0.4)...` | `src/styles/tokens.css:45` |
 | `var(--shadow-glow)` | `0 0 15px -3px rgba(255,255,255,0.08)` | `src/styles/tokens.css:46` |
-| `springGentle` | `{ stiffness: 280, damping: 30, mass: 0.8 }` | `src/lib/motion-tokens.ts:10–15` |
-| `springSnappy` | `{ stiffness: 400, damping: 25, mass: 0.5 }` | `src/lib/motion-tokens.ts:17–22` |
-| `springMorph` | `{ stiffness: 320, damping: 28, mass: 0.9 }` | `src/lib/motion-tokens.ts:24–31` |
-| `springResponsive` | `{ stiffness: 350, damping: 22, mass: 0.6 }` | `src/lib/motion-tokens.ts:33–39` |
-| `easeSoft` | `{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }` | `src/lib/motion-tokens.ts:42–45` |
-| `easeFast` | `{ duration: 0.15, ease: [0.2, 0, 0, 1] }` | `src/lib/motion-tokens.ts:47–50` |
+| `springGentle` | `{ stiffness: 170, damping: 26, mass: 0.9 }` | `src/lib/motion-tokens.ts` |
+| `springSnappy` | `{ stiffness: 380, damping: 30, mass: 0.5 }` | `src/lib/motion-tokens.ts` |
+| `springMorph` | `{ stiffness: 220, damping: 32, mass: 1.0 }` | `src/lib/motion-tokens.ts` |
+| `springResponsive` | `{ stiffness: 320, damping: 24, mass: 0.7 }` | `src/lib/motion-tokens.ts` |
+| `easeSoft` | `{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }` | `src/lib/motion-tokens.ts` |
+| `easeFast` | `{ duration: 0.2, ease: [0.2, 0, 0, 1] }` | `src/lib/motion-tokens.ts` |
 | App Main Background | `bg-[#151515] text-[#F5F5F5]` | `src/App.tsx` |\n

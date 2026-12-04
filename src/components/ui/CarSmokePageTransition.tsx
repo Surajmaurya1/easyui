@@ -1105,7 +1105,7 @@ export const CarSmokePageTransition: React.FC<CarSmokePageTransitionProps> = ({
       {/* Global Fixed Cinematic Animation Overlay */}
       {typeof document !== 'undefined' && state !== 'idle' && (
         <div
-          className="fixed inset-0 z-[9999] pointer-events-none overflow-hidden"
+          className="fixed inset-0 z-[var(--z-overlay)] pointer-events-none overflow-hidden"
           aria-hidden="true"
         >
           {/* 1. Smoke Plumes, Skid Marks & Speed Lines Canvas */}

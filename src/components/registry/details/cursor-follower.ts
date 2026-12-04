@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Micro-Animation"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/cursor-follower",
-  "installPromptHash": "06a23bdab5cab1b4d0dfa7313c3ba2ec2b6bb974c8ba3039a46924b71c8a6d6c",
+  "installPromptHash": "2822a8d1b4ff726803b71bae6351c115420b9f142c80396de3f75de0a20699aa",
   "features": [
     "Configurable spring dynamics (stiffness, damping, and mass)",
     "Dynamic velocity scaling when pointer is in motion",

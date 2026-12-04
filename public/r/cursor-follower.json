@@ -1,0 +1,21 @@
+{
+  "name": "cursor-follower",
+  "type": "registry:ui",
+  "title": "Cursor Follower",
+  "description": "A smooth spring-based cursor follower with customizable physics, velocity scaling, and custom child icons or badges.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/CursorFollower.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/cursor-follower.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

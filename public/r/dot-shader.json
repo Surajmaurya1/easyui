@@ -1,0 +1,18 @@
+{
+  "name": "dot-shader",
+  "type": "registry:ui",
+  "title": "Dot Shader",
+  "description": "A GPU-accelerated interactive dot matrix background shader with magnetic cursor repulsion, proximity illumination glow, dynamic lens scaling, and ambient wave motion.",
+  "files": [
+    {
+      "path": "src/components/ui/DotShader.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dot-shader.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

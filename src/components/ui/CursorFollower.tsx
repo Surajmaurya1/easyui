@@ -122,7 +122,7 @@ export const CursorFollower: React.FC<CursorFollowerProps> = ({
     <motion.div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none fixed left-0 top-0 z-[9999]',
+        'pointer-events-none fixed left-0 top-0 z-[var(--z-cursor)]',
         'flex items-center justify-center rounded-full',
         'will-change-transform select-none',
         className

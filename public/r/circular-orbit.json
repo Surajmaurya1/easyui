@@ -1,0 +1,21 @@
+{
+  "name": "circular-orbit",
+  "type": "registry:ui",
+  "title": "Circular Orbit",
+  "description": "A circular gallery of image tiles orbiting around a centered title. All motion runs on a single MotionValue driven by useAnimationFrame, so no React renders per frame.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/CircularOrbit.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/circular-orbit.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}
