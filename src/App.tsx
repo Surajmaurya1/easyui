@@ -7,12 +7,11 @@ import type { ComponentCatalogIndex } from './types/component';
 import { useAnalyticsTracker } from './lib/analytics';
 import { useSEO } from './lib/seo';
 import { scrollToTop } from './lib/utils';
-import { AlertCircle, ArrowLeft, ArrowRight, Grid, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Grid } from 'lucide-react';
 import { lazyWithPreload } from './lib/lazy-preload';
 
 import { HeroSection as HeroSectionComponent } from './components/sections/HeroSection';
 import { SponsoredBy } from './components/sponsors/SponsoredBy';
-import { trackSponsorCta } from './lib/sponsor-tracking';
 
 export const ComponentDetailPage = lazyWithPreload(() => import('./components/docs/ComponentDetailPage'));
 export const DocsPage = lazyWithPreload(() => import('./components/docs/DocsPage'));
@@ -239,7 +238,6 @@ export interface AppProps {
 
 export function App({ initialPath }: AppProps = {}) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isLaunchOfferVisible, setIsLaunchOfferVisible] = useState(true);
   const [routeState, setRouteState] = useState<RouteState>(() => {
     return parseRouteFromUrl(initialPath);
   });
@@ -377,37 +375,6 @@ export function App({ initialPath }: AppProps = {}) {
       className="min-h-screen bg-background text-text-primary font-sans selection:bg-accent/25 selection:text-text-primary"
       style={activeView === 'sponsors' || activeView === 'sponsor-success' ? { fontFamily: 'var(--font-body)' } : undefined}
     >
-      {activeView === 'showcase' && isLaunchOfferVisible && (
-        <div
-          style={{ fontFamily: 'var(--font-body)' }}
-          className="relative flex min-h-9 items-center justify-center bg-background px-12 text-center text-[11px] font-medium text-white sm:text-[12px]"
-        >
-          <a
-            href="/sponsors"
-            aria-label="Launch offer: Sponsor EasyUI for $49 per month"
-            onClick={(event) => {
-              trackSponsorCta({ placement: 'home' });
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              handleNavigateSponsors();
-            }}
-            className="flex items-center justify-center gap-2 transition-colors hover:text-white/75 focus-ring"
-          >
-            <span>Launch offer: Sponsor EasyUI for $49 / month</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            aria-label="Hide launch offer"
-            title="Hide launch offer"
-            onClick={() => setIsLaunchOfferVisible(false)}
-            className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-ring"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-
       {/* Navigation */}
       <Navbar
         onOpenSearch={handleOpenSearch}
