@@ -10,7 +10,6 @@ export { MAX_SLOTS, sponsors, type Sponsor } from './sponsor-data';
  */
 export const SPONSOR_PRICE = 49;
 export const stats = {
-  updatedAt: 'Nov 2, 2026',
   last30d: { visitors: '100K+', pageViews: '410K+' },
 } as const;
 

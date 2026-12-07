@@ -198,7 +198,7 @@ export const SponsorsPage: React.FC = () => {
             </div>
 
             <p className="mt-3 text-right text-[12px] text-text-muted">
-              Last 30 days, from Tracwell. Checked Nov 2, 2026
+              Last 30 days, from Tracwell
             </p>
           </section>
         </Reveal>
