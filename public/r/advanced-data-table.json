@@ -1,0 +1,22 @@
+{
+  "name": "advanced-data-table",
+  "type": "registry:ui",
+  "title": "Advanced Data Table",
+  "description": "A powerful, accessible data table component with multi-column sorting, faceted filters, global search, row selection, bulk actions, expandable sub-rows, and pagination.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AdvancedDataTable.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/advanced-data-table.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

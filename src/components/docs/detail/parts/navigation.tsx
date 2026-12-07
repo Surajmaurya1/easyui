@@ -104,10 +104,11 @@ export const MobileSidebarDrawer: React.FC<NavigationProps> = ({ component, mobi
                   <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-text-subtle pointer-events-none" />
                   <input
                     type="text"
+                    aria-label="Filter components"
                     value={sidebarFilter}
                     onChange={(e) => setSidebarFilter(e.target.value)}
                     placeholder="Filter components..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#F1F1F2] dark:bg-[#18181B] border border-black/[0.04] dark:border-white/[0.06] text-[16px] text-text-primary placeholder-text-muted focus:outline-none focus:border-text-subtle transition-colors"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#F1F1F2] dark:bg-[#18181B] border border-black/[0.04] dark:border-white/[0.06] text-[16px] text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:border-text-subtle transition-colors"
                   />
                 </div>
                 {/* Items */}
@@ -154,10 +155,11 @@ isDesktopSidebarOpen && (
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-text-subtle pointer-events-none" />
                 <input
                   type="text"
+                  aria-label="Filter components"
                   value={sidebarFilter}
                   onChange={(e) => setSidebarFilter(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-[#F1F1F2] dark:bg-[#18181B] border border-black/[0.04] dark:border-white/[0.06] text-[13px] text-text-primary placeholder-text-muted focus:outline-none focus:border-text-subtle transition-colors"
+                  className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-[#F1F1F2] dark:bg-[#18181B] border border-black/[0.04] dark:border-white/[0.06] text-[13px] text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:border-text-subtle transition-colors"
                 />
                 {sidebarFilter && (
                   <button

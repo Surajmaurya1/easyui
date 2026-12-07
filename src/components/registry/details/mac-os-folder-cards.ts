@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Minimal"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/mac-os-folder-cards",
-  "installPromptHash": "4f05afc7790716e37d6c2d0fa47f0dc20d713ebdee9f1d11684278c32498ad61",
+  "installPromptHash": "065615c54ffb88f16578dae9d878b9dcaaaa08ada61722f2e7b09db809e638d5",
   "features": [
     "Porcelain-white macOS folder silhouette with 3D flap hinge and cards peeking from pocket",
     "Interactive hover parallax lifts cards and tilts folder flap in 3D perspective",

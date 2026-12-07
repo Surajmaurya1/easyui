@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Tailwind"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/form",
-  "installPromptHash": "d474a9554051e7b16a222d3c0b1d53946dc531c4221a644ecd9d03c4da0226f6",
+  "installPromptHash": "9ac53cd81c4334307a5168c01ab2418b8ab1066c2ae0b7a906afa5fb2910d70b",
   "features": [
     "Modular layout primitives: Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage",
     "Comprehensive controls: Input, Textarea, Select, Checkbox, RadioGroup, Switch",

@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Spring Physics"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/animated-file-upload",
-  "installPromptHash": "72dac80c7563e6553e6392895d604656b728bcff9f99c22832958b5d38bb6258",
+  "installPromptHash": "4d0463a9a20d9e63d31931277d0720595c6670d77ae082b53f3ba70b5d36f475",
   "features": [
     "Subtle physical dropzone scaling and border reaction without exaggerated AI glow",
     "Automatic mime-type detection and contextual file icon attribution",

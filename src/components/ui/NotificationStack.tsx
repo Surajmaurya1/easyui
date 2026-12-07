@@ -72,7 +72,7 @@ export const NotificationStack: React.FC<NotificationStackProps> = ({
       case 'success':
         return <CheckCircle2 className="w-4 h-4 text-white" />;
       case 'warning':
-        return <AlertCircle className="w-4 h-4 text-[#D4D4D4]" />;
+        return <AlertCircle className="w-4 h-4 text-text-secondary" />;
       default:
         return <Info className="w-4 h-4 text-[#ECECEC]" />;
     }
@@ -81,20 +81,20 @@ export const NotificationStack: React.FC<NotificationStackProps> = ({
   return (
     <div className={cn('flex flex-col gap-3 max-w-sm w-full select-none', className)}>
       <div className="flex items-center justify-between px-1">
-        <div className="flex items-center gap-2 text-xs font-medium text-[#A1A1A1]">
-          <Bell className="w-3.5 h-3.5 text-[#525252]" />
+        <div className="flex items-center gap-2 text-xs font-medium text-text-secondary">
+          <Bell className="w-3.5 h-3.5 text-text-subtle" />
           <span>Notifications ({notifications.length})</span>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={addSampleNotification}
-            className="text-[11px] text-[#FAFAFA] hover:text-white font-medium transition-colors cursor-pointer"
+            className="text-[11px] text-text-primary hover:text-white font-medium transition-colors cursor-pointer"
           >
             + Simulate
           </button>
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="text-[11px] text-[#6B6B6B] hover:text-[#A1A1A1] transition-colors cursor-pointer"
+            className="text-[11px] text-text-subtle hover:text-text-secondary transition-colors cursor-pointer"
           >
             {isExpanded ? 'Stack' : 'Expand'}
           </button>
@@ -107,7 +107,7 @@ export const NotificationStack: React.FC<NotificationStackProps> = ({
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="p-6 text-center rounded-xl border border-[#1F1F1F] bg-[#0E0E0E] text-xs text-[#6B6B6B]"
+              className="p-6 text-center rounded-xl border border-border bg-surface text-xs text-text-subtle"
             >
               No pending notifications
             </motion.div>
@@ -143,24 +143,24 @@ export const NotificationStack: React.FC<NotificationStackProps> = ({
                     left: 0,
                     right: 0,
                   }}
-                  className="rounded-xl border border-[#1F1F1F] bg-[#0E0E0E] p-3.5 shadow-md cursor-grab active:cursor-grabbing hover:border-[#4A4A4A] transition-colors"
+                  className="rounded-xl border border-border bg-surface p-3.5 shadow-md cursor-grab active:cursor-grabbing hover:border-border-hover transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5">
                       <div className="mt-0.5 shrink-0">{getIcon(item.type)}</div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-xs font-semibold text-[#FAFAFA]">{item.title}</h4>
-                          <span className="text-[10px] text-[#6B6B6B]">{item.time}</span>
+                          <h4 className="text-xs font-semibold text-text-primary">{item.title}</h4>
+                          <span className="text-[10px] text-text-subtle">{item.time}</span>
                         </div>
-                        <p className="text-[11px] text-[#A1A1A1] mt-0.5 leading-snug">
+                        <p className="text-[11px] text-text-secondary mt-0.5 leading-snug">
                           {item.description}
                         </p>
                       </div>
                     </div>
                     <button
                       onClick={() => dismiss(item.id)}
-                      className="text-[#525252] hover:text-[#FAFAFA] p-0.5 rounded transition-colors cursor-pointer"
+                      className="text-text-subtle hover:text-text-primary p-0.5 rounded transition-colors cursor-pointer"
                       aria-label="Dismiss"
                     >
                       <X className="w-3.5 h-3.5" />

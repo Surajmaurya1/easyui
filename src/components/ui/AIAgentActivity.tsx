@@ -223,6 +223,16 @@ export const AgentActivityItem: React.FC<AgentActivityItemProps> = ({
       <div className="flex-1 min-w-0 pb-4 sm:pb-5">
         <div
           onClick={() => hasDetails && toggleExpand(activity.id)}
+          role={hasDetails ? 'button' : undefined}
+          tabIndex={hasDetails ? 0 : undefined}
+          aria-expanded={hasDetails ? isExpanded : undefined}
+          aria-controls={hasDetails ? `activity-details-${activity.id}` : undefined}
+          onKeyDown={(event) => {
+            if (hasDetails && (event.key === 'Enter' || event.key === ' ')) {
+              event.preventDefault();
+              toggleExpand(activity.id);
+            }
+          }}
           className={cn(
             'select-none transition-colors',
             hasDetails && 'cursor-pointer group/row'
@@ -269,6 +279,7 @@ export const AgentActivityItem: React.FC<AgentActivityItemProps> = ({
         <AnimatePresence>
           {hasDetails && isExpanded && (
             <motion.div
+              id={`activity-details-${activity.id}`}
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}

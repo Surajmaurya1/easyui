@@ -1,0 +1,21 @@
+{
+  "name": "animated-number",
+  "type": "registry:ui",
+  "title": "Animated Number Morph",
+  "description": "An Apple-grade smooth rolling digit counter that independently morphs individual numerical columns with physics-based springs, locale commas, currencies, and compact notation.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AnimatedNumber.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/animated-number.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

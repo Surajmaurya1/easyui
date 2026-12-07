@@ -15,8 +15,8 @@ export default function ComponentDemo(props: DemoProps) {
   const { demoKey } = props;
 return (
         <div className="py-12 flex flex-col items-center justify-center gap-6">
-          <div className="relative w-full max-w-md h-36 rounded-2xl bg-[#0E0E0E] border border-[#1F1F1F] flex items-center justify-center overflow-hidden shadow-md">
-            <span className="text-xs text-[#6B6B6B]">Hover proximity to expand actions</span>
+          <div className="relative w-full max-w-md h-36 rounded-2xl bg-surface border border-border flex items-center justify-center overflow-hidden shadow-md">
+            <span className="text-xs text-text-subtle">Hover proximity to expand actions</span>
             <SmallFloatingDock
               key={demoKey}
               position="bottom-center"

@@ -33,7 +33,7 @@ export default function ComponentDemo(props: DemoProps) {
             triggerClassName="justify-center text-white"
             triggerStyle={{ width: 44, height: 44, padding: 0, borderRadius: '50%' }}
             trigger={
-              <span aria-hidden="true" className="flex h-full w-full items-center justify-center rounded-full bg-black dark:bg-[#0E0E0E]">
+              <span aria-hidden="true" className="flex h-full w-full items-center justify-center rounded-full bg-black dark:bg-surface">
                 <UserRound size={24} />
               </span>
             }

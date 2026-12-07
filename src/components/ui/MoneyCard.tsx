@@ -310,7 +310,7 @@ function Sheet({
       {open && (
         <motion.div
           key="layer"
-          className="fixed inset-0 z-[100]"
+          className="fixed inset-0 z-[var(--z-modal)]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

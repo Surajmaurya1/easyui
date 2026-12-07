@@ -70,7 +70,7 @@ export const ComponentCard: React.FC<ComponentCardProps> = ({
           <button
             type="button"
             onClick={handleCopyCLI}
-            className="p-1.5 rounded-md bg-surface/80 backdrop-blur border border-border text-text-muted hover:text-text-primary hover:border-border-hover dark:bg-black/60 dark:border-white/10 dark:text-[#525252] dark:hover:text-white dark:hover:border-white/30 transition-colors focus-ring cursor-pointer"
+            className="p-1.5 rounded-md bg-surface/80 backdrop-blur border border-border text-text-muted hover:text-text-primary hover:border-border-hover dark:bg-black/60 dark:border-white/10 dark:text-text-subtle dark:hover:text-white dark:hover:border-white/30 transition-colors focus-ring cursor-pointer"
             title="Copy CLI command"
             aria-label={`Copy CLI command for ${component.name}`}
           >
@@ -89,9 +89,9 @@ export const ComponentCard: React.FC<ComponentCardProps> = ({
       {/* Component Footer — large title, prominent persistent arrow */}
       <div className="pt-5 pb-2 px-2 flex items-center justify-between gap-3 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 motion-reduce:transition-none">
         <div className="flex items-center gap-2 min-w-0">
-          <h3 className="text-base sm:text-lg font-semibold text-text-primary transition-colors truncate">
+          <h2 className="text-base sm:text-lg font-semibold text-text-primary transition-colors truncate">
             {component.name}
-          </h3>
+          </h2>
           {showNew && <NewBadge size="xs" />}
         </div>
         <ArrowUpRight

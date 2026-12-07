@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { Container } from '../layout/Container';
-import { CATALOG_INDEX } from '../registry/catalog-index';
+import { FEATURED_CATALOG } from '../registry/featured-catalog';
 import { ArrowRight } from 'lucide-react';
 import { ComponentCard } from '../common/ComponentCard';
-import { getFeaturedComponents, isComponentNew } from '../../lib/components';
+import { isComponentNew } from '../../lib/components';
 
 export interface ComponentDirectoryProps {
   onSelectComponent: (id: string) => void;
@@ -23,7 +23,7 @@ export const ComponentDirectory: React.FC<ComponentDirectoryProps> = ({
   onSelectComponent,
   onNavigateAllComponents,
 }) => {
-  const featuredComponents = useMemo(() => getFeaturedComponents(CATALOG_INDEX), []);
+  const featuredComponents = useMemo(() => FEATURED_CATALOG, []);
 
   return (
     <section id="components-directory" className="pt-4 sm:pt-6 lg:pt-8 pb-16 sm:pb-20 lg:pb-24 bg-background">

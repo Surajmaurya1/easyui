@@ -33,11 +33,11 @@ return (
               ],
             }}
           >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141414] hover:bg-[#0E0E0E] border border-[#1F1F1F] hover:border-[#4A4A4A] text-xs font-mono text-[#FAFAFA] cursor-pointer transition-colors">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-raised hover:bg-surface border border-border hover:border-border-hover text-xs font-mono text-text-primary cursor-pointer transition-colors">
               Hover over: Payment #3948
             </span>
           </PeekCard>
-          <p className="text-xs text-[#6B6B6B]">Contextual preview card emerging smoothly from trigger element</p>
+          <p className="text-xs text-text-subtle">Contextual preview card emerging smoothly from trigger element</p>
         </div>
       );
 }

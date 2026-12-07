@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Floating"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/scroll-progress-nav",
-  "installPromptHash": "a7183630c897aa953c44810070b3751fe08f058eb2f3a45fd26250fbe5a8b55c",
+  "installPromptHash": "7012fa5450352e0f66d710975f606b1b12f325de8592d42bec93801fa978e673",
   "features": [
     "Real-time document scroll progress bar integrated along the pill boundary",
     "Shared layout pill indicator smoothly moving between active headings",

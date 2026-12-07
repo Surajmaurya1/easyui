@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "State Morphing"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/morphing-button",
-  "installPromptHash": "be3eefc4de0cd819b5153cf495421d7ae063b48adc476692ae347e822da65256",
+  "installPromptHash": "a2574382fdbb03f1def377fd5ff72bc43733913289d844359de5026e2f61cf0c",
   "features": [
     "Zero layout shift architecture preserving natural bounding dimensions across states",
     "Icon morphing with spring-based scale and translation transitions",

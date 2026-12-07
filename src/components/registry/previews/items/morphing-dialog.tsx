@@ -17,13 +17,13 @@ export default function Preview({ component, isHovered = false }: ComponentPrevi
                   <button
                     type="button"
                     onClick={open}
-                    className={cn('px-4 py-2 rounded-lg text-xs transition-colors cursor-pointer', hovered ? 'bg-[#0E0E0E] border-[#4A4A4A] text-white' : 'bg-[#141414] border-[#1F1F1F] text-[#FAFAFA]')}
+                    className={cn('px-4 py-2 rounded-lg text-xs transition-colors cursor-pointer', hovered ? 'bg-surface border-border-hover text-white' : 'bg-surface-raised border-border text-text-primary')}
                   >
                     Trigger Modal
                   </button>
                 )}
               >
-                <p className="text-xs text-[#A1A1A1]">Morphing layout transition without harsh popping.</p>
+                <p className="text-xs text-text-secondary">Morphing layout transition without harsh popping.</p>
               </MorphingDialog>
             </motion.div>
           </div>

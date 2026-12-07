@@ -244,6 +244,8 @@ export const DotShader: React.FC<DotShaderProps> = ({
     let positionBuffer: WebGLBuffer | null = null;
     let gridPosBuffer: WebGLBuffer | null = null;
     let program: WebGLProgram | null = null;
+    let vertShader: WebGLShader | null = null;
+    let fragShader: WebGLShader | null = null;
 
     // Uniform locations
     let uResolutionLoc: WebGLUniformLocation | null = null;
@@ -264,8 +266,8 @@ export const DotShader: React.FC<DotShaderProps> = ({
 
     // WebGL Initialization
     if (gl) {
-      const vertShader = createShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SRC);
-      const fragShader = createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SRC);
+      vertShader = createShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SRC);
+      fragShader = createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SRC);
 
       if (vertShader && fragShader) {
         program = gl.createProgram();
@@ -482,7 +484,7 @@ export const DotShader: React.FC<DotShaderProps> = ({
         }
       }
 
-      if (!isIntersecting || paused || reducedMotion) {
+      if (!isIntersecting || paused || reducedMotion || document.hidden) {
         animFrameId = 0;
         return;
       }
@@ -491,6 +493,15 @@ export const DotShader: React.FC<DotShaderProps> = ({
     };
 
     let isIntersecting = true;
+    const handleVisibilityChange = () => {
+      if (document.hidden && animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = 0;
+      } else if (!document.hidden && isIntersecting && !paused && !reducedMotion && !animFrameId) {
+        animFrameId = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     let intersectionObserver: IntersectionObserver | undefined;
     if (typeof IntersectionObserver === 'function') {
       intersectionObserver = new IntersectionObserver(
@@ -519,11 +530,15 @@ export const DotShader: React.FC<DotShaderProps> = ({
     return () => {
       resizeObserver.disconnect();
       intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (animFrameId) cancelAnimationFrame(animFrameId);
       if (gl) {
         if (positionBuffer) gl.deleteBuffer(positionBuffer);
         if (gridPosBuffer) gl.deleteBuffer(gridPosBuffer);
         if (program) gl.deleteProgram(program);
+        if (vertShader) gl.deleteShader(vertShader);
+        if (fragShader) gl.deleteShader(fragShader);
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
       }
     };
   }, [

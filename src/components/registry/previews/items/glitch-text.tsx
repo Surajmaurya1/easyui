@@ -11,7 +11,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
           intensity={isHovered ? 'high' : 'medium'}
           color1="#FFFFFF"
           color2="#737373"
-          className="text-2xl sm:text-3xl font-black tracking-widest text-[#F5F5F5] font-mono"
+          className="text-2xl sm:text-3xl font-black tracking-widest text-text-primary font-mono"
         />
         <span className="text-[10px] font-mono text-[#A3A3A3] bg-[#202020] border border-[#363636] px-2.5 py-1 rounded-md shadow-xs">
           {isHovered ? 'CHROMATIC SPLIT' : 'KINETIC GLITCH'}

@@ -1,0 +1,27 @@
+{
+  "name": "stack-unfold-panel",
+  "type": "registry:ui",
+  "title": "Stack Unfold Panel",
+  "description": "A vertically stacked card deck that unfolds progressively with spring physics, shifting adjacent panels with zero layout jank.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/StackUnfoldPanel.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stack-unfold-panel.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

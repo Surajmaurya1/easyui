@@ -487,10 +487,20 @@ export function Butterfly({
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      visible ? run() : stop();
+      if (visible) {
+        run();
+      } else {
+        stop();
+      }
     });
     if (wrapRef.current) io.observe(wrapRef.current);
-    const onVis = () => (document.hidden ? stop() : run());
+    const onVis = () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        run();
+      }
+    };
     document.addEventListener("visibilitychange", onVis);
     const onMotion = () => {
       stop();

@@ -135,7 +135,7 @@ export const MacOSFolderCards: React.FC<MacOSFolderCardsProps> = ({
                       : { y: 0, rotate: 2, scale: 0.92 }
                   }
                   transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  className="absolute inset-x-2 top-0 h-18 rounded-xl border border-[#3A3A3A] bg-[#141414] opacity-70 shadow-sm"
+                  className="absolute inset-x-2 top-0 h-18 rounded-xl border border-[#3A3A3A] bg-surface-raised opacity-70 shadow-sm"
                 />
 
                 {/* Card Layer 2 (Middle) */}
@@ -146,9 +146,9 @@ export const MacOSFolderCards: React.FC<MacOSFolderCardsProps> = ({
                       : { y: 0, rotate: -1.5, scale: 0.96 }
                   }
                   transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  className="absolute inset-x-1 top-0 h-18 rounded-xl border border-[#444444] bg-[#0B0B0B] opacity-90 shadow-sm flex items-center justify-between px-3"
+                  className="absolute inset-x-1 top-0 h-18 rounded-xl border border-[#444444] bg-background opacity-90 shadow-sm flex items-center justify-between px-3"
                 >
-                  <span className="font-mono text-[10px] text-[#525252]">02</span>
+                  <span className="font-mono text-[10px] text-text-subtle">02</span>
                   <Sparkles className="h-3.5 w-3.5 text-white" />
                 </motion.div>
 
@@ -160,9 +160,9 @@ export const MacOSFolderCards: React.FC<MacOSFolderCardsProps> = ({
                       : { y: 0, rotate: 0, scale: 1 }
                   }
                   transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  className="absolute inset-x-0 top-0 h-18 rounded-xl border border-[#4A4A4A] bg-[#222222] shadow-md flex items-center justify-between px-3.5"
+                  className="absolute inset-x-0 top-0 h-18 rounded-xl border border-border-hover bg-[#222222] shadow-md flex items-center justify-between px-3.5"
                 >
-                  <span className="font-mono text-[10px] font-semibold text-[#A1A1A1]">01</span>
+                  <span className="font-mono text-[10px] font-semibold text-text-secondary">01</span>
                   <span className="text-xs font-semibold text-white truncate max-w-[85px]">
                     {items[0]?.title}
                   </span>
@@ -184,9 +184,9 @@ export const MacOSFolderCards: React.FC<MacOSFolderCardsProps> = ({
             </motion.div>
 
             {/* Folder Label */}
-            <div className="flex items-center gap-1.5 text-sm font-medium text-[#FAFAFA] group-hover:text-white transition-colors">
+            <div className="flex items-center gap-1.5 text-sm font-medium text-text-primary group-hover:text-white transition-colors">
               <span>{folderTitle}</span>
-              <span className="text-xs text-[#6B6B6B] font-mono">({items.length})</span>
+              <span className="text-xs text-text-subtle font-mono">({items.length})</span>
             </div>
           </motion.div>
         ) : (
@@ -204,14 +204,14 @@ export const MacOSFolderCards: React.FC<MacOSFolderCardsProps> = ({
             {/* Minimal Header Bar */}
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2.5">
-                <span className="text-sm font-semibold text-[#FAFAFA]">{folderTitle}</span>
-                <span className="text-xs text-[#6B6B6B] font-mono">• {items.length} items</span>
+                <span className="text-sm font-semibold text-text-primary">{folderTitle}</span>
+                <span className="text-xs text-text-subtle font-mono">• {items.length} items</span>
               </div>
 
               <button
                 type="button"
                 onClick={toggleFolder}
-                className="focus-ring inline-flex items-center gap-1 text-xs font-mono text-[#525252] hover:text-[#FAFAFA] transition-colors cursor-pointer px-2.5 py-1 rounded-lg hover:bg-[#0E0E0E] border border-transparent hover:border-[#1F1F1F]"
+                className="focus-ring inline-flex items-center gap-1 text-xs font-mono text-text-subtle hover:text-text-primary transition-colors cursor-pointer px-2.5 py-1 rounded-lg hover:bg-surface border border-transparent hover:border-border"
                 aria-label="Close folder"
               >
                 <X className="h-3.5 w-3.5 text-white" />
@@ -233,21 +233,21 @@ export const MacOSFolderCards: React.FC<MacOSFolderCardsProps> = ({
                     delay: index * 0.03,
                   }}
                   whileHover={reducedMotion ? undefined : { y: -2 }}
-                  className="group rounded-2xl border border-[#1F1F1F] bg-[#0E0E0E] p-5 transition-colors hover:border-[#4A4A4A] hover:bg-[#141414] cursor-pointer"
+                  className="group rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-border-hover hover:bg-surface-raised cursor-pointer"
                 >
                   <div className="mb-3 flex items-center justify-between">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#161616] border border-[#1F1F1F] text-white">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-raised border border-border text-white">
                       {item.icon || <Layers className="h-4 w-4 text-white" />}
                     </div>
-                    <span className="font-mono text-[10px] text-[#6B6B6B] group-hover:text-[#A1A1A1] transition-colors">
+                    <span className="font-mono text-[10px] text-text-subtle group-hover:text-text-secondary transition-colors">
                       {item.meta || `0${index + 1}`}
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-semibold text-[#FAFAFA] group-hover:text-white transition-colors">
+                  <h4 className="text-sm font-semibold text-text-primary group-hover:text-white transition-colors">
                     {item.title}
                   </h4>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A1A1A1] group-hover:text-zinc-300 transition-colors">
+                  <p className="mt-1 text-xs leading-relaxed text-text-secondary group-hover:text-zinc-300 transition-colors">
                     {item.description}
                   </p>
                 </motion.article>

@@ -109,7 +109,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   return (
     <motion.div
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className={cn('rounded-2xl border border-[#1F1F1F] bg-[#0E0E0E] p-6', className)}
+      className={cn('rounded-2xl border border-border bg-surface p-6', className)}
       {...(props as any)}
     >
       {children}

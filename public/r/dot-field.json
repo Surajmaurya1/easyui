@@ -1,0 +1,18 @@
+{
+  "name": "dot-field",
+  "type": "registry:ui",
+  "title": "Dot Field",
+  "description": "High-performance lightweight static Canvas dot matrix background with dynamic gradient coloring and responsive density scaling.",
+  "files": [
+    {
+      "path": "src/components/ui/DotField.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dot-field.tsx"
+    },
+    {
+      "path": "src/components/ui/DotField.css",
+      "type": "registry:ui",
+      "target": "components/ui/dot-field.css"
+    }
+  ]
+}

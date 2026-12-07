@@ -85,7 +85,7 @@ export const DrawCheckbox = forwardRef<HTMLInputElement, DrawCheckboxProps>(
               duration: 0.32,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="w-4 h-4 rounded-[4px] border flex items-center justify-center cursor-pointer focus-ring"
+            className="w-4 h-4 rounded-[4px] border flex items-center justify-center cursor-pointer focus-ring peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--indicator-active)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[var(--bg)]"
             style={{ borderColor: showCheck ? 'var(--accent)' : 'var(--border)' }}
           >
             {/* Path-draw checkmark with overshoot on stroke-dashoffset */}

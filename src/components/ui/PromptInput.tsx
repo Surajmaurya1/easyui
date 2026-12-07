@@ -338,7 +338,7 @@ function ModelPicker({
                   maxHeight: pos.maxHeight,
                   transformOrigin: dropUp ? "bottom left" : "top left",
                 }}
-                className="z-[100] overflow-y-auto overscroll-contain rounded-2xl bg-white p-1.5 shadow-xl outline-none ring-1 ring-black/[0.08] dark:bg-[#161617] dark:ring-white/[0.1]"
+                className="z-[var(--z-dropdown)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-1.5 shadow-xl outline-none ring-1 ring-black/[0.08] dark:bg-[#161617] dark:ring-white/[0.1]"
               >
             {models.map((m, i) => {
               const on = i === selected;

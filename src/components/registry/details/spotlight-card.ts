@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Dark Elevation"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/spotlight-card",
-  "installPromptHash": "fd49767d280c915ad55406b6aba373336e876d4585ae7d71831efeee30314a3c",
+  "installPromptHash": "2fc6dee8643f6c7abda26f677f1fc26e1cb96b0d42848ce33e19b2c05c982847",
   "features": [
     "Hardware-accelerated dynamic radial mask",
     "Dual illumination (border beam + ambient inner glow)",

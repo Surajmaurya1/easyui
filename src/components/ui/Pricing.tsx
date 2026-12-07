@@ -206,7 +206,7 @@ const TIER_PRO = cn(
   'border-[#D4D4D8] bg-white',
   'text-[#0A0A0A]',
   // Dark mode: restrained elevation, slightly brighter surface
-  'dark:border-[#2A2A2A] dark:bg-[#141414] dark:text-[#FAFAFA]',
+  'dark:border-[#2A2A2A] dark:bg-surface-raised dark:text-text-primary',
   SHADOW_PRO_LIGHT,
   SHADOW_PRO_DARK,
   'hover:border-[#A1A1AA]',
@@ -263,7 +263,7 @@ function PricingCard({
         aria-hidden="true"
         className={cn(
           'mt-6 sm:mt-8 h-px w-full',
-          'bg-[#EDEDEF] dark:bg-[#1F1F1F]'
+          'bg-[#EDEDEF] dark:bg-surface-hover'
         )}
       />
 
@@ -311,9 +311,9 @@ function PricingCard({
               // white shimmer on hover (Layer 2).  The sheen and
               // shimmer are defined in <style> below so the .dark
               // override reliably wins specificity.
-              'bg-[#0E0E0E] text-white border border-[#1F1F1F] hover:border-[#3F3F46] hover:bg-[#141414] dark:bg-white dark:text-[#0A0A0A] dark:border-[#E4E4E7] dark:hover:border-[#A1A1AA] dark:hover:bg-[#FAFAFA]'
+              'bg-surface text-white border border-border hover:border-[#3F3F46] hover:bg-surface-raised dark:bg-white dark:text-[#0A0A0A] dark:border-[#E4E4E7] dark:hover:border-[#A1A1AA] dark:hover:bg-[#FAFAFA]'
             : // Free CTA — secondary outline tone
-              'bg-transparent text-text-primary border border-border hover:bg-surface-hover hover:border-border-hover dark:text-white dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A] dark:hover:border-[#4A4A4A]'
+              'bg-transparent text-text-primary border border-border hover:bg-surface-hover hover:border-border-hover dark:text-white dark:border-border dark:hover:bg-[#1A1A1A] dark:hover:border-border-hover'
         )}
       >
         {featured && (

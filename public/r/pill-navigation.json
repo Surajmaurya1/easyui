@@ -1,0 +1,27 @@
+{
+  "name": "pill-navigation",
+  "type": "registry:ui",
+  "title": "Pill Navigation",
+  "description": "A restrained segmented navigation control with shared pill layout morphing and nested submenu dropdown support.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/PillNavigation.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/pill-navigation.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

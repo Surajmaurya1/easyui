@@ -1,0 +1,26 @@
+{
+  "name": "press-button",
+  "type": "registry:ui",
+  "title": "PressButton",
+  "description": "A button that compresses slightly on press and settles with a tiny natural overshoot for a tactile, physical feel.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/PressButton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/press-button.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

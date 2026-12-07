@@ -49,16 +49,17 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
         className="flex items-center h-9 px-3 rounded-lg border shadow-xs cursor-text transition-colors"
         onClick={handleOpen}
       >
-        <Search className="w-3.5 h-3.5 text-[#525252] shrink-0 mr-2" />
+        <Search className="w-3.5 h-3.5 text-text-subtle shrink-0 mr-2" />
         <input
           ref={inputRef}
           type="text"
+          aria-label={placeholder}
           value={value}
           onChange={handleChange}
           onFocus={() => setIsExpanded(true)}
           onBlur={() => !value && setIsExpanded(false)}
           placeholder={isExpanded ? placeholder : 'Quick search...'}
-          className="w-full bg-transparent text-xs sm:text-sm text-[#FAFAFA] placeholder-[#6B6B6B] focus:outline-none"
+          className="w-full bg-transparent text-xs sm:text-sm text-text-primary placeholder-[#6B6B6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]"
         />
         <AnimatePresence>
           {value ? (
@@ -67,7 +68,7 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
                 e.stopPropagation();
                 handleClose();
               }}
-              className="p-0.5 rounded text-[#525252] hover:text-[#FAFAFA] transition-colors cursor-pointer"
+              className="p-0.5 rounded text-text-subtle hover:text-text-primary transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -76,7 +77,7 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="hidden sm:flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#141414] border border-[#1F1F1F] text-[10px] text-[#6B6B6B] font-mono shrink-0 select-none"
+              className="hidden sm:flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-raised border border-border text-[10px] text-text-subtle font-mono shrink-0 select-none"
             >
               <Command className="w-2.5 h-2.5" />
               <span>K</span>

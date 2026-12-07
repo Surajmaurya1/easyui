@@ -1,0 +1,21 @@
+{
+  "name": "reveal-card",
+  "type": "registry:ui",
+  "title": "Reveal Card",
+  "description": "A high-definition product card with smooth cursor-driven 3D perspective rotation, dynamic glare, and revealed content.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/RevealCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/reveal-card.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
               </motion.span>
               <motion.span
                 animate={{ scale: hovered ? 0.98 : 1 }}
-                className="px-3 py-1.5 rounded-lg bg-[#0E0E0E] border border-[#1F1F1F] text-[#FAFAFA] text-xs font-medium"
+                className="px-3 py-1.5 rounded-lg bg-surface border border-border text-text-primary text-xs font-medium"
               >
                 Secondary
               </motion.span>

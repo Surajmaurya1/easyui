@@ -126,8 +126,8 @@ export const TypewriterButton: React.FC<TypewriterButtonProps> = ({
 
   const variantClasses = {
     primary: 'bg-[#FAFAFA] text-[#050505] hover:bg-white border-transparent shadow-xs cursor-pointer',
-    secondary: 'bg-[#0E0E0E] text-[#FAFAFA] hover:bg-[#141414] border border-[#1F1F1F] hover:border-[#4A4A4A] cursor-pointer',
-    outline: 'bg-transparent text-[#FAFAFA] hover:bg-[#0E0E0E] border border-[#1F1F1F] hover:border-[#4A4A4A] cursor-pointer',
+    secondary: 'bg-surface text-text-primary hover:bg-surface-raised border border-border hover:border-border-hover cursor-pointer',
+    outline: 'bg-transparent text-text-primary hover:bg-surface border border-border hover:border-border-hover cursor-pointer',
   };
 
   return (

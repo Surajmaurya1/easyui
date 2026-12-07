@@ -153,6 +153,7 @@ export const DEMO_COMPONENTS = {
   MorphingMegaMenu: lazyNamed(() => import('../../ui/MorphingMegaMenu'), 'MorphingMegaMenu'),
   InteractiveAreaChart: lazyNamed(() => import('../../ui/InteractiveAreaChart'), 'InteractiveAreaChart'),
   BarChart: lazyNamed(() => import('../../ui/BarChart'), 'BarChart'),
+  CandlestickChart: lazyNamed(() => import('../../ui/CandlestickChart'), 'CandlestickChart'),
   DonutChart: lazyNamed(() => import('../../ui/DonutChart'), 'DonutChart'),
   StatCard: lazyNamed(() => import('../../ui/StatCard'), 'StatCard'),
   StatGrid: lazyNamed(() => import('../../ui/StatCard'), 'StatGrid'),

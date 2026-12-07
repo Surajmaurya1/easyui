@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Typography"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/animated-number",
-  "installPromptHash": "43375a8f5d17797ae07c35f9cd22cc03f565c35b713aecfe51e0cfaf87703368",
+  "installPromptHash": "ea9450f7766976cee0cf98020e69833ce12a7864d7cc3d008aa4fc3e54169167",
   "features": [
     "Independent digit column spring animation preventing layout jitter",
     "Automatic thousand grouping (e.g. 12,450) and fixed decimal formatting",

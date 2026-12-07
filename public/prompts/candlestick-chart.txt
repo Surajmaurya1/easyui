@@ -1,0 +1,105 @@
+## Task
+
+Install and integrate the EasyUI Candlestick Chart component into my project.
+
+A production-ready financial candlestick chart powered by TradingView lightweight-charts, with an OHLCV crosshair, volume bars, wheel zoom, drag panning, range presets, theme-aware styling, and loading, empty, and error states.
+
+Category: Feedback.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/candlestick-chart
+
+Dependencies (install only those missing): lightweight-charts.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import {
+  CandlestickChart,
+  SAMPLE_CANDLESTICK_DATA,
+} from "@/components/ui/candlestick-chart";
+
+export function MarketPanel() {
+  return (
+    <CandlestickChart
+      data={SAMPLE_CANDLESTICK_DATA}
+      symbol="NVDA"
+      name="NVIDIA Corporation"
+      exchange="NASDAQ"
+      defaultTimeframe="3M"
+      height={340}
+    />
+  );
+}
+
+// Custom colors, no grid, forced dark theme
+<CandlestickChart
+  data={bars}
+  symbol="BTC-USD"
+  currency="USD"
+  theme="dark"
+  bullishColor="#22c55e"
+  bearishColor="#ef4444"
+  showGrid={false}
+  showVolume
+/>
+
+// Loading, empty, and error states
+<CandlestickChart loading />
+<CandlestickChart data={[]} symbol="ACME" />
+<CandlestickChart error="Market data is temporarily unavailable." onRetry={refetch} />
+```
+
+Declared props:
+- `data` (readonly CandlestickBar[]); default: SAMPLE_CANDLESTICK_DATA — OHLCV bars. Accepts daily YYYY-MM-DD strings or UNIX seconds; sorts, de-duplicates, and validates rows.
+- `symbol` (string); default: "NVDA" — Ticker displayed in the header and accessible labels
+- `name` (string); default: "NVIDIA Corporation" — Instrument name shown under the ticker
+- `exchange` (string); default: "NASDAQ" — Exchange badge shown next to the symbol; pass an empty string to hide it
+- `currency` (string); default: "USD" — ISO currency code used by the default price formatter
+- `locale` (string); default: "en-US" — BCP 47 locale for prices, dates, volume, and the chart axis
+- `pricePrecision` (number); default: 2 — Decimal places used by the default price formatter and axis (clamped to 0–8)
+- `height` (number); default: 340 — Plot height in pixels, excluding the header and footer
+- `theme` ("light" | "dark" | "auto"); default: "auto" — Explicit theme or automatic detection from the nearest .dark ancestor
+- `bullishColor` (string); default: theme-aware green — Custom color for bullish candle bodies and wicks
+- `bearishColor` (string); default: theme-aware red — Custom color for bearish candle bodies and wicks
+- `showGrid` (boolean); default: true — Shows or hides the subtle horizontal and vertical grid
+- `showVolume` (boolean); default: true — Shows or hides the volume histogram and adjusts the candle scale margin
+- `showPreviousClose` (boolean); default: true — Draws a dashed line at the previous close
+- `timeframes` (readonly CandlestickTimeframe[]); default: DEFAULT_CANDLESTICK_TIMEFRAMES — Range shortcuts with a label and a recent-bar count; pass [] to hide them
+- `defaultTimeframe` (string); default: "3M" — Label of the range selected on first render
+- `timeVisible` (boolean); default: false — Shows intraday times on the time axis and in the tooltip
+- `loading` (boolean); default: false — Renders a candle skeleton over the plot and sets aria-busy
+- `error` (string | null); default: null — Error message shown in place of the plot
+- `onRetry` (() => void); default: undefined — Retry action rendered inside the error state
+- `onCrosshairMove` ((bar: CandlestickBar | null) => void); default: undefined — Notifies consumers when the hovered or keyboard-selected bar changes
+- `formatPrice` ((price: number) => string); default: Intl currency formatter — Overrides price formatting in the header, axis, legend, and tooltip
+- `formatVolume` ((volume: number) => string); default: compact Intl formatter — Overrides volume formatting in the legend and tooltip
+- `ariaLabel` (string); default: auto-generated — Accessible label for the overall chart section
+- `className` (string); default: "" — Additional classes for the chart shell, such as a max width
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/candlestick-chart.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

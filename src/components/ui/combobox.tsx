@@ -314,6 +314,7 @@ function Panel({
           }}
           onKeyDown={onKeyDown}
           placeholder={searchPlaceholder}
+          aria-label={searchPlaceholder}
           role="combobox"
           aria-expanded
           aria-controls={id}

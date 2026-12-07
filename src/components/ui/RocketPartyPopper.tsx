@@ -220,7 +220,7 @@ export const RocketPartyPopper: React.FC<RocketPartyPopperProps> = ({
             {/* Rocket Flight Track Container */}
             <div className="relative h-24 w-20 flex items-end justify-center mb-4">
               {/* Launchpad Ground Ring */}
-              <div className="absolute bottom-0 w-14 h-1.5 rounded-full bg-[#050505] border border-[#1F1F1F]" />
+              <div className="absolute bottom-0 w-14 h-1.5 rounded-full bg-background border border-border" />
 
               {/* The Matte Black Rocket */}
               <motion.div
@@ -241,8 +241,8 @@ export const RocketPartyPopper: React.FC<RocketPartyPopperProps> = ({
                 onClick={handleLaunch}
               >
                 {/* Sleek Dark Rocket Body */}
-                <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-[#050505] border border-[#1F1F1F] hover:border-[#4A4A4A] transition-colors shadow-inner">
-                  <Rocket className="w-6 h-6 text-[#FAFAFA] stroke-[1.75] -rotate-45" />
+                <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-background border border-border hover:border-border-hover transition-colors shadow-inner">
+                  <Rocket className="w-6 h-6 text-text-primary stroke-[1.75] -rotate-45" />
                 </div>
 
                 {/* Thruster Flame during Idle / Launch */}
@@ -291,7 +291,7 @@ export const RocketPartyPopper: React.FC<RocketPartyPopperProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="focus-ring inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0E0E0E] hover:bg-[#262626] border border-[#1F1F1F] hover:border-[#4A4A4A] text-xs font-medium text-[#FAFAFA] hover:text-white transition-all active:scale-[0.97] cursor-pointer shadow-sm"
+              className="focus-ring inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface hover:bg-[#262626] border border-border hover:border-border-hover text-xs font-medium text-text-primary hover:text-white transition-all active:scale-[0.97] cursor-pointer shadow-sm"
               aria-label="Launch again"
             >
               <RotateCcw className="w-3.5 h-3.5 text-white" />

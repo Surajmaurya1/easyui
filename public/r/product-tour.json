@@ -1,0 +1,17 @@
+{
+  "name": "product-tour",
+  "type": "registry:ui",
+  "title": "Product Tour",
+  "description": "An interactive product walkthrough with spring-animated spotlight cutout, auto-scrolling targets, responsive bottom-sheet docking, and keyboard navigation.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ProductTour.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/product-tour.tsx"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ const SpeedWarpCardPreview: React.FC<{ isHovered?: boolean; isInViewport?: boole
   isInViewport = true,
 }) => {
   return (
-    <div className="relative h-52 w-full overflow-hidden rounded-xl bg-[#050505]">
+    <div className="relative h-52 w-full overflow-hidden rounded-xl bg-background">
       <SpeedWarp
         speed={isHovered ? 45 : 20}
         starCount={300}

@@ -18,6 +18,11 @@ function setMetaTag(attributeName: 'name' | 'property', attributeValue: string, 
   meta.setAttribute('content', content);
 }
 
+function removeMetaTag(attributeName: 'name' | 'property', attributeValue: string): void {
+  if (typeof document === 'undefined') return;
+  document.querySelector(`meta[${attributeName}="${attributeValue}"]`)?.remove();
+}
+
 /**
  * Sets or updates a <link> tag in document.head.
  */
@@ -31,6 +36,11 @@ function setLinkTag(rel: string, href: string): void {
     document.head.appendChild(link);
   }
   link.setAttribute('href', href);
+}
+
+function removeLinkTag(rel: string): void {
+  if (typeof document === 'undefined') return;
+  document.querySelector(`link[rel="${rel}"]`)?.remove();
 }
 
 /**
@@ -72,8 +82,10 @@ export function updatePageMetadata(seo: PageSEOMeta): void {
   setMetaTag('name', 'description', description);
 
   // Canonical
-  const canonical = seo.canonical || SEO_CONFIG.siteUrl;
-  setLinkTag('canonical', canonical);
+  const canonical = seo.dropCanonical ? null : seo.canonical || `${SEO_CONFIG.siteUrl}/`;
+  if (canonical) setLinkTag('canonical', canonical);
+  else removeLinkTag('canonical');
+  setMetaTag('name', 'title', seo.title || SEO_CONFIG.defaultTitle);
 
   // Robots
   const robotsContent = seo.noindex
@@ -95,13 +107,14 @@ export function updatePageMetadata(seo: PageSEOMeta): void {
   setMetaTag('property', 'og:site_name', SEO_CONFIG.siteName);
   setMetaTag('property', 'og:title', ogTitle);
   setMetaTag('property', 'og:description', ogDesc);
-  setMetaTag('property', 'og:url', canonical);
+  if (canonical) setMetaTag('property', 'og:url', canonical);
+  else removeMetaTag('property', 'og:url');
   setMetaTag('property', 'og:image', ogImg);
   setMetaTag('property', 'og:image:secure_url', ogImg);
   setMetaTag('property', 'og:image:type', SEO_CONFIG.ogImageType);
   setMetaTag('property', 'og:image:width', String(SEO_CONFIG.ogImageWidth));
   setMetaTag('property', 'og:image:height', String(SEO_CONFIG.ogImageHeight));
-  setMetaTag('property', 'og:image:alt', ogTitle);
+  setMetaTag('property', 'og:image:alt', seo.ogImageAlt || SEO_CONFIG.ogImageAlt);
   setMetaTag('property', 'og:type', ogType);
   setMetaTag('property', 'og:locale', SEO_CONFIG.locale);
 
@@ -111,10 +124,25 @@ export function updatePageMetadata(seo: PageSEOMeta): void {
   setMetaTag('name', 'twitter:title', ogTitle);
   setMetaTag('name', 'twitter:description', ogDesc);
   setMetaTag('name', 'twitter:image', ogImg);
-  setMetaTag('name', 'twitter:image:alt', ogTitle);
+  setMetaTag('name', 'twitter:image:alt', seo.ogImageAlt || SEO_CONFIG.ogImageAlt);
+  if (canonical) setMetaTag('name', 'twitter:url', canonical);
+  else removeMetaTag('name', 'twitter:url');
 
   // JSON-LD Structured Data
-  if (seo.structuredData) {
-    setJsonLd(seo.structuredData);
+  let structuredData = seo.structuredData;
+  if (seo.breadcrumbs?.length) {
+    const breadcrumb = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: seo.breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.item,
+      })),
+    };
+    const graph = structuredData && !Array.isArray(structuredData) && Array.isArray(structuredData['@graph'])
+      ? structuredData['@graph']
+      : structuredData ? [structuredData] : [];
+    if (!graph.some((item: any) => item?.['@type'] === 'BreadcrumbList')) graph.unshift(breadcrumb);
+    structuredData = { '@context': 'https://schema.org', '@graph': graph };
   }
+  setJsonLd(structuredData);
 }

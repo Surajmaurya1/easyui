@@ -34,7 +34,8 @@
   --text-primary: #0A0A0A;
   --text-secondary: #52525B;
   --text-muted: #71717A;
-  --text-subtle: #A1A1AA;
+  --text-subtle: #62626B;
+  --text-disabled: #A1A1AA;
 
   /* Accent (light) */
   --accent: #0A0A0A;
@@ -62,6 +63,14 @@
   --shadow-subtle: 0 1px 2px 0 rgba(15, 15, 20, 0.06), 0 0 0 1px rgba(15, 15, 20, 0.04);
   --shadow-elevated: 0 10px 25px -8px rgba(15, 15, 20, 0.12), 0 0 0 1px rgba(15, 15, 20, 0.05);
   --shadow-glow: 0 0 15px -3px rgba(15, 15, 20, 0.08);
+
+  /* Shared stacking layers */
+  --z-dropdown: 40;
+  --z-sticky: 20;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+  --z-cursor: 90;
 }
 
 /* Dark palette — applied when an ancestor (typically <html> or a preview
@@ -79,7 +88,8 @@
   --text-primary: #F2F2F3;
   --text-secondary: #A1A1A6;
   --text-muted: #6F6F75;
-  --text-subtle: #4D4D52;
+  --text-subtle: #929298;
+  --text-disabled: #6F6F75;
 
   --accent: #F2F2F3;
   --accent-subtle: rgba(242, 242, 243, 0.06);
@@ -118,4 +128,40 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-hover);
+}
+
+
+/* shadcn semantic aliases. EasyUI palette tokens above remain authoritative. */
+:root,
+.dark {
+  --background: var(--bg);
+  --foreground: var(--text-primary);
+  --card: var(--surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-hover);
+  --muted-foreground: var(--text-secondary);
+  --accent-foreground: var(--bg);
+  --destructive: #dc2626;
+  --input: var(--border);
+  --ring: var(--accent-ring);
+  --chart-1: #3b82f6;
+  --chart-2: #8b5cf6;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+  --radius: var(--radius-lg);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: var(--surface-hover);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--accent-ring);
 }

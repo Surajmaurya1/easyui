@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Timer Physics"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/undo-toast",
-  "installPromptHash": "2927c757d4a94cb7c6754088369b24bbc4137ea89f542489d22af86e779fdc8d",
+  "installPromptHash": "0ff88818f1de7e723bfd1915713c9aa4fd651c71b0f681a078b35cc1a5b8c799",
   "features": [
     "Real-time smooth countdown progress bar illustrating time window remaining",
     "Intelligent pause-on-hover physics so users never miss undo deadlines",

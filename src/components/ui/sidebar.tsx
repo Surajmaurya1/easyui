@@ -428,7 +428,7 @@ function Panel({
         {collapsed && tip && (
           <div
             key="tip"
-            className="pointer-events-none fixed z-[60] -translate-y-1/2"
+            className="pointer-events-none fixed z-[var(--z-overlay)] -translate-y-1/2"
             style={{ left: tip.x, top: tip.y }}
           >
             <motion.div

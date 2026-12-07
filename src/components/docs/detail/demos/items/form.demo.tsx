@@ -14,8 +14,8 @@ export default function ComponentDemo(props: DemoProps) {
   const { demoKey } = props;
 return (
         <div className="py-4 max-w-md mx-auto w-full">
-          <div className="p-6 rounded-2xl bg-[#0E0E0E] border border-[#1F1F1F] space-y-4">
-            <div className="text-sm font-semibold text-[#FAFAFA]">Interactive Form System</div>
+          <div className="p-6 rounded-2xl bg-surface border border-border space-y-4">
+            <div className="text-sm font-semibold text-text-primary">Interactive Form System</div>
             <Form
               key={demoKey}
               onSubmit={(e: React.FormEvent<HTMLFormElement>) => {
@@ -45,7 +45,7 @@ return (
                 </FormControl>
               </FormItem>
 
-              <div className="pt-1 space-y-3 border-t border-[#1F1F1F]">
+              <div className="pt-1 space-y-3 border-t border-border">
                 <Checkbox label="Enable Edge Caching" defaultChecked />
                 <Switch label="Automatic TLS Certificates" defaultChecked />
               </div>

@@ -10,10 +10,10 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
             <motion.div animate={{ rotateX: hovered ? 8 : 0, rotateY: hovered ? -8 : 0 }} className="w-full">
               <RevealCard
                 revealContent={<span className="text-xs text-white font-medium">Revealed on hover tilt</span>}
-                className={cn('p-4 transition-colors', hovered ? 'bg-[#141414] border-[#4A4A4A]' : 'bg-[#0E0E0E] border-[#1F1F1F]')}
+                className={cn('p-4 transition-colors', hovered ? 'bg-surface-raised border-border-hover' : 'bg-surface border-border')}
               >
-                <span className="text-xs font-semibold text-[#FAFAFA] block">3D Tilt & Glare</span>
-                <span className="text-[11px] text-[#6B6B6B]">Hover cursor across surface</span>
+                <span className="text-xs font-semibold text-text-primary block">3D Tilt & Glare</span>
+                <span className="text-[11px] text-text-subtle">Hover cursor across surface</span>
               </RevealCard>
             </motion.div>
           </div>

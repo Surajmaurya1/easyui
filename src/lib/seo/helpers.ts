@@ -5,6 +5,8 @@ export interface PageSEOMeta {
   title: string;
   description: string;
   canonical: string;
+  dropCanonical?: boolean;
+  ogImageAlt?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
@@ -102,8 +104,8 @@ export function getDocTopicSEO(topicId = 'introduction'): PageSEOMeta {
     ogType: 'article',
     keywords: [...topic.keywords, ...SEO_CONFIG.keywords],
     breadcrumbs: [
-      { name: 'EasyUI', item: SEO_CONFIG.siteUrl },
-      { name: 'Documentation', item: getCanonicalUrl('docs') },
+      { name: 'EasyUI', item: getCanonicalUrl('/') },
+      { name: 'Documentation', item: getCanonicalUrl('docs/introduction') },
       { name: topic.title.split('—')[0].trim(), item: canonical },
     ],
   };
@@ -133,7 +135,7 @@ export function getSponsorsPageSEO(): PageSEOMeta {
       ...SEO_CONFIG.keywords,
     ],
     breadcrumbs: [
-      { name: 'EasyUI', item: SEO_CONFIG.siteUrl },
+      { name: 'EasyUI', item: getCanonicalUrl('/') },
       { name: 'Sponsors', item: canonical },
     ],
   };
@@ -165,7 +167,7 @@ export function getSkillPageSEO(): PageSEOMeta {
       ...SEO_CONFIG.keywords,
     ],
     breadcrumbs: [
-      { name: 'EasyUI', item: SEO_CONFIG.siteUrl },
+      { name: 'EasyUI', item: getCanonicalUrl('/') },
       { name: 'Anti-Slop UI', item: canonical },
     ],
   };
@@ -188,6 +190,10 @@ export function getSponsorSuccessSEO(): PageSEOMeta {
     ogDescription: description,
     ogType: 'website',
     noindex: true,
+    breadcrumbs: [
+      { name: 'EasyUI', item: getCanonicalUrl('/') },
+      { name: 'Sponsor confirmation', item: canonical },
+    ],
   };
 }
 
@@ -271,7 +277,7 @@ export function getComponentSEO(component: ComponentCatalogIndex): PageSEOMeta {
     ogType: 'website',
     keywords,
     breadcrumbs: [
-      { name: 'EasyUI', item: SEO_CONFIG.siteUrl },
+      { name: 'EasyUI', item: getCanonicalUrl('/') },
       { name: 'Components', item: getCanonicalUrl('components') },
       { name: component.name, item: canonical },
     ],

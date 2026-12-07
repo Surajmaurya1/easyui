@@ -1,0 +1,22 @@
+{
+  "name": "chat",
+  "type": "registry:ui",
+  "title": "Chat",
+  "description": "A production-grade conversational chat component with thread history sidebar, rich message rendering, status indicators, file attachments, and auto-expanding composer.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/Chat.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/chat.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

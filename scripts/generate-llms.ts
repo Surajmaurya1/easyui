@@ -21,7 +21,7 @@ export function generateLlmsTxt(): void {
       componentCount = items.length;
 
       // Group components by category or provide curated listing with clean links
-      const sorted = [...items].sort((a: any, b: any) => (a.title || a.name).localeCompare(b.title || b.name));
+      const sorted = [...items].sort((a: any, b: any) => (a.title || a.name).localeCompare(b.title || b.name, 'en'));
       componentList = sorted
         .map((c: any) => `- [${c.title || c.name}](${SITE_URL}/components/${c.name}): ${c.description || 'Interactive React animated component.'}`)
         .join('\n');

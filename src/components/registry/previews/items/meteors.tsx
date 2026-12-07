@@ -16,7 +16,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
         <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3A3A3] bg-[#202020]/90 border border-[#363636] px-2.5 py-1 rounded-md backdrop-blur-sm shadow-xs">
           Meteors Stream
         </span>
-        <h4 className="text-sm font-semibold text-[#F5F5F5] mt-2">Stream Engine</h4>
+        <h4 className="text-sm font-semibold text-text-primary mt-2">Stream Engine</h4>
         <p className="text-[11px] text-[#737373] line-clamp-1 mt-0.5">
           Luminous diagonal trails on dark surface
         </p>

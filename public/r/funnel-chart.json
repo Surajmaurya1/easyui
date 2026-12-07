@@ -1,0 +1,26 @@
+{
+  "name": "funnel-chart",
+  "type": "registry:ui",
+  "title": "Funnel Chart",
+  "description": "A conversion funnel with per-stage widths, curved drop-off bridges, and a loss chip between every stage. An optional summary line reports overall conversion and the single biggest drop-off, all in hand-written SVG.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/FunnelChart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/funnel-chart.tsx"
+    },
+    {
+      "path": "src/lib/chart-primitives.tsx",
+      "type": "registry:lib",
+      "target": "lib/chart-primitives.tsx"
+    },
+    {
+      "path": "src/lib/dashboard-chart-utils.ts",
+      "type": "registry:lib",
+      "target": "lib/dashboard-chart-utils.ts"
+    }
+  ]
+}

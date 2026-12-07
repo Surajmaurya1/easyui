@@ -17,7 +17,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/faq",
-  "installPromptHash": "ec4838e99f36ec3ac45ac8e59cb8b556b414896f30422ea8957a3de4e4ef2ee9",
+  "installPromptHash": "19f603f1b22c6b7876c10f650191578d933724b701025486a0f4d9367871a883",
   "features": [
     "Smooth height calculation and rotation via Framer Motion springGentle",
     "Single-open accordion or multi-open simultaneous expansion modes",

@@ -49,8 +49,8 @@ export const SignUp: React.FC<SignUpProps> = ({
   title = 'Create an account',
   description = 'Join EasyUI to access components and templates',
   logo = (
-    <div className="w-10 h-10 rounded-xl bg-[#141414] border border-[#1F1F1F] flex items-center justify-center text-[#FAFAFA] shadow-xs">
-      <Sparkles className="w-5 h-5 text-[#FAFAFA]" />
+    <div className="w-10 h-10 rounded-xl bg-surface-raised border border-border flex items-center justify-center text-text-primary shadow-xs">
+      <Sparkles className="w-5 h-5 text-text-primary" />
     </div>
   ),
   error,
@@ -63,11 +63,11 @@ export const SignUp: React.FC<SignUpProps> = ({
   termsText = (
     <span>
       I agree to the{' '}
-      <a href="#terms" className="text-[#FAFAFA] underline underline-offset-2 hover:text-white">
+      <a href="#terms" className="text-text-primary underline underline-offset-2 hover:text-white">
         Terms of Service
       </a>{' '}
       and{' '}
-      <a href="#privacy" className="text-[#FAFAFA] underline underline-offset-2 hover:text-white">
+      <a href="#privacy" className="text-text-primary underline underline-offset-2 hover:text-white">
         Privacy Policy
       </a>
     </span>
@@ -142,7 +142,7 @@ export const SignUp: React.FC<SignUpProps> = ({
   return (
     <div
       className={cn(
-        'w-full max-w-md mx-auto rounded-2xl border border-[#1F1F1F] bg-[#0E0E0E] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden transition-all duration-300',
+        'w-full max-w-md mx-auto rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden transition-all duration-300',
         className
       )}
     >
@@ -155,11 +155,11 @@ export const SignUp: React.FC<SignUpProps> = ({
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-6 relative z-10">
         {logo && <div className="mb-3.5">{logo}</div>}
-        <h2 className="text-xl sm:text-2xl font-semibold text-[#FAFAFA] tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-semibold text-text-primary tracking-tight">
           {title}
         </h2>
         {description && (
-          <p className="text-xs sm:text-sm text-[#A1A1A1] mt-1.5 leading-relaxed max-w-xs">
+          <p className="text-xs sm:text-sm text-text-secondary mt-1.5 leading-relaxed max-w-xs">
             {description}
           </p>
         )}
@@ -218,8 +218,8 @@ export const SignUp: React.FC<SignUpProps> = ({
           </div>
 
           <div className="relative flex items-center justify-center my-4">
-            <div className="border-t border-[#1F1F1F] w-full" />
-            <span className="bg-[#0E0E0E] px-3 text-[10px] uppercase font-mono tracking-widest text-[#6B6B6B] absolute">
+            <div className="border-t border-border w-full" />
+            <span className="bg-surface px-3 text-[10px] uppercase font-mono tracking-widest text-text-subtle absolute">
               Or sign up with email
             </span>
           </div>
@@ -310,14 +310,14 @@ export const SignUp: React.FC<SignUpProps> = ({
                           : step === 3
                           ? 'bg-[#38BDF8]'
                           : 'bg-[#6EE7B7]'
-                        : 'bg-[#1F1F1F]'
+                        : 'bg-surface-hover'
                     )}
                   />
                 ))}
               </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-[#6B6B6B]">
+              <div className="flex justify-between items-center text-[10px] font-mono text-text-subtle">
                 <span>Strength</span>
-                <span className="text-[#A1A1A1]">{strengthLabels[strength - 1] || 'Weak'}</span>
+                <span className="text-text-secondary">{strengthLabels[strength - 1] || 'Weak'}</span>
               </div>
             </div>
           )}
@@ -381,11 +381,11 @@ export const SignUp: React.FC<SignUpProps> = ({
 
       {/* Secondary Action */}
       {onSignInClick && (
-        <div className="mt-6 text-center pt-4 border-t border-[#1F1F1F]">
+        <div className="mt-6 text-center pt-4 border-t border-border">
           <button
             type="button"
             onClick={onSignInClick}
-            className="text-xs text-[#A1A1A1] hover:text-[#FAFAFA] transition-colors focus-ring rounded cursor-pointer"
+            className="text-xs text-text-secondary hover:text-text-primary transition-colors focus-ring rounded cursor-pointer"
           >
             {signInText}
           </button>

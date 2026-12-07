@@ -134,7 +134,7 @@ export const OTPInput: React.FC<OTPInputProps> = ({
           }}
           transition={{ type: 'spring', stiffness: 500, damping: 15 }}
           className={cn(
-            'h-12 w-10 rounded-md border border-white bg-gray-200 text-black dark:border-[#1F1F1F] dark:bg-[#0E0E0E] dark:text-white',
+            'h-12 w-10 rounded-md border border-white bg-gray-200 text-black dark:border-border dark:bg-surface dark:text-white',
             'text-center text-lg font-medium',
             'outline-none focus:border-[#7C3AED] placeholder:text-gray-400',
             'disabled:cursor-not-allowed disabled:opacity-50',

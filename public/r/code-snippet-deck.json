@@ -1,0 +1,27 @@
+{
+  "name": "code-snippet-deck",
+  "type": "registry:ui",
+  "title": "Code Snippet Deck",
+  "description": "An interactive multi-runtime developer code snippet deck with runtime switching (cURL, TypeScript, Python, Go, Rust), live dynamic parameter customizations, and line highlighting.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/CodeSnippetDeck.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/code-snippet-deck.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

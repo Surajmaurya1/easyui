@@ -166,10 +166,11 @@ export const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
             <Search className="w-3.5 h-3.5 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
+              aria-label={searchPlaceholder}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full pl-8 sm:pl-9 pr-7 sm:pr-8 py-1.5 rounded-lg border border-border/60 bg-surface-raised/20 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border transition-colors font-sans"
+              className="w-full pl-8 sm:pl-9 pr-7 sm:pr-8 py-1.5 rounded-lg border border-border/60 bg-surface-raised/20 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:border-border transition-colors font-sans"
             />
             {searchTerm && (
               <button
@@ -714,7 +715,7 @@ export const DataTablePagination: React.FC<DataTablePaginationProps> = ({
               setCurrentPage(1);
             }}
             aria-label="Rows per page"
-            className="px-2 py-1 rounded-md border border-border/60 bg-surface-raised/20 text-foreground text-xs focus:outline-none focus:border-border cursor-pointer font-sans"
+            className="px-2 py-1 rounded-md border border-border/60 bg-surface-raised/20 text-foreground text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:border-border cursor-pointer font-sans"
           >
             {pageSizeOptions.map((opt) => (
               <option key={opt} value={opt}>

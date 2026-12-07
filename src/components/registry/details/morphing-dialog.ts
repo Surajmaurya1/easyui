@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Zero Layout Shift"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/morphing-dialog",
-  "installPromptHash": "17095419d04d6b5dcaa5e5d6538bfd69f3a4677c92ed01f4a4f777859d1b06dd",
+  "installPromptHash": "e9115020f9bc8ee8c0ad3e40e5802999e8e3197c342aa865d2b2dc77ac1dc0bd",
   "features": [
     "Framer Motion layoutId continuous surface expansion",
     "Esc key dismissal and backdrop click support",
@@ -66,6 +66,11 @@ const component: EasyComponentMeta = {
       "path": "src/lib/motion-tokens.ts",
       "type": "registry:lib",
       "target": "lib/motion-tokens.ts"
+    },
+    {
+      "path": "src/lib/AccessibleDialog.tsx",
+      "type": "registry:lib",
+      "target": "lib/AccessibleDialog.tsx"
     }
   ]
 };

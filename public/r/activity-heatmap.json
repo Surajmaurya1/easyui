@@ -1,0 +1,21 @@
+{
+  "name": "activity-heatmap",
+  "type": "registry:ui",
+  "title": "Activity Heatmap",
+  "description": "A GitHub-style contribution calendar and weekday-by-hour activity grid with automatic column fitting, quarterly color levels, hover tooltips, and keyboard navigation.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ActivityHeatmap.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/activity-heatmap.tsx"
+    },
+    {
+      "path": "src/lib/chart-primitives.tsx",
+      "type": "registry:lib",
+      "target": "lib/chart-primitives.tsx"
+    }
+  ]
+}

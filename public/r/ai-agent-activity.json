@@ -1,0 +1,22 @@
+{
+  "name": "ai-agent-activity",
+  "type": "registry:ui",
+  "title": "AI Agent Activity",
+  "description": "A timeline component for tracking AI agent reasoning, tool calls, API queries, database fetches, and execution states with inspectable parameters and results.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AIAgentActivity.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/ai-agent-activity.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

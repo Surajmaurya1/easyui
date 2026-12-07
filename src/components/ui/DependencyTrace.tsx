@@ -92,7 +92,7 @@ export const DependencyTrace: React.FC<DependencyTraceProps> = ({
       role="region"
       aria-label="Dependency Relationship Graph"
       className={cn(
-        'relative w-full h-80 rounded-2xl bg-[#050505] border border-[#1F1F1F] overflow-hidden select-none flex items-center justify-center',
+        'relative w-full h-80 rounded-2xl bg-background border border-border overflow-hidden select-none flex items-center justify-center',
         className
       )}
     >
@@ -210,7 +210,7 @@ export const DependencyTrace: React.FC<DependencyTraceProps> = ({
       </svg>
 
       {/* Floating Status Bar */}
-      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-[#A1A1A1] bg-[#0E0E0E]/90 backdrop-blur px-3 py-1.5 rounded-lg border border-[#1F1F1F] pointer-events-none">
+      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-text-secondary bg-surface/90 backdrop-blur px-3 py-1.5 rounded-lg border border-border pointer-events-none">
         <span>{activeId ? `Selected: ${activeId}` : 'Hover node to trace dependencies'}</span>
         <span>{connections.length} connections</span>
       </div>

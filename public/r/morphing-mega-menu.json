@@ -1,0 +1,16 @@
+{
+  "name": "morphing-mega-menu",
+  "type": "registry:ui",
+  "title": "Morphing Mega Menu",
+  "description": "A Stripe-inspired mega menu with a single continuous morphing panel that smoothly adapts its size, position, and arrow to any trigger.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/MorphingMegaMenu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/morphing-mega-menu.tsx"
+    }
+  ]
+}

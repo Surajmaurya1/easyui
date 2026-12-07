@@ -15,7 +15,7 @@ export default function ComponentDemo(props: DemoProps) {
 return (
         <div className="py-12 flex flex-col items-center justify-center gap-4">
           <ExpandableSearch key={demoKey} placeholder="Search components, tokens..." />
-          <p className="text-xs text-[#6B6B6B]">Click input or focus to test smooth width expansion</p>
+          <p className="text-xs text-text-subtle">Click input or focus to test smooth width expansion</p>
         </div>
       );
 }

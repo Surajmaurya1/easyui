@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Reduced Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/liquid-ripple-button",
-  "installPromptHash": "c108dfcc3bec3932b2ff184d9e9d8354bab9b6c975009c36e8a259e514639c83",
+  "installPromptHash": "01ed9fe0ab3c15338066ff4d9a23a0b45f3ade9bc040c9ad5707febbf8f37841",
   "features": [
     "Ripple originates from the actual press point",
     "Slow secondary wave remains below the label and icon",

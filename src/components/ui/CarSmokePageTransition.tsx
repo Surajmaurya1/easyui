@@ -1086,28 +1086,26 @@ export const CarSmokePageTransition: React.FC<CarSmokePageTransitionProps> = ({
     <div className={cn('relative inline-flex', className)} dir="ltr">
       {/* Trigger element */}
       <span
-        className="inline-flex cursor-pointer select-none"
+        className="inline-flex cursor-pointer select-none focus-ring rounded"
         onClick={handleTrigger}
         onKeyDown={handleKeyDown}
         tabIndex={0}
         role="button"
         aria-label="Trigger Ferrari drift page transition"
+        aria-expanded={state !== 'idle'}
       >
         {children || (
-          <button
-            type="button"
-            className="px-6 py-3 rounded-xl bg-text-primary text-background font-medium text-xs sm:text-sm tracking-tight hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer flex items-center gap-2"
-          >
+          <span className="px-6 py-3 rounded-xl bg-text-primary text-background font-medium text-xs sm:text-sm tracking-tight hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer flex items-center gap-2">
             <span>Launch Transition</span>
             <span className="font-mono text-xs opacity-60">→</span>
-          </button>
+          </span>
         )}
       </span>
 
       {/* Global Fixed Cinematic Animation Overlay */}
       {typeof document !== 'undefined' && state !== 'idle' && (
         <div
-          className="fixed inset-0 z-[9999] pointer-events-none overflow-hidden"
+          className="fixed inset-0 z-[var(--z-overlay)] pointer-events-none overflow-hidden"
           aria-hidden="true"
         >
           {/* 1. Smoke Plumes, Skid Marks & Speed Lines Canvas */}

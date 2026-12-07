@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { ITEMS_PER_PAGE } from '../src/lib/components';
 
@@ -19,69 +20,74 @@ interface SitemapEntry {
 }
 
 export function generateSitemap(): void {
-  const today = new Date().toISOString().split('T')[0];
+  const lastmod = (filePath: string): string => {
+    try {
+      return execFileSync('git', ['log', '-1', '--format=%cs', '--', path.relative(ROOT_DIR, filePath)], {
+        cwd: ROOT_DIR,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim() || '2026-01-01';
+    } catch {
+      return '2026-01-01';
+    }
+  };
+  const siteLastmod = lastmod(path.join(ROOT_DIR, 'index.html'));
 
   const entries: SitemapEntry[] = [
     // 1. Homepage
     {
       loc: `${SITE_URL}/`,
-      lastmod: today,
+      lastmod: siteLastmod,
       changefreq: 'weekly',
       priority: '1.0',
     },
     // 2. All Components Directory
     {
       loc: `${SITE_URL}/components`,
-      lastmod: today,
+      lastmod: siteLastmod,
       changefreq: 'daily',
       priority: '0.9',
     },
     {
-      loc: `${SITE_URL}/docs`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.85',
-    },
-    {
       loc: `${SITE_URL}/skill`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'skills', 'SkillPage.tsx')),
       changefreq: 'monthly',
       priority: '0.80',
     },
     {
       loc: `${SITE_URL}/sponsors`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'sponsors', 'SponsorsPage.tsx')),
       changefreq: 'monthly',
       priority: '0.70',
     },
     // 3. Documentation Topics
     {
       loc: `${SITE_URL}/docs/introduction`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'docs', 'sections', 'DocIntroduction.tsx')),
       changefreq: 'weekly',
       priority: '0.85',
     },
     {
       loc: `${SITE_URL}/docs/quick-start`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'docs', 'sections', 'DocQuickStart.tsx')),
       changefreq: 'weekly',
       priority: '0.85',
     },
     {
       loc: `${SITE_URL}/docs/architecture`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'docs', 'sections', 'DocArchitecture.tsx')),
       changefreq: 'weekly',
       priority: '0.80',
     },
     {
       loc: `${SITE_URL}/docs/collaboration`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'docs', 'sections', 'DocCollaboration.tsx')),
       changefreq: 'weekly',
       priority: '0.75',
     },
     {
       loc: `${SITE_URL}/docs/seo`,
-      lastmod: today,
+      lastmod: lastmod(path.join(ROOT_DIR, 'src', 'components', 'docs', 'sections', 'DocSEO.tsx')),
       changefreq: 'weekly',
       priority: '0.80',
     },
@@ -97,7 +103,7 @@ export function generateSitemap(): void {
       for (let page = 2; page <= totalPages; page++) {
         entries.push({
           loc: `${SITE_URL}/components/page/${page}`,
-          lastmod: today,
+          lastmod: siteLastmod,
           changefreq: 'daily',
           priority: '0.80',
         });
@@ -108,7 +114,7 @@ export function generateSitemap(): void {
         if (item.name) {
           entries.push({
             loc: `${SITE_URL}/components/${item.name}`,
-            lastmod: today,
+            lastmod: item.createdAt ? item.createdAt.slice(0, 10) : lastmod(path.join(ROOT_DIR, 'src', 'components', 'ui', `${item.name}.meta.ts`)),
             changefreq: 'weekly',
             priority: '0.85',
           });

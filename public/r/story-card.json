@@ -1,0 +1,21 @@
+{
+  "name": "story-card",
+  "type": "registry:ui",
+  "title": "Story Cards",
+  "description": "A responsive, accessible story cards carousel for React applications built with Tailwind CSS and Framer Motion.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/StoryCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/story-card.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

@@ -69,8 +69,8 @@ export const StackUnfoldPanel: React.FC<StackUnfoldPanelProps> = ({
             className={cn(
               'rounded-2xl border transition-colors overflow-hidden',
               isExpanded
-                ? 'bg-[#141414] border-[#4A4A4A] shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
-                : 'bg-[#0E0E0E] border-[#1F1F1F] hover:border-[#4A4A4A] hover:bg-[#141414]',
+                ? 'bg-surface-raised border-border-hover shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
+                : 'bg-surface border-border hover:border-border-hover hover:bg-surface-raised',
               variant === 'minimal' && 'bg-transparent border-b border-t-0 border-x-0 rounded-none'
             )}
           >
@@ -84,29 +84,29 @@ export const StackUnfoldPanel: React.FC<StackUnfoldPanelProps> = ({
               className="w-full px-4 py-3.5 flex items-center justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="text-[10px] font-mono text-[#6B6B6B]">
+                <span className="text-[10px] font-mono text-text-subtle">
                   0{idx + 1}
                 </span>
                 <div>
-                  <h4 className="text-xs font-semibold text-[#FAFAFA] hover:text-white transition-colors">
+                  <h4 className="text-xs font-semibold text-text-primary hover:text-white transition-colors">
                     {card.title}
                   </h4>
                   {card.subtitle && (
-                    <p className="text-[11px] text-[#6B6B6B] mt-0.5">{card.subtitle}</p>
+                    <p className="text-[11px] text-text-subtle mt-0.5">{card.subtitle}</p>
                   )}
                 </div>
               </div>
 
               <div className="flex items-center gap-2 shrink-0 ml-3">
                 {card.badge && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-mono bg-[#141414] border border-[#1F1F1F] text-[#A1A1A1]">
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-mono bg-surface-raised border border-border text-text-secondary">
                     {card.badge}
                   </span>
                 )}
                 <motion.div
                   animate={{ rotate: isExpanded ? 180 : 0 }}
                   transition={motionTransitions.springSnappy}
-                  className="p-1 rounded-lg text-[#525252] hover:text-white"
+                  className="p-1 rounded-lg text-text-subtle hover:text-white"
                 >
                   <ChevronDown className="w-4 h-4" />
                 </motion.div>
@@ -123,7 +123,7 @@ export const StackUnfoldPanel: React.FC<StackUnfoldPanelProps> = ({
                   exit={{ height: 0, opacity: 0 }}
                   transition={motionTransitions.springSmooth}
                 >
-                  <div className="px-4 pb-4 pt-1 text-xs text-[#A1A1A1] leading-relaxed border-t border-[#1F1F1F]">
+                  <div className="px-4 pb-4 pt-1 text-xs text-text-secondary leading-relaxed border-t border-border">
                     {card.content}
                   </div>
                 </motion.div>

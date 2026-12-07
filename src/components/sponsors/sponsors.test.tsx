@@ -43,7 +43,7 @@ describe('sponsor UI', () => {
     expect(screen.getByText(/^Page views/)).toBeInTheDocument();
     expect(screen.getByText('100K+', { exact: true })).toBeInTheDocument();
     expect(screen.getByText('410K+', { exact: true })).toBeInTheDocument();
-    expect(screen.getByText('Last 30 days, from Tracewell. Checked Nov 2, 2026')).toBeInTheDocument();
+    expect(screen.getByText('Last 30 days, from Tracwell')).toBeInTheDocument();
     expect(screen.getByText('First come, first placed · only 4 slots')).toBeInTheDocument();
     expect(screen.getAllByText('Your logo')).toHaveLength(4);
     fireEvent.click(screen.getByRole('button', { name: 'How is my sponsor slot assigned' }));

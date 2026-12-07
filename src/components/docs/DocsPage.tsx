@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowLeft } from 'lucide-react';
 import { Container } from '../layout/Container';
 import { DocSidebar } from './DocSidebar';
-import { DocIntroduction } from './sections/DocIntroduction';
-import { DocQuickStart } from './sections/DocQuickStart';
-import { DocArchitecture } from './sections/DocArchitecture';
-import { DocCollaboration } from './sections/DocCollaboration';
-import { DocSEO } from './sections/DocSEO';
+import { AccessibleDialog } from '../../lib/AccessibleDialog';
+import { docTopicSections } from './doc-topic-sections';
+
+const DocIntroduction = docTopicSections.introduction;
+const DocQuickStart = docTopicSections['quick-start'];
+const DocArchitecture = docTopicSections.architecture;
+const DocCollaboration = docTopicSections.collaboration;
+const DocSEO = docTopicSections.seo;
 
 export interface DocsPageProps {
   activeTopic: string;
@@ -61,6 +63,9 @@ export const DocsPage: React.FC<DocsPageProps> = ({
               type="button"
               onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
               aria-label="Open documentation menu"
+              aria-expanded={mobileSidebarOpen}
+              aria-controls="docs-mobile-sidebar"
+              aria-haspopup="dialog"
               className="lg:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface hover:bg-surface-hover border border-border text-xs font-medium text-text-secondary hover:text-text-primary transition-colors shrink-0 focus-ring cursor-pointer"
             >
               <Menu className="w-3.5 h-3.5" />
@@ -72,32 +77,50 @@ export const DocsPage: React.FC<DocsPageProps> = ({
               aria-label="Breadcrumb"
               className="flex items-center gap-1.5 text-[12px] text-text-muted truncate"
             >
-              <button
-                onClick={onNavigateHome}
+              <a
+                href="/"
+                onClick={(event) => {
+                  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    event.preventDefault();
+                    onNavigateHome();
+                  }
+                }}
                 className="hover:text-text-primary transition-colors shrink-0"
               >
                 EasyUI
-              </button>
+              </a>
               <span className="text-text-subtle">/</span>
-              <button
-                onClick={() => handleSelectTopicWithMobileClose('introduction')}
+              <a
+                href="/docs/introduction"
+                onClick={(event) => {
+                  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    event.preventDefault();
+                    handleSelectTopicWithMobileClose('introduction');
+                  }
+                }}
                 className="hover:text-text-primary transition-colors shrink-0"
               >
                 Docs
-              </button>
+              </a>
               <span className="text-text-subtle">/</span>
               <span className="text-text-primary truncate">{getBreadcrumbLabel()}</span>
             </nav>
           </div>
 
           {/* Right Action — quiet back arrow */}
-          <button
-            onClick={onNavigateComponents}
+          <a
+            href="/components"
+            onClick={(event) => {
+              if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                event.preventDefault();
+                onNavigateComponents();
+              }
+            }}
             aria-label="Back to Components"
             className="p-1.5 rounded-md text-text-subtle hover:text-text-primary hover:bg-surface transition-colors focus-ring cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         {/* Layout Grid: Sticky Sidebar + Centered Clean Content */}
@@ -111,29 +134,8 @@ export const DocsPage: React.FC<DocsPageProps> = ({
           </div>
 
           {/* Mobile Sidebar Drawer */}
-          <AnimatePresence>
-            {mobileSidebarOpen && (
-              <div className="fixed inset-0 z-50 lg:hidden flex">
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-                  onClick={() => setMobileSidebarOpen(false)}
-                />
-                <motion.div
-                  initial={{ x: '-100%' }}
-                  animate={{ x: 0 }}
-                  exit={{ x: '-100%' }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 320,
-                    damping: 32,
-                    mass: 0.8,
-                  }}
-                  className="relative w-72 max-w-[80vw] bg-surface-raised border-r border-border h-full p-6 overflow-y-auto z-10 shadow-2xl"
-                >
+          <AccessibleDialog open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen} label="Documentation navigation" positionClassName="lg:hidden fixed inset-0 z-50 flex justify-start" backdropClassName="bg-black/60 backdrop-blur-sm" className="h-full w-72 max-w-[80vw] rounded-none border-r border-border bg-surface-raised p-6 shadow-2xl">
+                <div id="docs-mobile-sidebar" className="h-full overflow-y-auto">
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-[10px] font-mono text-text-muted uppercase tracking-[0.18em]">
                       Documentation
@@ -150,10 +152,8 @@ export const DocsPage: React.FC<DocsPageProps> = ({
                     activeTopic={activeTopic}
                     onSelectTopic={handleSelectTopicWithMobileClose}
                   />
-                </motion.div>
-              </div>
-            )}
-          </AnimatePresence>
+                </div>
+          </AccessibleDialog>
 
           {/* Main Documentation Article */}
           <main className="flex-1 min-w-0 max-w-3xl pb-12">

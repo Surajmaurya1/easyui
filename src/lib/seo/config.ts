@@ -19,7 +19,7 @@ export const SEO_CONFIG = {
   ogImageHeight: 630,
   ogImageAlt: 'EasyUI — Beautiful UI. Made easy.',
   twitterCard: 'summary_large_image',
-  twitterHandle: '@easyui',
+  twitterHandle: '@surajmaurya_m',
   author: 'Suraj Maurya',
   repository: 'https://github.com/Surajmaurya1/easyui',
   locale: 'en_US',
@@ -47,7 +47,7 @@ export const SEO_CONFIG = {
   routes: {
     home: '/',
     components: '/components',
-    docs: '/docs',
+    docs: '/docs/introduction',
     docsIntro: '/docs/introduction',
     docsQuickStart: '/docs/quick-start',
     docsArchitecture: '/docs/architecture',

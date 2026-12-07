@@ -1,0 +1,27 @@
+{
+  "name": "recovery-ledger",
+  "type": "registry:ui",
+  "title": "Recovery Ledger",
+  "description": "An archival audit timeline and state recovery ledger with chronological snapshot markers, diff inspection, and one-click rollback triggers.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/RecoveryLedger.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/recovery-ledger.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

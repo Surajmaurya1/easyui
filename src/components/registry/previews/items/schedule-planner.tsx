@@ -19,7 +19,7 @@ export default function SchedulePlannerPreview({ isHovered = false }: ComponentP
         initial={false}
         animate={{ y: isHovered ? -2 : 0, scale: isHovered ? 1.015 : 1 }}
         transition={motionTransitions.springSnappy}
-        className="w-full max-w-[356px] overflow-hidden rounded-[18px] bg-white text-neutral-900 ring-1 ring-black/[0.08] dark:bg-[#0E0E0E] dark:text-[#F5F5F5] dark:ring-white/[0.09]"
+        className="w-full max-w-[356px] overflow-hidden rounded-[18px] bg-white text-neutral-900 ring-1 ring-black/[0.08] dark:bg-surface dark:text-text-primary dark:ring-white/[0.09]"
         style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 22px 44px -26px rgba(0,0,0,0.32)' }}
       >
         {/* Toolbar */}
@@ -36,9 +36,9 @@ export default function SchedulePlannerPreview({ isHovered = false }: ComponentP
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <div className="flex items-center gap-0.5 rounded-md bg-neutral-100 p-0.5 text-[8.5px] font-medium dark:bg-[#161616]">
+            <div className="flex items-center gap-0.5 rounded-md bg-neutral-100 p-0.5 text-[8.5px] font-medium dark:bg-surface-raised">
               <span className="px-1.5 py-0.5 text-neutral-500 dark:text-[#8E8E8E]">Day</span>
-              <span className="rounded-[4px] bg-white px-1.5 py-0.5 text-neutral-900 shadow-2xs ring-1 ring-neutral-200/80 dark:bg-[#242424] dark:text-[#F5F5F5] dark:ring-[#333333]">
+              <span className="rounded-[4px] bg-white px-1.5 py-0.5 text-neutral-900 shadow-2xs ring-1 ring-neutral-200/80 dark:bg-[#242424] dark:text-text-primary dark:ring-[#333333]">
                 Week
               </span>
               <span className="px-1.5 py-0.5 text-neutral-500 dark:text-[#8E8E8E]">Month</span>
@@ -71,7 +71,7 @@ export default function SchedulePlannerPreview({ isHovered = false }: ComponentP
                   </span>
                   <span
                     className={`font-semibold tabular-nums ${
-                      d.active ? 'text-teal-700 dark:text-teal-300' : 'text-neutral-900 dark:text-[#F5F5F5]'
+                      d.active ? 'text-teal-700 dark:text-teal-300' : 'text-neutral-900 dark:text-text-primary'
                     }`}
                   >
                     {d.num}
@@ -160,8 +160,8 @@ export default function SchedulePlannerPreview({ isHovered = false }: ComponentP
               </div>
 
               <div className="space-y-1">
-                <div className="flex items-center gap-1 rounded-lg border border-neutral-200/90 bg-white px-1.5 py-1 dark:border-[#222222] dark:bg-[#141414]">
-                  <GripVertical className="h-2.5 w-2.5 shrink-0 text-neutral-300 dark:text-[#555555]" />
+                <div className="flex items-center gap-1 rounded-lg border border-neutral-200/90 bg-white px-1.5 py-1 dark:border-[#222222] dark:bg-surface-raised">
+                  <GripVertical className="h-2.5 w-2.5 shrink-0 text-neutral-300 dark:text-text-subtle" />
                   <span className="flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-teal-600 text-white">
                     <Check className="h-2 w-2" strokeWidth={3} />
                   </span>
@@ -180,9 +180,9 @@ export default function SchedulePlannerPreview({ isHovered = false }: ComponentP
                   initial={false}
                   animate={{ x: isHovered ? 2 : 0 }}
                   transition={motionTransitions.springSnappy}
-                  className="flex items-center gap-1 rounded-lg border border-neutral-200/90 bg-white px-1.5 py-1 dark:border-[#222222] dark:bg-[#141414]"
+                  className="flex items-center gap-1 rounded-lg border border-neutral-200/90 bg-white px-1.5 py-1 dark:border-[#222222] dark:bg-surface-raised"
                 >
-                  <GripVertical className="h-2.5 w-2.5 shrink-0 text-neutral-300 dark:text-[#555555]" />
+                  <GripVertical className="h-2.5 w-2.5 shrink-0 text-neutral-300 dark:text-text-subtle" />
                   <span className="h-3 w-3 shrink-0 rounded-full border border-neutral-300 dark:border-[#444444]" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[8.5px] font-medium">Project</p>
@@ -196,7 +196,7 @@ export default function SchedulePlannerPreview({ isHovered = false }: ComponentP
             </div>
 
             {/* Weekly Tasks Overview Card */}
-            <div className="rounded-lg border border-neutral-200/90 bg-white p-2 dark:border-[#222222] dark:bg-[#141414]">
+            <div className="rounded-lg border border-neutral-200/90 bg-white p-2 dark:border-[#222222] dark:bg-surface-raised">
               <div className="flex items-center justify-between text-[7.5px] text-neutral-400 dark:text-[#737373]">
                 <span>Tasks overview</span>
                 <span className="tabular-nums">6/8</span>

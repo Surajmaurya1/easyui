@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Reduced Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/airport-matrix-clock",
-  "installPromptHash": "3359299f767dff76f154a8aa7fe801ce68c77193fd4350e475e86326df0951ba",
+  "installPromptHash": "2328cf73fb33c991880e09d776719617af7e24cdc6ff3378eaaa0aef14aba621",
   "features": [
     "IANA timezone formatting handles local time and daylight-saving changes without a time service",
     "Three-city default with a five-city maximum, duplicate removal, and safe fallback for invalid input",

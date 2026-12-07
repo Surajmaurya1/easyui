@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Context Preview"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/peek-card",
-  "installPromptHash": "154288dbab9236518634136d4d3f4e5a9f63fb83b9ab38210b565e138e1c4369",
+  "installPromptHash": "c1facf09c361ba2e03e56e5499315ffc57220f735baec44e54f485ec51c20ea5",
   "features": [
     "Origin-anchored emergence animation feeling connected to source elements",
     "Automatic edge collision detection preventing viewport bounding overflow",

@@ -37,10 +37,10 @@ const defaultItems: FocusModeItem[] = [
     delta: '+18.4% vs last month',
     content: (
       <div className="space-y-3">
-        <p className="text-xs text-[#A1A1A1]">
+        <p className="text-xs text-text-secondary">
           Gross expansion revenue driven by 42 net-new enterprise team conversions this cycle.
         </p>
-        <div className="h-16 rounded-lg bg-[#141414] border border-[#1F1F1F] flex items-end gap-1.5 p-2">
+        <div className="h-16 rounded-lg bg-surface-raised border border-border flex items-end gap-1.5 p-2">
           {[35, 45, 60, 50, 75, 90, 85, 100].map((h, i) => (
             <div
               key={i}
@@ -60,17 +60,17 @@ const defaultItems: FocusModeItem[] = [
     delta: '99.998% uptime',
     content: (
       <div className="space-y-3">
-        <p className="text-xs text-[#A1A1A1]">
+        <p className="text-xs text-text-secondary">
           Global Anycast network serving p99 latencies under 14ms across all regions.
         </p>
         <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
-          <div className="p-2 rounded bg-[#141414] border border-[#1F1F1F]">
-            <span className="text-[#6B6B6B] block">Cache Hit</span>
+          <div className="p-2 rounded bg-surface-raised border border-border">
+            <span className="text-text-subtle block">Cache Hit</span>
             <span className="text-emerald-400 font-bold">96.4%</span>
           </div>
-          <div className="p-2 rounded bg-[#141414] border border-[#1F1F1F]">
-            <span className="text-[#6B6B6B] block">P99 TTFB</span>
-            <span className="text-[#FAFAFA] font-bold">12.1ms</span>
+          <div className="p-2 rounded bg-surface-raised border border-border">
+            <span className="text-text-subtle block">P99 TTFB</span>
+            <span className="text-text-primary font-bold">12.1ms</span>
           </div>
         </div>
       </div>
@@ -84,12 +84,12 @@ const defaultItems: FocusModeItem[] = [
     delta: '+2,100 this week',
     content: (
       <div className="space-y-3">
-        <p className="text-xs text-[#A1A1A1]">
+        <p className="text-xs text-text-secondary">
           Weekly active engineers utilizing CLI component scaffolding across 140+ countries.
         </p>
         <div className="flex items-center gap-2 pt-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[11px] font-mono text-[#FAFAFA]">892 live deployment pipelines</span>
+          <span className="text-[11px] font-mono text-text-primary">892 live deployment pipelines</span>
         </div>
       </div>
     ),
@@ -138,26 +138,26 @@ export const FocusMode: React.FC<FocusModeProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={motionTransitions.springSnappy}
-            className="mb-4 flex items-center justify-between px-4 py-2 rounded-xl bg-[#141414] border border-[#1F1F1F] text-xs"
+            className="mb-4 flex items-center justify-between px-4 py-2 rounded-xl bg-surface-raised border border-border text-xs"
           >
-            <div className="flex items-center gap-2 text-[#A1A1A1]">
+            <div className="flex items-center gap-2 text-text-secondary">
               <Focus className="w-3.5 h-3.5 text-white" />
               <span>
                 Focus Mode Active:{' '}
-                <strong className="text-[#FAFAFA] font-medium">
+                <strong className="text-text-primary font-medium">
                   {items.find((i) => i.id === activeId)?.title}
                 </strong>
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-[#6B6B6B] hidden sm:inline">
-                Press <kbd className="px-1 py-0.5 bg-[#0E0E0E] border border-[#1F1F1F] rounded text-[#FAFAFA]">ESC</kbd> to exit
+              <span className="text-[10px] font-mono text-text-subtle hidden sm:inline">
+                Press <kbd className="px-1 py-0.5 bg-surface border border-border rounded text-text-primary">ESC</kbd> to exit
               </span>
               <button
                 type="button"
                 onClick={() => setFocus(null)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0E0E0E] hover:bg-[#171717] text-[#FAFAFA] text-xs font-medium border border-[#1F1F1F] transition-colors focus-ring cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface hover:bg-[#171717] text-text-primary text-xs font-medium border border-border transition-colors focus-ring cursor-pointer"
               >
                 <X className="w-3 h-3" />
                 <span>Exit</span>
@@ -187,8 +187,8 @@ export const FocusMode: React.FC<FocusModeProps> = ({
               }}
               transition={motionTransitions.springGentle}
               className={cn(
-                'relative rounded-xl border bg-[#0E0E0E] p-5 transition-all overflow-hidden flex flex-col justify-between',
-                isDimmed ? 'pointer-events-none' : 'hover:border-[#4A4A4A]'
+                'relative rounded-xl border bg-surface p-5 transition-all overflow-hidden flex flex-col justify-between',
+                isDimmed ? 'pointer-events-none' : 'hover:border-border-hover'
               )}
             >
               <div>
@@ -196,11 +196,11 @@ export const FocusMode: React.FC<FocusModeProps> = ({
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
                     {item.category && (
-                      <span className="text-[10px] font-mono text-[#6B6B6B] uppercase tracking-wider block">
+                      <span className="text-[10px] font-mono text-text-subtle uppercase tracking-wider block">
                         {item.category}
                       </span>
                     )}
-                    <h4 className="text-sm font-semibold text-[#FAFAFA] tracking-tight mt-0.5">
+                    <h4 className="text-sm font-semibold text-text-primary tracking-tight mt-0.5">
                       {item.title}
                     </h4>
                   </div>
@@ -213,7 +213,7 @@ export const FocusMode: React.FC<FocusModeProps> = ({
                       'p-1.5 rounded-lg border transition-colors focus-ring cursor-pointer',
                       isFocused
                         ? 'bg-[#FAFAFA] text-[#050505] border-transparent'
-                        : 'bg-[#141414] hover:bg-[#171717] text-[#525252] hover:text-white border-[#1F1F1F]'
+                        : 'bg-surface-raised hover:bg-[#171717] text-text-subtle hover:text-white border-border'
                     )}
                     title={isFocused ? 'Exit Focus' : 'Focus on this card'}
                     aria-label={isFocused ? `Exit focus on ${item.title}` : `Focus on ${item.title}`}
@@ -225,7 +225,7 @@ export const FocusMode: React.FC<FocusModeProps> = ({
                 {/* Primary Metric */}
                 {item.metric && (
                   <div className="mb-4">
-                    <p className="text-2xl font-bold font-mono text-[#FAFAFA] tracking-tight">
+                    <p className="text-2xl font-bold font-mono text-text-primary tracking-tight">
                       {item.metric}
                     </p>
                     {item.delta && (
@@ -237,7 +237,7 @@ export const FocusMode: React.FC<FocusModeProps> = ({
                 )}
 
                 {/* Body Content */}
-                <div className="pt-2 border-t border-[#1F1F1F]">
+                <div className="pt-2 border-t border-border">
                   {item.content}
                 </div>
               </div>
@@ -247,7 +247,7 @@ export const FocusMode: React.FC<FocusModeProps> = ({
                 <button
                   type="button"
                   onClick={() => setFocus(item.id)}
-                  className="mt-4 w-full py-1.5 rounded-lg bg-[#141414] hover:bg-[#171717] border border-[#1F1F1F] text-[11px] font-medium text-[#A1A1A1] hover:text-[#FAFAFA] transition-colors flex items-center justify-center gap-1.5 focus-ring cursor-pointer"
+                  className="mt-4 w-full py-1.5 rounded-lg bg-surface-raised hover:bg-[#171717] border border-border text-[11px] font-medium text-text-secondary hover:text-text-primary transition-colors flex items-center justify-center gap-1.5 focus-ring cursor-pointer"
                 >
                   <Focus className="w-3 h-3" />
                   <span>Focus View</span>

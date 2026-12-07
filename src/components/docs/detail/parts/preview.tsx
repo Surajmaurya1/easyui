@@ -100,8 +100,8 @@ isFullscreenPreview && (
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
             className={cn(
-              'fixed inset-0 z-[100] flex flex-col overflow-y-auto transition-colors duration-200',
-              theme === 'dark' ? 'bg-[#050505] text-text-primary' : 'bg-[#FAFAFA] text-[#0A0A0A]'
+              'fixed inset-0 z-[var(--z-modal)] flex flex-col overflow-y-auto transition-colors duration-200',
+              theme === 'dark' ? 'bg-background text-text-primary' : 'bg-[#FAFAFA] text-[#0A0A0A]'
             )}
           >
             {/* Floating Close Button */}
@@ -109,9 +109,9 @@ isFullscreenPreview && (
               type="button"
               onClick={() => setIsFullscreenPreview(false)}
               className={cn(
-                'fixed top-4 right-4 sm:top-6 sm:right-6 z-[120] p-2 rounded-full border transition-colors cursor-pointer shadow-subtle',
+                'fixed top-4 right-4 sm:top-6 sm:right-6 z-[var(--z-modal)] p-2 rounded-full border transition-colors cursor-pointer shadow-subtle',
                 theme === 'dark'
-                  ? 'bg-[#141414]/80 hover:bg-[#1A1A1A] border-[#29292C] hover:border-[#343438] text-[#A1A1A6] hover:text-[#F2F2F3] backdrop-blur-md'
+                  ? 'bg-surface-raised/80 hover:bg-[#1A1A1A] border-[#29292C] hover:border-[#343438] text-[#A1A1A6] hover:text-[#F2F2F3] backdrop-blur-md'
                   : 'bg-white/80 hover:bg-zinc-100 border-[#E4E4E7] hover:border-[#D4D4D8] text-zinc-600 hover:text-zinc-900 backdrop-blur-md'
               )}
               title="Close fullscreen"

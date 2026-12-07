@@ -1,0 +1,21 @@
+{
+  "name": "loader",
+  "type": "registry:ui",
+  "title": "Loader",
+  "description": "A minimal, purpose-driven loading indicator with 4 calm, non-anxious motion variants.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/Loader.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/loader.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "sparkles-core",
+  "type": "registry:ui",
+  "title": "Sparkles Core",
+  "description": "A high-performance, zero-dependency particle sparkle canvas with multi-shape geometry (circles, radiant diamond stars, cross starlets), organic twinkling, interactive cursor repulsion/attraction, click particle bursts, and fluid SSR safety.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/SparklesCore.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sparkles-core.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

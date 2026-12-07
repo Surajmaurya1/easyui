@@ -485,6 +485,22 @@
       ]
     },
     {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Candlestick Chart",
+      "description": "A production-ready financial candlestick chart powered by TradingView lightweight-charts, with an OHLCV crosshair, volume bars, wheel zoom, drag panning, range presets, theme-aware styling, and loading, empty, and error states.",
+      "dependencies": [
+        "lightweight-charts"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/CandlestickChart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/candlestick-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "car-smoke-page-transition",
       "type": "registry:ui",
       "title": "Car Smoke Page Transition",
@@ -608,7 +624,6 @@
       "title": "Command Menu",
       "description": "A global keyboard-first command palette with fuzzy filtering, category badges, and keyboard arrow controls.",
       "dependencies": [
-        "framer-motion",
         "lucide-react"
       ],
       "files": [
@@ -628,14 +643,14 @@
           "target": "lib/utils.ts"
         },
         {
-          "path": "src/lib/motion-tokens.ts",
-          "type": "registry:lib",
-          "target": "lib/motion-tokens.ts"
-        },
-        {
           "path": "src/lib/constants.ts",
           "type": "registry:lib",
           "target": "lib/constants.ts"
+        },
+        {
+          "path": "src/lib/AccessibleDialog.tsx",
+          "type": "registry:lib",
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },
@@ -1756,6 +1771,11 @@
           "path": "src/lib/motion-tokens.ts",
           "type": "registry:lib",
           "target": "lib/motion-tokens.ts"
+        },
+        {
+          "path": "src/lib/AccessibleDialog.tsx",
+          "type": "registry:lib",
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },
@@ -2503,9 +2523,9 @@
           "target": "lib/utils.ts"
         },
         {
-          "path": "src/lib/motion-tokens.ts",
+          "path": "src/lib/AccessibleDialog.tsx",
           "type": "registry:lib",
-          "target": "lib/motion-tokens.ts"
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },
@@ -2850,6 +2870,11 @@
           "path": "src/lib/constants.ts",
           "type": "registry:lib",
           "target": "lib/constants.ts"
+        },
+        {
+          "path": "src/lib/AccessibleDialog.tsx",
+          "type": "registry:lib",
+          "target": "lib/AccessibleDialog.tsx"
         }
       ]
     },

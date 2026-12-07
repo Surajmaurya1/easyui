@@ -1,0 +1,18 @@
+{
+  "name": "rainbow-button",
+  "type": "registry:ui",
+  "title": "Rainbow Button",
+  "description": "A vibrant button featuring an animated chromatic rainbow gradient border, dynamic 3D surface reflections, and an ambient blurred rainbow underglow.",
+  "files": [
+    {
+      "path": "src/components/ui/RainbowButton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/rainbow-button.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

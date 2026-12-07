@@ -1,0 +1,27 @@
+{
+  "name": "liquid-ripple-button",
+  "type": "registry:ui",
+  "title": "Liquid Ripple Button",
+  "description": "A tactile button whose pointer-origin ripple and subtle wave layer make press feedback feel fluid.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/LiquidRippleButton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/liquid-ripple-button.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

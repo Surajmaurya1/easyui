@@ -1,0 +1,26 @@
+{
+  "name": "stat-card",
+  "type": "registry:ui",
+  "title": "Stat Card",
+  "description": "A KPI tile with a count-up headline number, a direction-aware delta pill, and a scrubable sparkline. Pair several with StatGrid for a responsive metrics row that works from phones to wide dashboards.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/StatCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stat-card.tsx"
+    },
+    {
+      "path": "src/lib/chart-primitives.tsx",
+      "type": "registry:lib",
+      "target": "lib/chart-primitives.tsx"
+    },
+    {
+      "path": "src/lib/dashboard-chart-utils.ts",
+      "type": "registry:lib",
+      "target": "lib/dashboard-chart-utils.ts"
+    }
+  ]
+}

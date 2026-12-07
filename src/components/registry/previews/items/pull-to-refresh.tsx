@@ -21,7 +21,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
   const endpointStroke = hovered ? '#ef4444' : '#F5F5F5';
   const changeTextClass = hovered
     ? 'text-[#ef4444]'
-    : 'text-[#D4D4D4]';
+    : 'text-text-secondary';
 
   return (
     <div className="h-52 w-full flex items-center justify-center p-3 pointer-events-none select-none overflow-hidden relative">
@@ -46,7 +46,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
 
         {/* Financial Statistics Card — never moves on hover.
             Only its color and chart curve morph to demonstrate the downtick UI. */}
-        <div className="w-full rounded-2xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-[#262626] p-3.5 text-neutral-900 dark:text-[#F5F5F5] shadow-sm dark:shadow-md transition-colors">
+        <div className="w-full rounded-2xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-[#262626] p-3.5 text-neutral-900 dark:text-text-primary shadow-sm dark:shadow-md transition-colors">
           {/* Header */}
           <div className="flex flex-col items-start gap-0.5 mb-1">
             <div className="flex items-baseline font-sans tracking-tight">

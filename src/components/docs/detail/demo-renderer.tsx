@@ -12,7 +12,7 @@ export const InteractiveDemoRenderer: React.FC<DemoProps> = (props) => {
 
   return (
           <div className="py-12 text-center text-xs text-[#808080]">
-            <p className="font-mono text-[#D4D4D4] mb-1">{component.name}</p>
+            <p className="font-mono text-text-secondary mb-1">{component.name}</p>
             <p>{component.tagline || 'Interactive preview ready for customization.'}</p>
           </div>
         );

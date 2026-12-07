@@ -1,0 +1,37 @@
+{
+  "name": "sign-up",
+  "type": "registry:ui",
+  "title": "Sign Up",
+  "description": "A comprehensive registration card with live password strength metrics, password confirmation matching, terms validation, and social onboarding.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/SignUp.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sign-up.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    },
+    {
+      "path": "src/components/ui/Button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button.tsx"
+    },
+    {
+      "path": "src/components/ui/Form.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/form.tsx"
+    }
+  ]
+}

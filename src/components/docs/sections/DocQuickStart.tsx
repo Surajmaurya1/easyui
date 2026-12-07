@@ -110,7 +110,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function FeaturePreview() {
   return (
-    <SpotlightCard className="p-6 bg-[#0E0E0E] border border-[#1F1F1F] rounded-2xl max-w-sm">
+    <SpotlightCard className="p-6 bg-surface border border-border rounded-2xl max-w-sm">
       <h3 className="text-sm font-semibold text-white mb-2">Tactile Interface</h3>
       <p className="text-xs text-neutral-400 mb-6 leading-relaxed">
         Pointer-aware micro-animations with continuous 60 FPS physics.

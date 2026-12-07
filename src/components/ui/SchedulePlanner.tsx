@@ -466,7 +466,7 @@ export const SchedulePlanner: React.FC<SchedulePlannerProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={motionTransitions.springSnappy}
       className={cn(
-        'overflow-hidden rounded-2xl border border-neutral-200 bg-white text-neutral-900 shadow-sm dark:border-[#222222] dark:bg-[#0E0E0E] dark:text-[#F5F5F5]',
+        'overflow-hidden rounded-2xl border border-neutral-200 bg-white text-neutral-900 shadow-sm dark:border-[#222222] dark:bg-surface dark:text-text-primary',
         className
       )}
       {...props}
@@ -489,7 +489,7 @@ export const SchedulePlanner: React.FC<SchedulePlannerProps> = ({
         <button
           type="button"
           onClick={goToday}
-          className="h-9 cursor-pointer rounded-lg border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-800 shadow-xs transition hover:bg-neutral-50 active:scale-[0.97] dark:border-[#222222] dark:bg-[#161616] dark:text-[#F5F5F5] dark:hover:bg-[#1F1F1F]"
+          className="h-9 cursor-pointer rounded-lg border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-800 shadow-xs transition hover:bg-neutral-50 active:scale-[0.97] dark:border-[#222222] dark:bg-surface-raised dark:text-text-primary dark:hover:bg-surface-hover"
         >
           Today
         </button>
@@ -501,7 +501,7 @@ export const SchedulePlanner: React.FC<SchedulePlannerProps> = ({
               type="button"
               onClick={() => step(dir)}
               aria-label={dir < 0 ? `Previous ${view}` : `Next ${view}`}
-              className="flex w-9 cursor-pointer items-center justify-center bg-white text-neutral-500 transition first:border-r first:border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900 dark:bg-[#161616] dark:text-[#8E8E8E] dark:first:border-[#222222] dark:hover:bg-[#1F1F1F] dark:hover:text-[#F5F5F5]"
+              className="flex w-9 cursor-pointer items-center justify-center bg-white text-neutral-500 transition first:border-r first:border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900 dark:bg-surface-raised dark:text-[#8E8E8E] dark:first:border-[#222222] dark:hover:bg-surface-hover dark:hover:text-text-primary"
             >
               {dir < 0 ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
             </button>
@@ -511,7 +511,7 @@ export const SchedulePlanner: React.FC<SchedulePlannerProps> = ({
         <div
           role="tablist"
           aria-label="Calendar view"
-          className="flex h-9 gap-0.5 rounded-lg bg-neutral-100 p-[3px] dark:bg-[#161616]"
+          className="flex h-9 gap-0.5 rounded-lg bg-neutral-100 p-[3px] dark:bg-surface-raised"
         >
           {VIEWS.map((v) => {
             const active = view === v.id;
@@ -525,8 +525,8 @@ export const SchedulePlanner: React.FC<SchedulePlannerProps> = ({
                 className={cn(
                   'relative cursor-pointer rounded-md px-3 text-[13px] font-medium transition-colors',
                   active
-                    ? 'text-neutral-900 dark:text-[#F5F5F5]'
-                    : 'text-neutral-500 hover:text-neutral-900 dark:text-[#8E8E8E] dark:hover:text-[#F5F5F5]'
+                    ? 'text-neutral-900 dark:text-text-primary'
+                    : 'text-neutral-500 hover:text-neutral-900 dark:text-[#8E8E8E] dark:hover:text-text-primary'
                 )}
               >
                 {active && (
@@ -739,7 +739,7 @@ const TimeGrid: React.FC<{
   return (
     <div ref={scrollRef} className="max-h-[600px] overflow-y-auto">
       {/* Day Headers */}
-      <div className="sticky top-0 z-20 flex border-b border-neutral-200 bg-white dark:border-[#222222] dark:bg-[#0E0E0E]">
+      <div className="sticky top-0 z-20 flex border-b border-neutral-200 bg-white dark:border-[#222222] dark:bg-surface">
         <div className="w-16 shrink-0 border-r border-neutral-200 dark:border-[#222222]" />
         <div
           className="grid flex-1"
@@ -757,7 +757,7 @@ const TimeGrid: React.FC<{
                   'flex cursor-pointer items-center gap-2 border-l border-neutral-200 px-3 py-3 text-left transition-colors first:border-l-0 dark:border-[#222222]',
                   isSelected
                     ? 'bg-teal-50/70 dark:bg-teal-950/25'
-                    : 'hover:bg-neutral-50 dark:hover:bg-[#141414]'
+                    : 'hover:bg-neutral-50 dark:hover:bg-surface-raised'
                 )}
               >
                 <span
@@ -773,7 +773,7 @@ const TimeGrid: React.FC<{
                     'text-[15px] font-semibold tabular-nums',
                     isToday
                       ? 'text-teal-700 dark:text-teal-300'
-                      : 'text-neutral-900 dark:text-[#F5F5F5]'
+                      : 'text-neutral-900 dark:text-text-primary'
                   )}
                 >
                   {dayOfMonth(d)}
@@ -1012,7 +1012,7 @@ const MonthGrid: React.FC<{
                     'flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-[12px] font-medium tabular-nums',
                     d === today
                       ? 'bg-teal-600 text-white'
-                      : 'text-neutral-700 hover:bg-neutral-200/70 dark:text-[#D4D4D4] dark:hover:bg-[#222222]'
+                      : 'text-neutral-700 hover:bg-neutral-200/70 dark:text-text-secondary dark:hover:bg-[#222222]'
                   )}
                 >
                   {dayOfMonth(d)}
@@ -1099,7 +1099,7 @@ const AgendaPanel: React.FC<{
           type="button"
           onClick={onAdd}
           aria-label="Add a task to this day"
-          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-500 transition hover:text-neutral-900 dark:border-[#222222] dark:bg-[#161616] dark:text-[#8E8E8E] dark:hover:text-[#F5F5F5]"
+          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-500 transition hover:text-neutral-900 dark:border-[#222222] dark:bg-surface-raised dark:text-[#8E8E8E] dark:hover:text-text-primary"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -1108,7 +1108,7 @@ const AgendaPanel: React.FC<{
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         {dayTasks.length === 0 ? (
           <div className="flex flex-col items-center px-4 py-10 text-center">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-400 dark:border-[#222222] dark:bg-[#161616]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-400 dark:border-[#222222] dark:bg-surface-raised">
               <CalendarClock className="h-5 w-5" strokeWidth={1.6} />
             </span>
             <p className="mt-3 text-[13px] font-medium">A free day</p>
@@ -1186,13 +1186,13 @@ const AgendaRow: React.FC<{
 }> = ({ task, onOpenTask, onUpdateTask, onGrab }) => {
   const color = TASK_COLORS[task.color ?? 'sky'];
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-2 py-2 dark:border-[#222222] dark:bg-[#141414]">
+    <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-2 py-2 dark:border-[#222222] dark:bg-surface-raised">
       {onGrab ? (
         <button
           type="button"
           onPointerDown={onGrab}
           aria-label={`Reorder ${task.title}`}
-          className="flex h-7 w-4 shrink-0 cursor-grab touch-none items-center justify-center text-neutral-400 hover:text-neutral-700 active:cursor-grabbing dark:text-[#666666] dark:hover:text-[#F5F5F5]"
+          className="flex h-7 w-4 shrink-0 cursor-grab touch-none items-center justify-center text-neutral-400 hover:text-neutral-700 active:cursor-grabbing dark:text-[#666666] dark:hover:text-text-primary"
         >
           <GripVertical className="h-4 w-4" />
         </button>
@@ -1267,7 +1267,7 @@ const WeekOverview: React.FC<{
 
   return (
     <div className="border-t border-neutral-200 p-3 dark:border-[#222222]">
-      <section className="rounded-xl border border-neutral-200 bg-white px-4 pb-2 pt-3.5 dark:border-[#222222] dark:bg-[#141414]">
+      <section className="rounded-xl border border-neutral-200 bg-white px-4 pb-2 pt-3.5 dark:border-[#222222] dark:bg-surface-raised">
         <div className="flex items-baseline justify-between">
           <p className="text-[11.5px] text-neutral-400 dark:text-[#737373]">Tasks overview</p>
           <p className="text-[11px] tabular-nums text-neutral-400 dark:text-[#737373]">
@@ -1393,7 +1393,7 @@ const TaskComposerModal: React.FC<{
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-neutral-200 bg-transparent px-2 py-1.5 text-[12.5px] text-neutral-900 dark:border-[#2A2A2A] dark:text-[#F5F5F5]"
+                className="mt-1 w-full rounded-lg border border-neutral-200 bg-transparent px-2 py-1.5 text-[12.5px] text-neutral-900 dark:border-[#2A2A2A] dark:text-text-primary"
               />
             </label>
             <label className="text-[11.5px] text-neutral-500">
@@ -1405,7 +1405,7 @@ const TaskComposerModal: React.FC<{
                   const [h, m] = e.target.value.split(':').map(Number);
                   setStart(h * 60 + m);
                 }}
-                className="mt-1 w-full rounded-lg border border-neutral-200 bg-transparent px-2 py-1.5 text-[12.5px] text-neutral-900 dark:border-[#2A2A2A] dark:text-[#F5F5F5]"
+                className="mt-1 w-full rounded-lg border border-neutral-200 bg-transparent px-2 py-1.5 text-[12.5px] text-neutral-900 dark:border-[#2A2A2A] dark:text-text-primary"
               />
             </label>
             <label className="text-[11.5px] text-neutral-500">
@@ -1416,7 +1416,7 @@ const TaskComposerModal: React.FC<{
                 step={15}
                 value={duration}
                 onChange={(e) => setDuration(Math.max(15, Number(e.target.value)))}
-                className="mt-1 w-full rounded-lg border border-neutral-200 bg-transparent px-2 py-1.5 text-[12.5px] text-neutral-900 dark:border-[#2A2A2A] dark:text-[#F5F5F5]"
+                className="mt-1 w-full rounded-lg border border-neutral-200 bg-transparent px-2 py-1.5 text-[12.5px] text-neutral-900 dark:border-[#2A2A2A] dark:text-text-primary"
               />
             </label>
           </div>

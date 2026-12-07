@@ -132,8 +132,30 @@ export const SpringSelect: React.FC<SpringSelectProps> = ({
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls={`${rootId}-list`}
+        aria-activedescendant={open && activeIndex >= 0 ? `${rootId}-option-${activeIndex}` : undefined}
         onClick={() => !disabled && setOpen((o) => !o)}
-        onKeyDown={handleTriggerKey}
+        onKeyDown={(event) => {
+          if (!open) return handleTriggerKey(event);
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            setOpen(false);
+          } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const direction = event.key === 'ArrowDown' ? 1 : -1;
+            setActiveIndex((currentIndex) => {
+              let next = currentIndex < 0 ? options.findIndex((option) => option.value === current) : currentIndex;
+              for (let tries = 0; tries < options.length; tries += 1) {
+                next = (next + direction + options.length) % options.length;
+                if (!options[next]?.disabled) return next;
+              }
+              return currentIndex;
+            });
+          } else if (event.key === 'Enter' && activeIndex >= 0) {
+            event.preventDefault();
+            handleSelect(options[activeIndex], activeIndex);
+          }
+        }}
         className={cn(
           'relative w-full h-10 px-3.5 pr-9 text-xs rounded-lg border outline-none text-left flex items-center justify-between transition-colors duration-150 focus-ring',
           'bg-[var(--surface-raised)]',
@@ -162,6 +184,7 @@ export const SpringSelect: React.FC<SpringSelectProps> = ({
       <AnimatePresence>
         {open && (
           <motion.ul
+            id={`${rootId}-list`}
             role="listbox"
             tabIndex={-1}
             onKeyDown={handleListKey}
@@ -172,13 +195,14 @@ export const SpringSelect: React.FC<SpringSelectProps> = ({
             // The container itself rides the spring: a tiny upward slide that
             // "settles" with the snappy spring, plus a slight overshoot via the
             // scale: 0.98 -> 1 motion.
-            className="absolute z-50 left-0 right-0 mt-1.5 max-h-60 overflow-auto py-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-elevated)] focus:outline-none"
+            className="absolute z-50 left-0 right-0 mt-1.5 max-h-60 overflow-auto py-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]"
           >
             {options.map((opt, idx) => {
               const selected = opt.value === current;
               return (
                 <li
                   key={opt.value}
+                  id={`${rootId}-option-${idx}`}
                   role="option"
                   aria-selected={selected}
                   aria-disabled={opt.disabled}

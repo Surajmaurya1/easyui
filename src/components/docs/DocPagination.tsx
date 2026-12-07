@@ -36,8 +36,14 @@ export const DocPagination: React.FC<DocPaginationProps> = ({
       className="pt-10 mt-12 border-t border-border flex items-center justify-between gap-6 select-none"
     >
       {prevDoc ? (
-        <button
-          onClick={() => onNavigateTopic(prevDoc.id)}
+        <a
+          href={`/docs/${prevDoc.id}`}
+          onClick={(event) => {
+            if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              onNavigateTopic(prevDoc.id);
+            }
+          }}
           className="group inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-text-subtle group-hover:text-text-primary transition-transform group-hover:-translate-x-0.5" />
@@ -45,14 +51,20 @@ export const DocPagination: React.FC<DocPaginationProps> = ({
             {prevDoc.title}
             <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 group-hover:scale-x-100 bg-text-secondary transition-transform duration-300" />
           </span>
-        </button>
+        </a>
       ) : (
         <div />
       )}
 
       {nextDoc && (
-        <button
-          onClick={() => onNavigateTopic(nextDoc.id)}
+        <a
+          href={`/docs/${nextDoc.id}`}
+          onClick={(event) => {
+            if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              onNavigateTopic(nextDoc.id);
+            }
+          }}
           className="group inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors ml-auto text-right cursor-pointer"
         >
           <span className="relative">
@@ -60,7 +72,7 @@ export const DocPagination: React.FC<DocPaginationProps> = ({
             <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 group-hover:scale-x-100 bg-text-secondary transition-transform duration-300" />
           </span>
           <ArrowRight className="w-3.5 h-3.5 text-text-subtle group-hover:text-text-primary transition-transform group-hover:translate-x-0.5" />
-        </button>
+        </a>
       )}
     </nav>
   );

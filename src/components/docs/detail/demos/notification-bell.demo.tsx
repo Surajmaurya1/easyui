@@ -27,7 +27,7 @@ export const NotificationBellShowcase: React.FC = () => {
 
   return (
     <div className="py-8 sm:py-12 flex flex-col items-center justify-center gap-6 w-full px-2">
-      <div className="p-4 sm:p-8 rounded-2xl bg-[#0E0E0E] border border-[#1F1F1F] flex flex-col items-center gap-6 shadow-md w-full max-w-sm relative">
+      <div className="p-4 sm:p-8 rounded-2xl bg-surface border border-border flex flex-col items-center gap-6 shadow-md w-full max-w-sm relative">
         <NotificationBell
           notifications={notifications}
           onMarkAsRead={handleMarkRead}
@@ -37,7 +37,7 @@ export const NotificationBellShowcase: React.FC = () => {
           <button
             type="button"
             onClick={addNotification}
-            className="px-3 py-1.5 rounded-lg bg-[#141414] hover:bg-[#0E0E0E] border border-[#1F1F1F] hover:border-[#4A4A4A] text-xs font-medium text-white transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-surface-raised hover:bg-surface border border-border hover:border-border-hover text-xs font-medium text-white transition-colors cursor-pointer"
           >
             + Trigger Alert (Shake Test)
           </button>

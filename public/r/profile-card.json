@@ -1,0 +1,21 @@
+{
+  "name": "profile-card",
+  "type": "registry:ui",
+  "title": "Profile Card",
+  "description": "A premium dark social profile card with a painted blue cover-art panel, action row, and a detail panel with avatar, verified name, bio, follower stats, and outbound website link.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ProfileCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/profile-card.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

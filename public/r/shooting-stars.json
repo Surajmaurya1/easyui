@@ -1,0 +1,21 @@
+{
+  "name": "shooting-stars",
+  "type": "registry:ui",
+  "title": "Shooting Stars",
+  "description": "A high-performance deep-space cosmos background featuring multi-depth twinkling celestial stars, glowing atmospheric nebula clouds, and cinematic shooting stars with luminous head flares, tapered fading trails, ember stardust, and click-to-summon interactivity.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ShootingStars.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/shooting-stars.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "expandable-search",
+  "type": "registry:ui",
+  "title": "Expandable Search",
+  "description": "A compact search pill that smoothly widens on focus with shortcut hint pills and clear button.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ExpandableSearch.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/expandable-search.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

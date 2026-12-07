@@ -1,0 +1,26 @@
+{
+  "name": "live-line-chart",
+  "type": "registry:ui",
+  "title": "Live Line Chart",
+  "description": "A real-time line chart that scrolls right-to-left, with a large current-value readout, a live delta, and a pause control. Hover or touch the chart to freeze the stream and scrub it with a crosshair tooltip.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/LiveLineChart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/live-line-chart.tsx"
+    },
+    {
+      "path": "src/lib/chart-primitives.tsx",
+      "type": "registry:lib",
+      "target": "lib/chart-primitives.tsx"
+    },
+    {
+      "path": "src/lib/dashboard-chart-utils.ts",
+      "type": "registry:lib",
+      "target": "lib/dashboard-chart-utils.ts"
+    }
+  ]
+}

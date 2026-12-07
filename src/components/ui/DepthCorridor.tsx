@@ -81,7 +81,7 @@ export const DepthCorridor: React.FC<DepthCorridorProps> = ({
       role="region"
       aria-label="3D Depth Corridor Carousel"
       className={cn(
-        'relative w-full h-80 sm:h-96 rounded-2xl bg-[#050505] border border-[#1F1F1F] overflow-hidden flex flex-col items-center justify-center select-none focus:outline-none focus:ring-2 focus:ring-white/20',
+        'relative w-full h-80 sm:h-96 rounded-2xl bg-background border border-border overflow-hidden flex flex-col items-center justify-center select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus:ring-2 focus:ring-white/20',
         className
       )}
       style={{ perspective: `${perspectiveDepth}px` }}
@@ -104,8 +104,11 @@ export const DepthCorridor: React.FC<DepthCorridorProps> = ({
           const blur = isCurrent ? 0 : Math.min(8, Math.abs(offset) * 2.5);
 
           return (
-            <motion.div
+            <motion.button
               key={layer.id}
+              type="button"
+              aria-label={`Show layer ${idx + 1}${layer.title ? `: ${layer.title}` : ''}`}
+              aria-pressed={isCurrent}
               onClick={() => setActiveIndex(idx)}
               animate={{
                 x: xDistance + (enableParallax ? mouseOffset.x * (1 - Math.abs(offset) * 0.2) : 0),
@@ -120,45 +123,47 @@ export const DepthCorridor: React.FC<DepthCorridorProps> = ({
               className={cn(
                 'absolute w-72 sm:w-80 p-5 rounded-2xl border transition-colors cursor-pointer',
                 isCurrent
-                  ? 'bg-[#141414] border-[#1F1F1F] shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-30'
-                  : 'bg-[#0E0E0E]/90 border-[#1F1F1F]/60 shadow-md hover:border-[#4A4A4A]'
+                  ? 'bg-surface-raised border-border shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-30'
+                  : 'bg-surface/90 border-border/60 shadow-md hover:border-border-hover'
               )}
             >
               {layer.title && (
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-semibold text-[#FAFAFA] tracking-tight">{layer.title}</h4>
-                  <span className="text-[9px] font-mono text-[#6B6B6B]">0{idx + 1}</span>
+                  <h4 className="text-xs font-semibold text-text-primary tracking-tight">{layer.title}</h4>
+                  <span className="text-[9px] font-mono text-text-subtle">0{idx + 1}</span>
                 </div>
               )}
               {layer.subtitle && (
-                <p className="text-[11px] text-[#A1A1A1] mb-3">{layer.subtitle}</p>
+                <p className="text-[11px] text-text-secondary mb-3">{layer.subtitle}</p>
               )}
-              <div className="text-xs text-[#FAFAFA]">{layer.content}</div>
-            </motion.div>
+              <div className="text-xs text-text-primary">{layer.content}</div>
+            </motion.button>
           );
         })}
       </div>
 
       {/* Navigation Controls */}
-      <div className="absolute bottom-4 flex items-center gap-3 z-40 bg-[#0E0E0E]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#1F1F1F]">
+      <div className="absolute bottom-4 flex items-center gap-3 z-40 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-border">
         <button
           type="button"
           onClick={() => setActiveIndex(activeIndex - 1)}
           disabled={activeIndex === 0}
           aria-label="Previous layer"
-          className="p-1 rounded-full text-[#525252] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="p-1 rounded-full text-text-subtle hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
         <div className="flex items-center gap-1.5">
           {layers.map((_, i) => (
-            <span
+            <button type="button"
               key={i}
+              aria-label={`Show layer ${i + 1}`}
+              aria-pressed={i === activeIndex}
               onClick={() => setActiveIndex(i)}
               className={cn(
                 'w-1.5 h-1.5 rounded-full transition-all cursor-pointer',
-                i === activeIndex ? 'w-4 bg-[#FAFAFA]' : 'bg-[#1F1F1F] hover:bg-[#4A4A4A]'
+                i === activeIndex ? 'w-4 bg-[#FAFAFA]' : 'bg-surface-hover hover:bg-[#4A4A4A]'
               )}
             />
           ))}
@@ -169,7 +174,7 @@ export const DepthCorridor: React.FC<DepthCorridorProps> = ({
           onClick={() => setActiveIndex(activeIndex + 1)}
           disabled={activeIndex === layers.length - 1}
           aria-label="Next layer"
-          className="p-1 rounded-full text-[#525252] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="p-1 rounded-full text-text-subtle hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

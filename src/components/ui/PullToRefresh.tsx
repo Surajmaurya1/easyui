@@ -266,9 +266,9 @@ export const FinancialStatsCard: React.FC<FinancialStatsCardProps> = ({
       aria-label="Financial asset performance card"
       className={cn(
         'relative w-full max-w-[360px] select-none rounded-[28px]',
-        'bg-white dark:bg-[#161616]',
+        'bg-white dark:bg-surface-raised',
         'border border-neutral-200/80 dark:border-[#262626]',
-        'p-5 sm:p-6 text-neutral-900 dark:text-[#F5F5F5]',
+        'p-5 sm:p-6 text-neutral-900 dark:text-text-primary',
         'shadow-[0_12px_36px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.03)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.3)]',
         'transition-colors duration-200 overflow-hidden',
         className
@@ -454,7 +454,7 @@ export const FinancialStatsCard: React.FC<FinancialStatsCardProps> = ({
                 'transition-colors duration-150 cursor-pointer focus-ring outline-none',
                 isSelected
                   ? 'text-neutral-900 dark:text-white'
-                  : 'text-neutral-500 dark:text-[#737373] hover:text-neutral-900 dark:hover:text-[#D4D4D4]'
+                  : 'text-neutral-500 dark:text-[#737373] hover:text-neutral-900 dark:hover:text-text-secondary'
               )}
             >
               {isSelected && (
@@ -798,7 +798,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
           }}
           className="absolute -top-11 left-0 right-0 h-10 flex items-center justify-center pointer-events-none z-20"
         >
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#1E1E1E]/95 backdrop-blur-md border border-neutral-200/90 dark:border-[#303030] shadow-[0_4px_16px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] text-neutral-800 dark:text-[#F5F5F5] text-xs font-medium transition-colors">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#1E1E1E]/95 backdrop-blur-md border border-neutral-200/90 dark:border-[#303030] shadow-[0_4px_16px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] text-neutral-800 dark:text-text-primary text-xs font-medium transition-colors">
             <AnimatePresence mode="wait">
               {status === 'refreshing' ? (
                 <motion.div
@@ -816,7 +816,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={motionTransitions.springSnappy}
-                  className="w-4 h-4 rounded-full bg-[#1F1F1F] border border-[#2A2A2A] flex items-center justify-center text-[#F5F5F5]"
+                  className="w-4 h-4 rounded-full bg-surface-hover border border-[#2A2A2A] flex items-center justify-center text-text-primary"
                 >
                   <Check className="w-3 h-3 stroke-[2.5]" />
                 </motion.div>
@@ -856,7 +856,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
               )}
             </AnimatePresence>
 
-            <span className="text-[11px] font-sans tracking-tight text-neutral-600 dark:text-[#D4D4D4]">
+            <span className="text-[11px] font-sans tracking-tight text-neutral-600 dark:text-text-secondary">
               {status === 'refreshing'
                 ? 'Refreshing...'
                 : status === 'complete'

@@ -282,14 +282,14 @@ export const GooeyMenu: React.FC<GooeyMenuProps> = ({
         >
           {/* Top Pill Solid Shape */}
           <div
-            className="absolute top-0 bg-black dark:bg-[#0E0E0E]"
+            className="absolute top-0 bg-black dark:bg-surface"
             style={{ left: -surfaceLeft, width: geometry.width, height: geometry.height, ...originCorners }}
           />
 
           {/* Morphing Dropping Panel Solid Shape */}
           <motion.div
             data-testid="gooey-menu-surface"
-            className="absolute top-0 bg-black dark:bg-[#0E0E0E]"
+            className="absolute top-0 bg-black dark:bg-surface"
             style={{
               left: -surfaceLeft,
               width,
@@ -321,7 +321,7 @@ export const GooeyMenu: React.FC<GooeyMenuProps> = ({
           aria-label={triggerLabel ?? (hasCustomTrigger ? 'Toggle menu' : undefined)}
           data-testid="gooey-menu-trigger"
           onClick={() => setOpen((o) => !o)}
-          className={cn('cursor-pointer z-20 flex items-center justify-between bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
+          className={cn('cursor-pointer z-20 flex items-center justify-between bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
             hasCustomTrigger ? 'relative' : 'absolute left-0 top-0 px-[22px]', triggerClassName)}
           style={{ ...(hasCustomTrigger ? {} : { width, height: PILL_H, borderRadius: PILL_H / 2 }), ...triggerStyle }}
         >

@@ -1,0 +1,21 @@
+{
+  "name": "neon-edge-button",
+  "type": "registry:ui",
+  "title": "Neon Edge Button",
+  "description": "A button with a restrained light source travelling around the border while the label remains primary.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/NeonEdgeButton.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/neon-edge-button.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

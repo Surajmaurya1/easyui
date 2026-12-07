@@ -1,0 +1,18 @@
+{
+  "name": "sticky-pages",
+  "type": "registry:ui",
+  "title": "Sticky Pages",
+  "description": "A pure static full-page sticky stacking scroll component where pages slide up and stack cleanly one over another without any tilting or distortion, before releasing smoothly into natural page scrolling.",
+  "files": [
+    {
+      "path": "src/components/ui/StickyPages.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sticky-pages.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

@@ -74,6 +74,45 @@ export function runSEOAudit(): AuditReport {
     }
   }
 
+  function parseJsonLd(html: string, target: string): boolean {
+    const blocks = [...html.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)];
+    let valid = true;
+    for (const [index, match] of blocks.entries()) {
+      try {
+        JSON.parse(match[1]);
+      } catch {
+        valid = false;
+        issues.push({ severity: 'CRITICAL', category: 'Structured Data', message: `Invalid JSON-LD block ${index + 1}`, target });
+        categoryScores['Structured Data'].total += 1;
+        categoryScores['Structured Data'].criticals += 1;
+      }
+    }
+    if (blocks.length > 0 && valid) {
+      categoryScores['Structured Data'].total += 1;
+      categoryScores['Structured Data'].passed += 1;
+      issues.push({ severity: 'PASS', category: 'Structured Data', message: 'Every rendered JSON-LD block parses as JSON', target });
+    }
+    return valid;
+  }
+
+  const walkHtmlFiles = (directory: string): string[] => {
+    if (!fs.existsSync(directory)) return [];
+    return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+      const entryPath = path.join(directory, entry.name);
+      return entry.isDirectory() ? walkHtmlFiles(entryPath) : entry.isFile() && entry.name.endsWith('.html') ? [entryPath] : [];
+    });
+  };
+
+  const walkFiles = (directory: string, predicate: (name: string) => boolean): string[] => {
+    if (!fs.existsSync(directory)) return [];
+    return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+      const entryPath = path.join(directory, entry.name);
+      return entry.isDirectory()
+        ? walkFiles(entryPath, predicate)
+        : entry.isFile() && predicate(entry.name) ? [entryPath] : [];
+    });
+  };
+
   // ==========================================
   // 1. Technical SEO Checks
   // ==========================================
@@ -88,6 +127,7 @@ export function runSEOAudit(): AuditReport {
   }
 
   const sitemapExists = fs.existsSync(SITEMAP_PATH);
+  let sitemapUrls = new Set<string>();
   check('Technical SEO', sitemapExists, 'CRITICAL', 'sitemap.xml exists in public directory', 'sitemap.xml is missing from public directory', 'public/sitemap.xml');
 
   if (sitemapExists) {
@@ -96,6 +136,8 @@ export function runSEOAudit(): AuditReport {
     check('Technical SEO', sitemap.includes(`${SITE_URL}/`), 'CRITICAL', 'sitemap.xml contains homepage URL', 'sitemap.xml missing homepage URL', 'public/sitemap.xml');
     check('Technical SEO', sitemap.includes(`${SITE_URL}/components`), 'CRITICAL', 'sitemap.xml contains components catalog URL', 'sitemap.xml missing components catalog URL', 'public/sitemap.xml');
     check('Technical SEO', sitemap.includes(`${SITE_URL}/docs/introduction`), 'WARNING', 'sitemap.xml contains documentation topic URLs', 'sitemap.xml missing documentation URLs', 'public/sitemap.xml');
+    sitemapUrls = new Set([...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map((match) => match[1].trim()));
+    check('Technical SEO', !sitemapUrls.has(`${SITE_URL}/docs`), 'CRITICAL', 'Sitemap excludes the legacy /docs URL', 'Sitemap still lists /docs instead of /docs/introduction', 'public/sitemap.xml');
     check(
       'Technical SEO',
       !/\/docs\/(?:motion|motion-system|motion-tokens)(?:\/|<)/.test(sitemap),
@@ -142,7 +184,7 @@ export function runSEOAudit(): AuditReport {
   // Filesystem Discovery of Components
   let uiFiles: string[] = [];
   if (fs.existsSync(UI_DIR)) {
-    uiFiles = fs.readdirSync(UI_DIR).filter((f) => f.endsWith('.meta.ts'));
+    uiFiles = walkFiles(UI_DIR, (fileName) => fileName.endsWith('.meta.ts'));
   }
 
   check('Metadata', uiFiles.length > 0, 'CRITICAL', `Dynamically discovered ${uiFiles.length} component metadata files in filesystem`, 'No component .meta.ts files found in src/components/ui', 'src/components/ui');
@@ -208,10 +250,9 @@ export function runSEOAudit(): AuditReport {
 
   // Check sitemap URLs match registry components
   if (sitemapExists) {
-    const sitemapContent = fs.readFileSync(SITEMAP_PATH, 'utf-8');
     let unindexedComponents = 0;
     for (const item of registryItems) {
-      if (!sitemapContent.includes(`/components/${item.name}`)) {
+      if (!sitemapUrls.has(`${SITE_URL}/components/${item.name}`)) {
         unindexedComponents++;
       }
     }
@@ -222,7 +263,17 @@ export function runSEOAudit(): AuditReport {
   // 5. Images & Media Checks
   // ==========================================
   const logoExists = fs.existsSync(LOGO_PATH);
-  check('Images', logoExists, 'WARNING', 'Brand logo asset exists in public/logo.png', 'public/logo.png is missing', 'public/logo.png');
+  const highResLogoExists = fs.existsSync(path.join(ROOT_DIR, 'public', 'icon-512x512.png'));
+  check('Images', highResLogoExists, 'CRITICAL', '512px brand logo asset exists for structured data and apple touch icon', '512px brand logo asset is missing', 'public/icon-512x512.png');
+  if (highResLogoExists) {
+    const logoHeader = Buffer.alloc(24);
+    const logoFd = fs.openSync(path.join(ROOT_DIR, 'public', 'icon-512x512.png'), 'r');
+    fs.readSync(logoFd, logoHeader, 0, 24, 0);
+    fs.closeSync(logoFd);
+    const validLogoDimensions = logoHeader.readUInt32BE(16) >= 512 && logoHeader.readUInt32BE(20) >= 512;
+    check('Images', validLogoDimensions, 'CRITICAL', 'Structured-data logo measures at least 512×512 pixels', 'Structured-data logo is smaller than 512×512 pixels', 'public/icon-512x512.png');
+  }
+  check('Images', logoExists, 'WARNING', 'Legacy favicon asset exists in public/logo.png', 'public/logo.png is missing', 'public/logo.png');
 
   const ogImgExists = fs.existsSync(OG_IMAGE_PATH);
   check('Images', ogImgExists, 'WARNING', 'Open Graph social card image exists in public/og-image.webp', 'public/og-image.webp is missing', 'public/og-image.webp');
@@ -244,6 +295,7 @@ export function runSEOAudit(): AuditReport {
     check('Structured Data', hasJsonLd, 'CRITICAL', 'Base JSON-LD structured data script found in index.html for crawlers', 'index.html missing <script type="application/ld+json">', 'index.html');
 
     if (hasJsonLd) {
+      parseJsonLd(indexHtml, 'index.html');
       check('Structured Data', indexHtml.includes('"@type": "WebSite"'), 'WARNING', 'JSON-LD WebSite schema implemented', 'JSON-LD WebSite schema missing in index.html', 'index.html');
       check('Structured Data', indexHtml.includes('"@type": "Organization"'), 'WARNING', 'JSON-LD Organization schema implemented', 'JSON-LD Organization schema missing in index.html', 'index.html');
       check('Structured Data', indexHtml.includes('SearchAction'), 'INFO', 'JSON-LD SearchAction potential action declared for command discovery', 'JSON-LD SearchAction missing in index.html', 'index.html');
@@ -309,6 +361,106 @@ export function runSEOAudit(): AuditReport {
       const distIndexContent = fs.readFileSync(distIndex, 'utf-8');
       const hasMeaningfulRoot = distIndexContent.includes('<div id="root">') && !distIndexContent.includes('<div id="root"></div>');
       check('Metadata', hasMeaningfulRoot, 'WARNING', 'dist/index.html contains pre-rendered initial HTML inside #root', 'dist/index.html #root is empty (CSR only)', 'dist/index.html');
+    }
+
+    const allHtmlFiles = walkHtmlFiles(distDir);
+    const missingRenderedMeta: string[] = [];
+    const wrongH1Count: string[] = [];
+    for (const htmlPath of allHtmlFiles) {
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+      const titleMeta = html.match(/<meta\s+name="title"\s+content="([^"]*)"/i)?.[1];
+      const descriptionMeta = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1];
+      if (!title || !titleMeta || !descriptionMeta || title !== titleMeta) missingRenderedMeta.push(path.relative(distDir, htmlPath));
+      const h1Count = [...html.matchAll(/<h1\b/gi)].length;
+      if (h1Count !== 1) wrongH1Count.push(`${path.relative(distDir, htmlPath)} (${h1Count})`);
+      parseJsonLd(html, path.relative(distDir, htmlPath));
+    }
+    check('Metadata', missingRenderedMeta.length === 0, 'CRITICAL', 'Rendered HTML routes contain matching title and title/description meta tags', `Rendered title/meta mismatch on: ${missingRenderedMeta.slice(0, 8).join(', ')}`, 'dist/**/*.html');
+    check('Content', wrongH1Count.length === 0, 'CRITICAL', 'Every rendered HTML route has exactly one h1', `Rendered pages with an h1 count other than one: ${wrongH1Count.slice(0, 12).join(', ')}`, 'dist/**/*.html');
+
+    for (const doc of ['introduction', 'quick-start', 'architecture', 'collaboration', 'seo']) {
+      const docPath = path.join(distDir, 'docs', doc, 'index.html');
+      check('Content', fs.existsSync(docPath), 'CRITICAL', `Prerendered documentation route exists: /docs/${doc}`, `Missing prerendered documentation route: /docs/${doc}`, docPath);
+    }
+    check('Content', !fs.existsSync(path.join(distDir, 'docs', 'index.html')), 'CRITICAL', 'Legacy /docs has no duplicate prerender output', 'Legacy /docs is still prerendered', 'dist/docs/index.html');
+    const componentPageFiles = fs.existsSync(path.join(distDir, 'components', 'page'))
+      ? fs.readdirSync(path.join(distDir, 'components', 'page')).filter((name) => fs.existsSync(path.join(distDir, 'components', 'page', name, 'index.html')))
+      : [];
+    check('Content', componentPageFiles.length > 0 && componentPageFiles.every((page) => fs.existsSync(path.join(distDir, 'components', 'page', page, 'index.html'))), 'CRITICAL', 'Catalog pagination routes are prerendered', 'One or more catalog pagination routes are missing', 'dist/components/page');
+    const pageTitles: string[] = [];
+    let invalidCatalogPages: string[] = [];
+    const expectedComponentCount = registryItems.length;
+    const pageSize = Math.ceil(expectedComponentCount / (componentPageFiles.length + 1));
+    for (const page of componentPageFiles) {
+      const pageNumber = Number(page);
+      const pageHtml = fs.readFileSync(path.join(distDir, 'components', 'page', page, 'index.html'), 'utf-8');
+      const pageTitle = pageHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '';
+      pageTitles.push(pageTitle);
+      const scripts = [...pageHtml.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)];
+      const schemas = scripts.flatMap((match) => {
+        try {
+          const value = JSON.parse(match[1]);
+          return value['@type'] === 'ItemList' ? [value] : Array.isArray(value['@graph']) ? value['@graph'].filter((entry: any) => entry?.['@type'] === 'ItemList') : [];
+        } catch {
+          return [];
+        }
+      });
+      const expectedItems = Math.min(pageSize, Math.max(0, expectedComponentCount - (pageNumber - 1) * pageSize));
+      const expectedCanonical = `${SITE_URL}/components/page/${pageNumber}`;
+      const actualCanonical = pageHtml.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
+      if (
+        !pageTitle.includes(`Page ${pageNumber}`) ||
+        !pageHtml.includes(`Page ${pageNumber}`) ||
+        actualCanonical !== expectedCanonical ||
+        schemas.length !== 1 ||
+        schemas[0].numberOfItems !== expectedItems ||
+        schemas[0].itemListElement?.length !== expectedItems
+      ) invalidCatalogPages.push(page);
+      const pageOgType = pageHtml.match(/<meta\s+property="og:type"\s+content="([^"]+)"/i)?.[1];
+      if (pageOgType !== 'website') invalidCatalogPages.push(`${page} (og:type)`);
+    }
+    check('Metadata', new Set(pageTitles).size === pageTitles.length, 'CRITICAL', 'Catalog pagination routes have unique titles', 'Catalog pagination routes have duplicate titles', 'dist/components/page');
+    check('Content', invalidCatalogPages.length === 0, 'CRITICAL', 'Catalog pages have unique headings, self canonicals, and page-slice ItemLists', `Invalid catalog page metadata/schema on: ${invalidCatalogPages.join(', ')}`, 'dist/components/page');
+
+    const docsHaveArticleOgType = ['introduction', 'quick-start', 'architecture', 'collaboration', 'seo'].every((doc) => {
+      const docHtmlPath = path.join(distDir, 'docs', doc, 'index.html');
+      if (!fs.existsSync(docHtmlPath)) return false;
+      return /<meta\s+property="og:type"\s+content="article"/i.test(fs.readFileSync(docHtmlPath, 'utf-8'));
+    });
+    check('Metadata', docsHaveArticleOgType, 'CRITICAL', 'Documentation routes declare og:type article', 'One or more documentation routes are missing og:type article', 'dist/docs');
+
+    const sponsorsPath = path.join(distDir, 'sponsors', 'index.html');
+    const sponsorsHtml = fs.existsSync(sponsorsPath) ? fs.readFileSync(sponsorsPath, 'utf-8') : '';
+    const sponsorsJsonLd = [...sponsorsHtml.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
+      .flatMap((match) => {
+        try {
+          const value = JSON.parse(match[1]);
+          return value['@type'] === 'FAQPage' ? [value] : Array.isArray(value['@graph']) ? value['@graph'].filter((entry: any) => entry?.['@type'] === 'FAQPage') : [];
+        } catch {
+          return [];
+        }
+      });
+    check(
+      'Structured Data',
+      sponsorsJsonLd.length === 1 && sponsorsJsonLd[0].mainEntity?.length === 5,
+      'CRITICAL',
+      'Sponsors route has FAQPage schema for all five visible FAQs',
+      'Sponsors route is missing matching FAQPage structured data',
+      sponsorsPath
+    );
+
+    const notFoundPath = path.join(distDir, '404.html');
+    if (fs.existsSync(notFoundPath)) {
+      const notFoundHtml = fs.readFileSync(notFoundPath, 'utf-8');
+      check(
+        'Metadata',
+        /name="robots"\s+content="noindex/i.test(notFoundHtml) && !/rel="canonical"/i.test(notFoundHtml),
+        'CRITICAL',
+        'Rendered 404 is noindex and has no canonical',
+        'Rendered 404 must be noindex and omit canonical',
+        'dist/404.html'
+      );
     }
 
     const distCompAdv = path.join(distDir, 'components', 'advanced-data-table', 'index.html');

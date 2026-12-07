@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/data-table",
-  "installPromptHash": "893616de6deb2875282bd16c96b42ae50b05b171151df92f5873df244baf0d95",
+  "installPromptHash": "3c19dd2883f7a862b99e9213219fa8b160ec6c6ab04292e3fc035563dccb4ef3",
   "features": [
     "Three-state column sorting (ascending, descending, off) with natural string comparison and nulls last",
     "Sticky header with a subtle elevation shadow once the table is scrolled",

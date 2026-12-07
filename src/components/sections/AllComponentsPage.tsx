@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { Container } from '../layout/Container';
 import { CATALOG_INDEX } from '../registry/catalog-index';
 import type { ComponentCategory } from '../../types/component';
@@ -13,6 +13,31 @@ import {
   ITEMS_PER_PAGE,
 } from '../../lib/components';
 import { cn } from '../../lib/utils';
+
+const COMPONENT_CATEGORIES: ComponentCategory[] = [
+  'All',
+  'Recent',
+  'Motion',
+  'Buttons',
+  'Navigation',
+  'Feedback',
+  'Overlays',
+  'Forms',
+  'Auth',
+];
+
+function readFiltersFromUrl(): { category: ComponentCategory; search: string } {
+  if (typeof window === 'undefined') return { category: 'All', search: '' };
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get('category');
+  return {
+    category:
+      category && COMPONENT_CATEGORIES.includes(category as ComponentCategory)
+        ? (category as ComponentCategory)
+        : 'All',
+    search: params.get('search') || '',
+  };
+}
 
 export interface AllComponentsPageProps {
   currentPage: number;
@@ -29,43 +54,41 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
   onNavigateHome,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<ComponentCategory>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => readFiltersFromUrl().search);
+  const urlUpdateTimer = useRef<number | null>(null);
 
-  // Sync category filter from query params after mount/hydration
+  // Keep filters in sync with the URL on mount and on browser back/forward.
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const cat = params.get('category');
-      const validCategories: ComponentCategory[] = [
-        'All',
-        'Recent',
-        'Motion',
-        'Buttons',
-        'Navigation',
-        'Feedback',
-        'Overlays',
-        'Forms',
-        'Auth',
-      ];
-      if (cat && validCategories.includes(cat as ComponentCategory)) {
-        setSelectedCategory(cat as ComponentCategory);
+    const syncFromUrl = () => {
+      if (urlUpdateTimer.current !== null) {
+        window.clearTimeout(urlUpdateTimer.current);
+        urlUpdateTimer.current = null;
       }
-    } catch {
-      /* ignore */
-    }
+      const filters = readFiltersFromUrl();
+      setSelectedCategory(filters.category);
+      setSearchQuery(filters.search);
+    };
+
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      if (urlUpdateTimer.current !== null) window.clearTimeout(urlUpdateTimer.current);
+    };
   }, []);
 
-  const categories: ComponentCategory[] = [
-    'All',
-    'Recent',
-    'Motion',
-    'Buttons',
-    'Navigation',
-    'Feedback',
-    'Overlays',
-    'Forms',
-    'Auth',
-  ];
+  const commitFiltersToUrl = useCallback((search: string, category: ComponentCategory) => {
+    const params = new URLSearchParams(window.location.search);
+    if (search) params.set('search', search);
+    else params.delete('search');
+    if (category === 'All') params.delete('category');
+    else params.set('category', category);
+    params.delete('page');
+    const query = params.toString();
+    window.history.replaceState(null, '', query ? `/components?${query}` : '/components');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
 
   // 1. Sort all components by createdAt DESC
   const allSortedComponents = useMemo(() => {
@@ -114,25 +137,21 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
   }, [pagination.totalPages, currentPage, onPageChange]);
 
   const handleCategoryChange = (cat: ComponentCategory) => {
-    setSelectedCategory(cat);
-    const searchParams = new URLSearchParams(window.location.search);
-    if (cat === 'All') {
-      searchParams.delete('category');
-    } else {
-      searchParams.set('category', cat);
+    if (urlUpdateTimer.current !== null) {
+      window.clearTimeout(urlUpdateTimer.current);
+      urlUpdateTimer.current = null;
     }
-    searchParams.delete('page');
-    const newQuery = searchParams.toString();
-    const newPath = newQuery ? `/components?${newQuery}` : '/components';
-    window.history.replaceState(null, '', newPath);
-    onPageChange(1);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    setSelectedCategory(cat);
+    commitFiltersToUrl(searchQuery, cat);
   };
 
   const handleSearchChange = (val: string) => {
     setSearchQuery(val);
-    onPageChange(1);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (urlUpdateTimer.current !== null) window.clearTimeout(urlUpdateTimer.current);
+    urlUpdateTimer.current = window.setTimeout(() => {
+      urlUpdateTimer.current = null;
+      commitFiltersToUrl(val, selectedCategory);
+    }, 250);
   };
 
   return (
@@ -157,7 +176,7 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
               Directory
             </span>
             <h1 className="mt-3 text-4xl sm:text-[52px] font-semibold text-text-primary tracking-[-0.025em] leading-[1.05]">
-              <span className="md:block">React Component Library</span>{" "}
+              <span className="md:block">React Component Library{currentPage > 1 ? ` — Page ${currentPage}` : ''}</span>{" "}
               <span className="md:block">with Copy Paste UI</span>
             </h1>
             <p className="mt-4 text-[14px] text-text-secondary max-w-md leading-relaxed">
@@ -172,10 +191,11 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
               <Search className="w-3.5 h-3.5 text-text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
+                aria-label="Search components"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search..."
-                className="w-full pl-9 pr-3 py-2 text-[14px] rounded-lg bg-surface border border-border focus:border-text-subtle text-text-primary placeholder-text-muted focus:outline-none transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-[14px] rounded-lg bg-surface border border-border focus:border-text-subtle text-text-primary placeholder-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] transition-colors"
               />
             </div>
           </div>
@@ -183,7 +203,7 @@ export const AllComponentsPage: React.FC<AllComponentsPageProps> = ({
 
         {/* Category filter — text-only, generous spacing */}
         <div className="flex items-center gap-7 overflow-x-auto pb-4 mb-10 sm:mb-12 scrollbar-none">
-          {categories.map((cat) => (
+          {COMPONENT_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => handleCategoryChange(cat)}

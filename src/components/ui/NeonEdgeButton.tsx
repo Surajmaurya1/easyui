@@ -21,7 +21,7 @@ export const NeonEdgeButton: React.FC<NeonEdgeButtonProps> = ({
     <button
       type="button"
       className={cn(
-        'focus-ring group relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-[10px] p-[1px] text-sm font-medium text-[#FAFAFA] transition-all cursor-pointer active:scale-[0.98]',
+        'focus-ring group relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-[10px] p-[1px] text-sm font-medium text-text-primary transition-all cursor-pointer active:scale-[0.98]',
         glow && 'shadow-[0_0_24px_-10px_rgba(255,255,255,0.4)]',
         className
       )}
@@ -52,7 +52,7 @@ export const NeonEdgeButton: React.FC<NeonEdgeButtonProps> = ({
       </span>
 
       {/* Button Interior Surface */}
-      <span className="relative z-10 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[9px] bg-[#050505] px-5 py-2.5 transition-colors group-hover:bg-[#0B0B0B]">
+      <span className="relative z-10 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[9px] bg-background px-5 py-2.5 transition-colors group-hover:bg-background">
         <Zap className="h-4 w-4 text-[#E5E5E5] transition-transform duration-300 group-hover:scale-110" />
         <span className="select-none">{children}</span>
       </span>

@@ -1,0 +1,21 @@
+{
+  "name": "evil-eye",
+  "type": "registry:ui",
+  "title": "Evil Eye",
+  "description": "A hanging navy amulet disc with concentric sky-blue and white rings that swings with realistic inertia in response to the pointer, painted as a layered SVG and driven by a single spring pipeline.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/EvilEye.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/evil-eye.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

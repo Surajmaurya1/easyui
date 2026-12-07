@@ -58,11 +58,11 @@ export const MorphingButton: React.FC<MorphingButtonProps> = ({
     primary:
       'bg-[#FAFAFA] text-[#050505] hover:bg-white border-transparent shadow-xs cursor-pointer',
     secondary:
-      'bg-[#0E0E0E] text-[#FAFAFA] hover:bg-[#141414] border-[#1F1F1F] hover:border-[#4A4A4A] cursor-pointer',
+      'bg-surface text-text-primary hover:bg-surface-raised border-border hover:border-border-hover cursor-pointer',
     danger:
       'bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white border border-rose-500/30 cursor-pointer',
     ghost:
-      'bg-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#0E0E0E] border-transparent cursor-pointer',
+      'bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface border-transparent cursor-pointer',
   };
 
   return (

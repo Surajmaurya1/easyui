@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { motionTransitions } from '../../lib/motion-tokens';
+import { AccessibleDialog } from '../../lib/AccessibleDialog';
 
 export interface MorphingDialogProps {
   id?: string;
@@ -24,48 +25,27 @@ export const MorphingDialog: React.FC<MorphingDialogProps> = ({
   className,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen]);
+  const triggerNode = trigger(() => setIsOpen(true));
 
   return (
     <>
       <div className="inline-block">
-        {trigger(() => setIsOpen(true))}
+        {React.isValidElement(triggerNode)
+          ? React.cloneElement(triggerNode as React.ReactElement<Record<string, unknown>>, {
+              'aria-expanded': isOpen,
+              'aria-controls': `${id}-dialog`,
+              'aria-haspopup': 'dialog',
+            })
+          : triggerNode}
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={motionTransitions.easeSoft}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/70 backdrop-blur-md"
-            />
-
+      <AccessibleDialog open={isOpen} onOpenChange={setIsOpen} label={title} popupId={`${id}-dialog`} className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] sm:p-8">
             {/* Expanded Morphing Surface */}
             <motion.div
               layoutId={id}
               transition={motionTransitions.springMorph}
               className={cn(
-                'relative w-full max-w-lg rounded-2xl border border-[#1F1F1F] bg-[#0E0E0E] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-10 overflow-hidden',
+                'relative',
                 className
               )}
             >
@@ -76,7 +56,7 @@ export const MorphingDialog: React.FC<MorphingDialogProps> = ({
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 }}
-                    className="text-lg sm:text-xl font-semibold text-[#FAFAFA] tracking-tight"
+                    className="text-lg sm:text-xl font-semibold text-text-primary tracking-tight"
                   >
                     {title}
                   </motion.h3>
@@ -85,7 +65,7 @@ export const MorphingDialog: React.FC<MorphingDialogProps> = ({
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 }}
-                      className="text-xs sm:text-sm text-[#A1A1A1] mt-1"
+                      className="text-xs sm:text-sm text-text-secondary mt-1"
                     >
                       {subtitle}
                     </motion.p>
@@ -93,7 +73,7 @@ export const MorphingDialog: React.FC<MorphingDialogProps> = ({
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg text-[#525252] hover:text-[#FAFAFA] hover:bg-[#141414] transition-colors focus-ring cursor-pointer"
+                  className="p-1.5 rounded-lg text-text-subtle hover:text-text-primary hover:bg-surface-raised transition-colors focus-ring cursor-pointer"
                   aria-label="Close dialog"
                 >
                   <X className="w-4 h-4" />
@@ -110,9 +90,7 @@ export const MorphingDialog: React.FC<MorphingDialogProps> = ({
                 {children}
               </motion.div>
             </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      </AccessibleDialog>
     </>
   );
 };

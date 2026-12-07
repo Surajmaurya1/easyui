@@ -44,7 +44,7 @@ export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
       aria-expanded={isOpen}
       aria-label={isOpen ? `Close ${label}` : `Open ${label}`}
       className={cn(
-        'relative inline-flex items-center justify-center rounded-xl p-2 text-[#FAFAFA] hover:text-white bg-transparent hover:bg-[#0E0E0E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer',
+        'relative inline-flex items-center justify-center rounded-xl p-2 text-text-primary hover:text-white bg-transparent hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer',
         className
       )}
       {...props}

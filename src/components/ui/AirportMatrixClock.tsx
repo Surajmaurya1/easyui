@@ -234,10 +234,10 @@ const AirportMatrixClockRow = memo(function AirportMatrixClockRow({
       onPointerEnter={handlePointerEnter}
       className={`grid items-center gap-2 px-3 py-2 sm:px-5 sm:py-2.5 ${showControls ? 'grid-cols-[minmax(66px,0.72fr)_minmax(0,1.28fr)_22px] sm:grid-cols-[minmax(112px,0.72fr)_minmax(0,1.28fr)_24px]' : 'grid-cols-[minmax(84px,0.8fr)_minmax(0,1.2fr)] sm:grid-cols-[minmax(140px,0.8fr)_minmax(0,1.2fr)]'} ${rowIndex < rowCount - 1 ? 'border-b border-border/50 dark:border-[#363636]/70' : ''}`}
     >
-      <div className="min-w-0 text-text-primary dark:text-[#F5F5F5]">
+      <div className="min-w-0 text-text-primary dark:text-text-primary">
         <MatrixText text={row.time.matrix} label={`${row.time.accessible}, ${row.name}`} reduceMotion={reduceMotion} rebuildId={rebuildId} />
       </div>
-      <div className="min-w-0 text-text-primary dark:text-[#F5F5F5]">
+      <div className="min-w-0 text-text-primary dark:text-text-primary">
         <MatrixText text={row.name} label={row.name} reduceMotion={reduceMotion} rebuildId={rebuildId} />
         {showCountry && <CountryLabel country={row.country} rebuildId={rebuildId} reduceMotion={reduceMotion} />}
       </div>
@@ -321,7 +321,7 @@ export function AirportMatrixClock({
   return (
     <section
       aria-label={`World times: ${rows.map((row) => `${row.time.accessible} ${row.name}`).join(', ')}`}
-      className={`relative w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-[#F5F5F5] text-text-primary shadow-sm [--amc-grid:rgba(0,0,0,0.008)] dark:border-[#363636] dark:bg-[#202020] dark:text-[#F5F5F5] dark:[--amc-grid:rgba(255,255,255,0.01)] ${className}`}
+      className={`relative w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-[#F5F5F5] text-text-primary shadow-sm [--amc-grid:rgba(0,0,0,0.008)] dark:border-[#363636] dark:bg-[#202020] dark:text-text-primary dark:[--amc-grid:rgba(255,255,255,0.01)] ${className}`}
       style={{ backgroundImage: 'linear-gradient(var(--amc-grid) 1px, transparent 1px), linear-gradient(90deg, var(--amc-grid) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
     >
       <div>
@@ -353,7 +353,7 @@ export function AirportMatrixClock({
                   const firstInCountry = (Object.keys(AIRPORT_MATRIX_CITIES) as AirportMatrixCityId[]).find((id) => AIRPORT_MATRIX_CITIES[id].country === country) ?? 'new-york';
                   setSelectedCity(firstAvailable ?? firstInCountry);
                 }}
-                className="min-w-0 rounded-md border border-border bg-white px-2 py-2 font-sans text-[10px] text-text-primary outline-none transition-colors focus-visible:border-accent-blue dark:border-[#363636] dark:bg-[#242424] dark:text-[#F5F5F5]"
+                className="min-w-0 rounded-md border border-border bg-white px-2 py-2 font-sans text-[10px] text-text-primary outline-none transition-colors focus-visible:border-accent-blue dark:border-[#363636] dark:bg-[#242424] dark:text-text-primary"
               >
                 {SUPPORTED_COUNTRIES.map((country) => <option key={country} value={country}>{country}</option>)}
               </select>
@@ -363,7 +363,7 @@ export function AirportMatrixClock({
                 aria-label="City"
                 value={selectedCity}
                 onChange={(event) => setSelectedCity(event.target.value as AirportMatrixCityId)}
-                className="min-w-0 rounded-md border border-border bg-white px-2 py-2 font-sans text-[10px] text-text-primary outline-none transition-colors focus-visible:border-accent-blue dark:border-[#363636] dark:bg-[#242424] dark:text-[#F5F5F5]"
+                className="min-w-0 rounded-md border border-border bg-white px-2 py-2 font-sans text-[10px] text-text-primary outline-none transition-colors focus-visible:border-accent-blue dark:border-[#363636] dark:bg-[#242424] dark:text-text-primary"
               >
                 {countryCityIds.map((id) => <option key={id} value={id}>{AIRPORT_MATRIX_CITIES[id].name}</option>)}
               </select>

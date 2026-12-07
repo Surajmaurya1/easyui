@@ -18,7 +18,7 @@ return (
                 id: 'tab1',
                 label: 'Overview',
                 content: (
-                  <div className="text-xs text-text-secondary p-4 bg-surface-raised rounded-xl border border-border dark:bg-[#141414] dark:border-[#1F1F1F] dark:text-[#A1A1A1]">
+                  <div className="text-xs text-text-secondary p-4 bg-surface-raised rounded-xl border border-border dark:bg-surface-raised dark:border-border dark:text-text-secondary">
                     Overview metrics & telemetry
                   </div>
                 ),
@@ -27,7 +27,7 @@ return (
                 id: 'tab2',
                 label: 'Integration',
                 content: (
-                  <div className="text-xs text-text-secondary p-4 bg-surface-raised rounded-xl border border-border dark:bg-[#141414] dark:border-[#1F1F1F] dark:text-[#A1A1A1]">
+                  <div className="text-xs text-text-secondary p-4 bg-surface-raised rounded-xl border border-border dark:bg-surface-raised dark:border-border dark:text-text-secondary">
                     Next.js App Router setup
                   </div>
                 ),
@@ -36,7 +36,7 @@ return (
                 id: 'tab3',
                 label: 'Security',
                 content: (
-                  <div className="text-xs text-text-secondary p-4 bg-surface-raised rounded-xl border border-border dark:bg-[#141414] dark:border-[#1F1F1F] dark:text-[#A1A1A1]">
+                  <div className="text-xs text-text-secondary p-4 bg-surface-raised rounded-xl border border-border dark:bg-surface-raised dark:border-border dark:text-text-secondary">
                     Zero external runtime network dependencies
                   </div>
                 ),

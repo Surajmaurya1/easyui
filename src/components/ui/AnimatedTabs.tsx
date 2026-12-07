@@ -60,11 +60,13 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
   return (
     <div className={cn('flex flex-col gap-4', className)}>
       <div
+        role="tablist"
+        aria-label="Content tabs"
         className={cn(
           'flex items-center gap-1 self-start select-none',
           isGlass
-            ? 'p-1 rounded-full bg-surface-raised backdrop-blur-xl border border-border dark:bg-[#0E0E0E] dark:border-[#1F1F1F]'
-            : 'p-1 rounded-lg bg-surface-raised border border-border dark:bg-[#0E0E0E] dark:border-[#1F1F1F]',
+            ? 'p-1 rounded-full bg-surface-raised backdrop-blur-xl border border-border dark:bg-surface dark:border-border'
+            : 'p-1 rounded-lg bg-surface-raised border border-border dark:bg-surface dark:border-border',
           tabsContainerClassName
         )}
       >
@@ -73,15 +75,35 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
           return (
             <button
               key={tab.id}
+              id={`${uniqueId}-tab-${tab.id}`}
+              role="tab"
+              aria-selected={isActive}
+              aria-controls={`${uniqueId}-panel-${tab.id}`}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => handleTabClick(tab.id)}
+              onKeyDown={(event) => {
+                const currentIndex = tabs.findIndex((item) => item.id === tab.id);
+                let nextIndex = currentIndex;
+                if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+                else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                else if (event.key === 'Home') nextIndex = 0;
+                else if (event.key === 'End') nextIndex = tabs.length - 1;
+                else return;
+                event.preventDefault();
+                const nextTab = tabs[nextIndex];
+                if (nextTab) {
+                  handleTabClick(nextTab.id);
+                  document.getElementById(`${uniqueId}-tab-${nextTab.id}`)?.focus();
+                }
+              }}
               className={cn(
                 'relative text-xs sm:text-sm font-medium transition-colors focus-ring select-none flex items-center gap-2 cursor-pointer',
                 isGlass
                   ? 'px-4 py-1.5 rounded-full'
                   : 'px-3.5 py-1.5 rounded-md',
                 isActive
-                  ? 'text-text-primary font-medium dark:text-[#FAFAFA]'
-                  : 'text-text-muted hover:text-text-secondary dark:text-[#6B6B6B] dark:hover:text-[#A1A1A1]'
+                  ? 'text-text-primary font-medium dark:text-text-primary'
+                  : 'text-text-muted hover:text-text-secondary dark:text-text-subtle dark:hover:text-text-secondary'
               )}
             >
               {isActive && (
@@ -90,8 +112,8 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
                   className={cn(
                     'absolute inset-0 shadow-xs',
                     isGlass
-                      ? 'rounded-full bg-surface border border-border-hover dark:bg-[#141414] dark:border-[#1F1F1F]'
-                      : 'rounded-md bg-surface border border-border-hover dark:bg-[#141414] dark:border-[#1F1F1F]'
+                      ? 'rounded-full bg-surface border border-border-hover dark:bg-surface-raised dark:border-border'
+                      : 'rounded-md bg-surface border border-border-hover dark:bg-surface-raised dark:border-border'
                   )}
                   transition={motionTransitions.springMorph}
                 />
@@ -100,7 +122,7 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
                 {tab.icon && <span>{tab.icon}</span>}
                 {tab.label}
                 {tab.badge && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-surface-hover border border-border text-text-secondary dark:bg-[#141414] dark:border-[#1F1F1F] dark:text-[#A1A1A1]">
+                  <span className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-surface-hover border border-border text-text-secondary dark:bg-surface-raised dark:border-border dark:text-text-secondary">
                     {tab.badge}
                   </span>
                 )}
@@ -111,7 +133,7 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
       </div>
 
       {renderContent && (
-        <div className="relative min-h-[60px]">
+        <div id={`${uniqueId}-panel-${activeTab}`} role="tabpanel" aria-labelledby={`${uniqueId}-tab-${activeTab}`} tabIndex={0} className="relative min-h-[60px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)]">
           <AnimatePresence mode="wait">
             {currentTabObj?.content && (
               <motion.div
@@ -120,7 +142,7 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={motionTransitions.springGentle}
-                className="text-sm text-text-secondary dark:text-[#A1A1A1]"
+                className="text-sm text-text-secondary dark:text-text-secondary"
               >
                 {currentTabObj.content}
               </motion.div>

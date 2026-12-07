@@ -167,28 +167,28 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
       role="region"
       aria-label="Developer telemetry and metrics HUD"
       className={cn(
-        'w-full rounded-xl border border-[#1F1F1F] bg-[#0E0E0E] p-3.5 sm:p-5 text-[#FAFAFA] overflow-hidden',
+        'w-full rounded-xl border border-border bg-surface p-3.5 sm:p-5 text-text-primary overflow-hidden',
         className
       )}
       {...props}
     >
       {/* HUD Header Bar: Title + Status + Time Range Switcher */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#1F1F1F]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-border">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#141414] border border-[#1F1F1F] flex items-center justify-center text-[#FAFAFA] shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-surface-raised border border-border flex items-center justify-center text-text-primary shrink-0">
             <Activity className="w-3.5 h-3.5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-xs sm:text-sm font-semibold text-[#FAFAFA]">System Telemetry HUD</h3>
+              <h3 className="text-xs sm:text-sm font-semibold text-text-primary">System Telemetry HUD</h3>
               {getStatusIndicator(activeMetric?.status)}
             </div>
-            <p className="text-[10px] sm:text-[11px] text-[#6B6B6B]">Live hardware-accelerated telemetry telemetry</p>
+            <p className="text-[10px] sm:text-[11px] text-text-subtle">Live hardware-accelerated telemetry</p>
           </div>
         </div>
 
         {/* Time Range Selector */}
-        <div className="flex items-center p-0.5 bg-[#141414] rounded-lg border border-[#1F1F1F]">
+        <div className="flex items-center p-0.5 bg-surface-raised rounded-lg border border-border">
           {timeRanges.map((range) => {
             const isSelected = selectedTimeRange === range;
             return (
@@ -198,13 +198,13 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
                 onClick={() => setSelectedTimeRange(range)}
                 className={cn(
                   'relative py-1 px-2.5 text-[11px] font-mono rounded-md transition-colors cursor-pointer',
-                  isSelected ? 'text-[#FAFAFA]' : 'text-[#6B6B6B] hover:text-[#A1A1A1]'
+                  isSelected ? 'text-text-primary' : 'text-text-subtle hover:text-text-secondary'
                 )}
               >
                 {isSelected && (
                   <motion.div
                     layoutId={`metricHudTimeTab-${hudId}`}
-                    className="absolute inset-0 bg-[#0E0E0E] border border-[#1F1F1F] rounded-md -z-10"
+                    className="absolute inset-0 bg-surface border border-border rounded-md -z-10"
                     transition={motionTransitions.springSnappy}
                   />
                 )}
@@ -222,20 +222,19 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
           return (
             <div
               key={m.id}
-              onClick={() => setSelectedMetricId(m.id)}
               className={cn(
-                'p-3 rounded-lg border transition-all cursor-pointer relative flex flex-col justify-between',
+                'p-3 rounded-lg border transition-all relative flex flex-col justify-between',
                 isSelected
-                  ? 'bg-[#141414] border-[#3B82F6]/60 shadow-xs ring-1 ring-[#3B82F6]/20'
-                  : 'bg-[#0E0E0E] border-[#1F1F1F] hover:border-[#4A4A4A] hover:bg-[#141414]'
+                  ? 'bg-surface-raised border-[#3B82F6]/60 shadow-xs ring-1 ring-[#3B82F6]/20'
+                  : 'bg-surface border-border hover:border-border-hover hover:bg-surface-raised'
               )}
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[11px] text-[#A1A1A1] font-medium truncate">{m.label}</span>
+                <button type="button" onClick={() => setSelectedMetricId(m.id)} aria-pressed={isSelected} className="text-left text-[11px] text-text-secondary font-medium truncate focus-ring rounded">{m.label}</button>
                 <button
                   type="button"
                   onClick={(e) => handleCopyStat(e, `${m.value} ${m.unit || ''}`, m.id)}
-                  className="text-[#525252] hover:text-white p-0.5 cursor-pointer"
+                  className="text-text-subtle hover:text-white p-0.5 cursor-pointer"
                   title="Copy value"
                 >
                   {copiedId === m.id ? (
@@ -248,8 +247,8 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
 
               <div className="flex items-baseline justify-between gap-2">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-lg sm:text-xl font-bold font-mono text-[#FAFAFA]">{m.value}</span>
-                  {m.unit && <span className="text-[10px] font-mono text-[#6B6B6B]">{m.unit}</span>}
+                  <span className="text-lg sm:text-xl font-bold font-mono text-text-primary">{m.value}</span>
+                  {m.unit && <span className="text-[10px] font-mono text-text-subtle">{m.unit}</span>}
                 </div>
 
                 <span
@@ -269,21 +268,21 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
 
       {/* Main Interactive SVG Sparkline HUD Surface */}
       {activeMetric && (
-        <div className="rounded-lg border border-[#1F1F1F] bg-[#050505] p-3 sm:p-3.5 relative">
+        <div className="rounded-lg border border-border bg-background p-3 sm:p-3.5 relative">
           {/* Sparkline Header & Scrub value display */}
           <div className="flex items-center justify-between mb-2 text-xs">
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[#FAFAFA] text-xs font-semibold">{activeMetric.label}</span>
-              <span className="text-[#6B6B6B] text-[11px] font-mono">({selectedTimeRange})</span>
+              <span className="font-mono text-text-primary text-xs font-semibold">{activeMetric.label}</span>
+              <span className="text-text-subtle text-[11px] font-mono">({selectedTimeRange})</span>
             </div>
 
             <div className="text-right font-mono">
               {hoveredPoint ? (
-                <span className="text-[#FAFAFA] text-[11px] font-semibold bg-[#141414] px-2 py-0.5 rounded border border-[#1F1F1F]">
+                <span className="text-text-primary text-[11px] font-semibold bg-surface-raised px-2 py-0.5 rounded border border-border">
                   Indexed: {hoveredPoint.val.toFixed(1)} {activeMetric.unit || ''}
                 </span>
               ) : (
-                <span className="text-[10px] text-[#6B6B6B]">
+                <span className="text-[10px] text-text-subtle">
                   Hover canvas to inspect timeline values
                 </span>
               )}
@@ -360,7 +359,7 @@ export const MetricHUD: React.FC<MetricHUDProps> = ({
           </div>
 
           {/* Min & Max Labels */}
-          <div className="flex items-center justify-between pt-2 border-t border-[#1F1F1F] text-[10px] font-mono text-[#6B6B6B]">
+          <div className="flex items-center justify-between pt-2 border-t border-border text-[10px] font-mono text-text-subtle">
             <span>Min: {minVal.toFixed(1)}</span>
             <span>Max: {maxVal.toFixed(1)}</span>
           </div>

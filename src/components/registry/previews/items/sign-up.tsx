@@ -5,8 +5,8 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
   const hovered = isHovered;
   return (
           <div className="h-52 flex items-center justify-center p-3">
-            <div className="w-full max-w-[240px] p-3 rounded-xl bg-[#0E0E0E] border border-[#1F1F1F] space-y-1.5 pointer-events-none scale-100 sm:scale-100 shadow-xs">
-              <div className="text-[11px] font-semibold text-[#FAFAFA]">Create account</div>
+            <div className="w-full max-w-[240px] p-3 rounded-xl bg-surface border border-border space-y-1.5 pointer-events-none scale-100 sm:scale-100 shadow-xs">
+              <div className="text-[11px] font-semibold text-text-primary">Create account</div>
               <div className="flex gap-1 h-1">
                 <div className="flex-1 rounded-full bg-emerald-400" />
                 <div className="flex-1 rounded-full bg-emerald-400" />

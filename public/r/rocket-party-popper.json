@@ -1,0 +1,27 @@
+{
+  "name": "rocket-party-popper",
+  "type": "registry:ui",
+  "title": "Rocket Party Popper",
+  "description": "An interactive black rocket launch that blasts into a colorful party popper confetti shower to reveal celebratory milestones.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/RocketPartyPopper.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/rocket-party-popper.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    },
+    {
+      "path": "src/lib/motion-tokens.ts",
+      "type": "registry:lib",
+      "target": "lib/motion-tokens.ts"
+    }
+  ]
+}

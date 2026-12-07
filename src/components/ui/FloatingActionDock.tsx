@@ -46,18 +46,18 @@ function DockIcon({
       whileTap={{ scale: 0.88 }}
       transition={motionTransitions.springSnappy}
       className={cn(
-        'group relative flex items-center justify-center rounded-xl bg-[#141414] border border-[#1F1F1F] hover:border-[#4A4A4A] hover:bg-[#171717] transition-colors focus-ring cursor-pointer',
-        isActive && 'border-[#4A4A4A] bg-[#171717]'
+        'group relative flex items-center justify-center rounded-xl bg-surface-raised border border-border hover:border-border-hover hover:bg-[#171717] transition-colors focus-ring cursor-pointer',
+        isActive && 'border-border-hover bg-[#171717]'
       )}
       aria-label={item.label}
     >
       {/* Tooltip */}
-      <div className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#141414] border border-[#1F1F1F] text-[11px] text-[#FAFAFA] font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap shadow-md z-20">
+      <div className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-surface-raised border border-border text-[11px] text-text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap shadow-md z-20">
         {item.label}
       </div>
 
       {/* Icon */}
-      <span className="text-[#525252] group-hover:text-[#FAFAFA] transition-colors [&>svg]:w-5 [&>svg]:h-5">
+      <span className="text-text-subtle group-hover:text-text-primary transition-colors [&>svg]:w-5 [&>svg]:h-5">
         {item.icon}
       </span>
 
@@ -81,7 +81,7 @@ export const FloatingActionDock: React.FC<FloatingActionDockProps> = ({
       onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        'inline-flex items-end gap-2.5 px-3 py-2.5 rounded-2xl bg-[#0E0E0E]/90 backdrop-blur-md border border-[#1F1F1F] shadow-[0_12px_32px_rgba(0,0,0,0.5)]',
+        'inline-flex items-end gap-2.5 px-3 py-2.5 rounded-2xl bg-surface/90 backdrop-blur-md border border-border shadow-[0_12px_32px_rgba(0,0,0,0.5)]',
         className
       )}
     >

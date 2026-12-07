@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/text-scramble-decoder",
-  "installPromptHash": "b87ce704b6e444b29f97e52718b34aa812e21783b247743594e2a2ca487064f4",
+  "installPromptHash": "a91cd2673437c55f8f57b4cca56cacbafffdcdcb0e35f7b505e99ca92bea2ea7",
   "features": [
     "Position-staged character resolution with a stable final state",
     "Mount, hover, and manual replay trigger modes",

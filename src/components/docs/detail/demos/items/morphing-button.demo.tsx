@@ -20,7 +20,7 @@ return (
             <MorphingButton key={`success-${demoKey}`} status="success" successText="Saved ✓" />
             <MorphingButton key={`error-${demoKey}`} status="error" errorText="Failed" variant="danger" />
           </div>
-          <p className="text-xs text-[#6B6B6B]">Maintains physical shape & size across asynchronous state morphs</p>
+          <p className="text-xs text-text-subtle">Maintains physical shape & size across asynchronous state morphs</p>
         </div>
       );
 }

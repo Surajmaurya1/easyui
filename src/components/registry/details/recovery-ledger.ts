@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Accessible"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/recovery-ledger",
-  "installPromptHash": "af84e9bd3afd1f7a1515080aba77468a6a726ab1983fcd4a96773c95c5006f33",
+  "installPromptHash": "432bc7880784ca97b947fa327cfb83222a4e52e83062243d97cc04ab537aa6de",
   "features": [
     "Chronological version ledger with vertical timeline rail and active head marker",
     "One-click state rollback action with loading animation feedback",
