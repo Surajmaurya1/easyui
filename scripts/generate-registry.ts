@@ -323,7 +323,7 @@ async function discoverComponents(): Promise<DiscoveredComponent[]> {
     });
   }
 
-  return discovered.sort((a, b) => a.slug.localeCompare(b.slug));
+  return discovered.sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
 }
 
 function generateRegistryJson(components: DiscoveredComponent[]): void {
