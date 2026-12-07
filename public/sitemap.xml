@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://easyui.site/sponsors</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -267,6 +267,12 @@
   <url>
     <loc>https://easyui.site/components/calendar</loc>
     <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://easyui.site/components/candlestick-chart</loc>
+    <lastmod>2026-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

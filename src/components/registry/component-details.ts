@@ -30,6 +30,7 @@ const componentDetailLoaders: Record<string, ComponentDetailLoader> = {
   "butterfly": () => import('./details/butterfly'),
   "button": () => import('./details/button'),
   "calendar": () => import('./details/calendar'),
+  "candlestick-chart": () => import('./details/candlestick-chart'),
   "car-smoke-page-transition": () => import('./details/car-smoke-page-transition'),
   "chat": () => import('./details/chat'),
   "circular-orbit": () => import('./details/circular-orbit'),

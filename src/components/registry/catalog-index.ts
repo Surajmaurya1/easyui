@@ -332,6 +332,22 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-10-11"
   },
   {
+    "id": "candlestick-chart",
+    "name": "Candlestick Chart",
+    "tagline": "Professional OHLCV candlestick chart with crosshair, volume, and zoom",
+    "description": "A production-ready financial candlestick chart powered by TradingView lightweight-charts, with an OHLCV crosshair, volume bars, wheel zoom, drag panning, range presets, theme-aware styling, and loading, empty, and error states.",
+    "category": "Feedback",
+    "badges": [
+      "Financial",
+      "Candlestick",
+      "TradingView",
+      "Interactive",
+      "Data Visualization"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/candlestick-chart",
+    "createdAt": "2026-12-07"
+  },
+  {
     "id": "car-smoke-page-transition",
     "name": "Car Smoke Page Transition",
     "tagline": "Cinematic automotive page transition",

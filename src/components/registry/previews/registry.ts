@@ -778,6 +778,12 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
     load: () => import('./items/bar-chart'),
     metadata: { type: 'interactive' },
   },
+  'candlestick-chart': {
+    id: 'candlestick-chart',
+    componentId: 'candlestick-chart',
+    load: () => import('./items/candlestick-chart'),
+    metadata: { type: 'interactive', description: 'Financial OHLCV candlestick chart' },
+  },
   'donut-chart': {
     id: 'donut-chart',
     componentId: 'donut-chart',

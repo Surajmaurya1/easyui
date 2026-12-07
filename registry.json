@@ -485,6 +485,22 @@
       ]
     },
     {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Candlestick Chart",
+      "description": "A production-ready financial candlestick chart powered by TradingView lightweight-charts, with an OHLCV crosshair, volume bars, wheel zoom, drag panning, range presets, theme-aware styling, and loading, empty, and error states.",
+      "dependencies": [
+        "lightweight-charts"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/CandlestickChart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/candlestick-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "car-smoke-page-transition",
       "type": "registry:ui",
       "title": "Car Smoke Page Transition",

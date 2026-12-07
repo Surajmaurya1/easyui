@@ -25,6 +25,7 @@ export const DEMO_ROUTE_MODULES = {
   'butterfly': { aliases: [], load: () => import('./demos/items/butterfly.demo') },
   'button': { aliases: [], load: () => import('./demos/items/button.demo') },
   'calendar': { aliases: [], load: () => import('./demos/items/calendar.demo') },
+  'candlestick-chart': { aliases: [], load: () => import('./demos/items/candlestick-chart.demo') },
   'car-smoke-page-transition': { aliases: [], load: () => import('./demos/items/car-smoke-page-transition.demo') },
   'chat': { aliases: [], load: () => import('./demos/items/chat.demo') },
   'circular-orbit': { aliases: [], load: () => import('./demos/items/circular-orbit.demo') },
