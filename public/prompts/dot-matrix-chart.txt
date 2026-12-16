@@ -1,0 +1,82 @@
+## Task
+
+Install and integrate the EasyUI Dot Matrix Chart component into my project.
+
+A halftone dot-matrix chart supporting both metabolic impulse-decay curves and multi-range Revenue / time-series datasets in light and dark themes.
+
+Category: Feedback.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/dot-matrix-chart
+
+No additional package dependencies were detected by the registry sync.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { DotMatrixChart } from "@/components/ui/DotMatrixChart";
+
+// 1. Metabolic / decay graph (default)
+export function DecayDemo() {
+  return <DotMatrixChart />;
+}
+
+// 2. Revenue / analytics graph with ranges
+export function RevenueDemo({ data }: { data: Record<string, { date: number; value: number }[]> }) {
+  return (
+    <DotMatrixChart
+      title="Revenue"
+      data={data}
+      defaultRange="30D"
+      accentColor="#2563EB"
+      formatValue={(v) => `$${Math.round(v).toLocaleString()}`}
+      showXLabels
+    />
+  );
+}
+```
+
+Declared props:
+- `events` (DotMatrixEvent[]) — Impulse events with hour/x, amount, optional label, color, and halfLife.
+- `data` (DotMatrixPoint[] | Record<string, DotMatrixPoint[]>) — Time-series array or keyed range datasets (e.g. 7D, 30D, 1Y); compatible with InteractiveAreaChart data.
+- `defaultRange` (string) — Initial active range key when `data` is a keyed dictionary.
+- `title` (string) — Optional header title shown with headline value and delta percentage.
+- `halfLife` (number); default: 5.3 — Default decay half-life in timeline units.
+- `threshold` (number | null); default: 50 (null in data mode) — Horizontal dashed threshold line value.
+- `markerHour` (number); default: 23 — Resting vertical marker position in events mode.
+- `markerLabel` (string); default: "BED 23:00" — Top label above the resting marker readout.
+- `unit` (string); default: "MG STILL IN YOU" — Unit suffix for the numeric readout.
+- `accentColor` (string) — Optional accent color for time-series dots.
+- `formatX` ((x: number) => string) — Custom X-axis / scrub time formatter.
+- `formatValue` ((value: number) => string) — Custom Y readout formatter (e.g. currency).
+- `showXLabels` (boolean); default: false — Show formatted tick labels below the baseline.
+- `theme` ("auto" | "light" | "dark"); default: "auto" — Color theme mode.
+- `onScrub` ((sample) => void) — Callback fired when hovering or pinning a timeline position.
+- `height` (number); default: 290 — Canvas height in pixels.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/dot-matrix-chart.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

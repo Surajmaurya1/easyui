@@ -337,6 +337,22 @@
       ]
     },
     {
+      "name": "before-after-slider",
+      "type": "registry:ui",
+      "title": "Before After Slider",
+      "description": "A minimal image comparison slider with pointer, touch, and keyboard support.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/BeforeAfterSlider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/before-after-slider.tsx"
+        }
+      ]
+    },
+    {
       "name": "book-call-button",
       "type": "registry:ui",
       "title": "Book Call Button",
@@ -655,6 +671,22 @@
       ]
     },
     {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context Meter",
+      "description": "A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/ContextMeter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-meter.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-follower",
       "type": "registry:ui",
       "title": "Cursor Follower",
@@ -854,6 +886,19 @@
           "path": "src/components/ui/DotField.css",
           "type": "registry:ui",
           "target": "components/ui/dot-field.css"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-chart",
+      "type": "registry:ui",
+      "title": "Dot Matrix Chart",
+      "description": "A halftone dot-matrix chart supporting both metabolic impulse-decay curves and multi-range Revenue / time-series datasets in light and dark themes.",
+      "files": [
+        {
+          "path": "src/components/ui/DotMatrixChart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dot-matrix-chart.tsx"
         }
       ]
     },
@@ -3287,6 +3332,19 @@
           "path": "src/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "wave-slider",
+      "type": "registry:ui",
+      "title": "Wave Slider",
+      "description": "A thumbless bar-array range slider where fast drags send a spring-like wake across swept bars.",
+      "files": [
+        {
+          "path": "src/components/ui/WaveSlider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wave-slider.tsx"
         }
       ]
     },

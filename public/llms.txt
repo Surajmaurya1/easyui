@@ -12,7 +12,7 @@
 
 ## Components Directory
 
-- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 142 animated React components.
+- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 146 animated React components.
 
 ### Component Index
 
@@ -31,6 +31,7 @@
 - [Badge](https://easyui.site/components/badge): An animated status badge where numbers and strings roll on value change, with live status pulse dot, removable chip actions, and rich tone variants.
 - [Bar Chart](https://easyui.site/components/bar-chart): A hand-written, dependency-free SVG bar chart with grouped and stacked layouts, morphing bar transitions, interactive legend toggles, and accessible hover and keyboard tooltips.
 - [Batch Gesture Tray](https://easyui.site/components/batch-gesture-tray): A touch-ready contextual tray that slides into view upon item selection, presenting bulk actions and real-time count telemetry.
+- [Before After Slider](https://easyui.site/components/before-after-slider): A minimal image comparison slider with pointer, touch, and keyboard support.
 - [Book Call Button](https://easyui.site/components/book-call-button): A premium "Book a call" pill with a green expanding capsule. At rest, a 36% accent capsule holds a dotted arrow + label; on hover, the capsule fills the pill, the label slides out, and a phone icon with ringing lines fades in centered.
 - [Bookshelf](https://easyui.site/components/bookshelf): An interactive 3D bookshelf with animated book covers, keyboard navigation, and expandable reading details.
 - [Branching Submenu](https://easyui.site/components/branching-submenu): A spatial submenu that connects parent options to child actions with staged branch motion.
@@ -45,6 +46,7 @@
 - [Code Snippet Deck](https://easyui.site/components/code-snippet-deck): An interactive multi-runtime developer code snippet deck with runtime switching (cURL, TypeScript, Python, Go, Rust), live dynamic parameter customizations, and line highlighting.
 - [Combobox](https://easyui.site/components/combobox): A searchable select where one highlight glides between options as you move (keyboard or mouse), the match underlines as you type, and the check pops in on selection.
 - [Command Menu](https://easyui.site/components/command-menu): A global keyboard-first command palette with fuzzy filtering, category badges, and keyboard arrow controls.
+- [Context Meter](https://easyui.site/components/context-meter): A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.
 - [Cursor Follower](https://easyui.site/components/cursor-follower): A smooth spring-based cursor follower with customizable physics, velocity scaling, and custom child icons or badges.
 - [Data Table](https://easyui.site/components/data-table): A sortable, searchable data table with sticky headers, row selection and range selection, animated bulk actions, paging, responsive stacked cards, and ready-made sparkline and delta cells.
 - [Date Picker](https://easyui.site/components/date-picker): A date picker (and date range picker) whose popover pops from the trigger edge with a spring, flips above when there is no room below, lands the selection pill, then closes and hands focus back to the trigger.
@@ -54,6 +56,7 @@
 - [DirectionalTooltip](https://easyui.site/components/directional-tooltip): A tooltip that appears from the direction it originates — it starts a small distance outside the trigger in its preferred direction and springs inward, so it feels like it materializes from the trigger.
 - [Donut Chart](https://easyui.site/components/donut-chart): A hand-written SVG donut and half-ring gauge with animated arcs, a live center readout, hover highlighting, and a legend that filters slices without collapsing the ring.
 - [Dot Field](https://easyui.site/components/dot-field): High-performance lightweight static Canvas dot matrix background with dynamic gradient coloring and responsive density scaling.
+- [Dot Matrix Chart](https://easyui.site/components/dot-matrix-chart): A halftone dot-matrix chart supporting both metabolic impulse-decay curves and multi-range Revenue / time-series datasets in light and dark themes.
 - [Dot Shader](https://easyui.site/components/dot-shader): A GPU-accelerated interactive dot matrix background shader with magnetic cursor repulsion, proximity illumination glow, dynamic lens scaling, and ambient wave motion.
 - [Drag to Confirm](https://easyui.site/components/drag-to-confirm): A minimalist physical drag-to-confirm slider for high-stakes and destructive actions, equipped with progressive track fill physics, spring snapback resistance, full light/dark theme adaptation, and accessible keyboard controls.
 - [DrawCheckbox](https://easyui.site/components/draw-checkbox): A checkbox whose checkmark draws itself (path length animation) and settles with a tiny overshoot. The box scales from 0.9 -> 1.04 -> 1.0 for a tactile snap feel.
@@ -157,6 +160,7 @@
 - [VelocityToast](https://easyui.site/components/velocity-toast): A toast that enters with velocity and settles, with a progress indicator that responds naturally — pauses on hover, resumes with no jump, and eases slightly in the final 10% so dismissal feels intentional.
 - [Wallet Balance](https://easyui.site/components/wallet-balance): An interactive wallet balance component where branded cards tuck neatly into an embossed leather pouch with spring physics. Tap the eye button to reveal or mask balances with smooth blur-crossfade transitions.
 - [Wallet Card](https://easyui.site/components/wallet-card): A premium dark wallet card with a blue radial-gradient surface, live balance display, iOS-style toggle, and a primary action button. The card surface responds to the pointer with a soft cyan shine driven entirely by MotionValues.
+- [Wave Slider](https://easyui.site/components/wave-slider): A thumbless bar-array range slider where fast drags send a spring-like wake across swept bars.
 - [Wave Transition](https://easyui.site/components/wave-transition): A source-aware view transition with a soft rainbow light wave, refracted color, and theme-friendly edge glow.
 
 ## Resources

@@ -881,6 +881,30 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
       description: 'Interactive calendar task scheduler with Day, Week, and Month views',
     },
   },
+  'before-after-slider': {
+    id: 'before-after-slider',
+    componentId: 'before-after-slider',
+    load: () => import('./items/before-after-slider'),
+    metadata: { type: 'interactive', description: 'Image comparison slider' },
+  },
+  'context-meter': {
+    id: 'context-meter',
+    componentId: 'context-meter',
+    load: () => import('./items/context-meter'),
+    metadata: { type: 'static', description: 'Context window token meter' },
+  },
+  'wave-slider': {
+    id: 'wave-slider',
+    componentId: 'wave-slider',
+    load: () => import('./items/wave-slider'),
+    metadata: { type: 'interactive', description: 'Liquid wave range slider' },
+  },
+  'dot-matrix-chart': {
+    id: 'dot-matrix-chart',
+    componentId: 'dot-matrix-chart',
+    load: () => import('./items/dot-matrix-chart'),
+    metadata: { type: 'interactive', description: 'Halftone dot-matrix decay graph' },
+  },
 };
 
 // Fast lookup map supporting both primary slugs and aliases

@@ -1,0 +1,16 @@
+{
+  "name": "before-after-slider",
+  "type": "registry:ui",
+  "title": "Before After Slider",
+  "description": "A minimal image comparison slider with pointer, touch, and keyboard support.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/BeforeAfterSlider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/before-after-slider.tsx"
+    }
+  ]
+}

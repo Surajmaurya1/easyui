@@ -1,0 +1,68 @@
+## Task
+
+Install and integrate the EasyUI Context Meter component into my project.
+
+A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.
+
+Category: Feedback.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/context-meter
+
+Dependencies (install only those missing): framer-motion.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { ContextMeter } from "@/components/ui/ContextMeter";
+
+const breakdown = [
+  { label: "Chat", tokens: 96400 },
+  { label: "Files", tokens: 42800 },
+  { label: "Tools", tokens: 18200 },
+  { label: "System", tokens: 10400 },
+  { label: "Memory", tokens: 7800 },
+];
+
+export function Demo() {
+  return <ContextMeter total={200000} breakdown={breakdown} onCompact={() => {}} />;
+}
+```
+
+Declared props:
+- `used` (number) — Controlled used-token count (defaults to the sum of breakdown items).
+- `defaultUsed` (number); default: 0 — Initial used-token count when no breakdown is provided.
+- `total` (number); default: 200000 — Total context capacity in tokens.
+- `label` (string); default: "Context" — Header title displayed at the top left.
+- `model` (string) — Optional model pill shown beside the title.
+- `breakdown` (ContextMeterBreakdownItem[]) — Categories rendered as proportional segments and inspectable rows.
+- `compactLabel` (string); default: "Compact" — Label for the top-right action button.
+- `onCompact` (() => void) — Renders the action button and runs when clicked.
+- `showRemaining` (boolean); default: true — Show the remaining-capacity segment at the end of the bar.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/context-meter.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.
