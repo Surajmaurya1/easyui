@@ -1,7 +1,8 @@
 import React from 'react';
-import { Globe, FileCode, CheckCircle2, ShieldCheck, RefreshCw } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { DocCodeBlock } from '../DocCodeBlock';
 import { DocPagination } from '../DocPagination';
+import { DocHeader, DocInlineCode, DocSectionHeading } from '../DocPrimitives';
 
 export interface DocSEOProps {
   onNavigateSection: (sectionId: string) => void;
@@ -9,33 +10,27 @@ export interface DocSEOProps {
 
 export const DocSEO: React.FC<DocSEOProps> = ({ onNavigateSection }) => {
   return (
-    <article className="space-y-14 animate-fade-in text-text-secondary">
+    <article className="space-y-12 sm:space-y-14 text-text-secondary">
       {/* Header */}
-      <header className="space-y-4 border-b border-border pb-10">
-        <span className="text-[11px] font-mono text-text-muted uppercase tracking-[0.18em]">
-          Architecture &amp; Engine · 02
-        </span>
-        <h1 className="text-3xl sm:text-[40px] font-semibold tracking-[-0.02em] text-text-primary leading-[1.1]">
-          Automated SEO System
-        </h1>
-        <p className="text-[15px] text-text-secondary leading-relaxed max-w-2xl">
-          Every component in EasyUI inherits search engine optimization automatically—including dynamic document titles, canonical URLs, XML sitemaps, Open Graph preview cards, and schema.org JSON-LD structured data.
-        </p>
-      </header>
+      <DocHeader
+        eyebrow="Architecture & Engine · 02"
+        title="Automated SEO System"
+        description="Every component in EasyUI inherits search engine optimization automatically—including dynamic document titles, canonical URLs, XML sitemaps, Open Graph preview cards, and schema.org JSON-LD structured data."
+      />
 
       {/* Feature 1: Dynamic SEO Hook */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2.5">
-          <Globe className="w-3.5 h-3.5 text-text-primary" />
-          <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-            Dynamic Head &amp; Canonical Resolution
-          </h2>
-        </div>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
+      <section
+        id="canonical-resolution"
+        aria-labelledby="canonical-resolution-heading"
+        className="scroll-mt-28 space-y-4"
+      >
+        <DocSectionHeading
+          id="canonical-resolution-heading"
+          title="Dynamic Head & Canonical Resolution"
+        />
+        <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
           The{' '}
-          <code className="text-text-primary font-mono bg-surface-raised border border-border px-1.5 py-0.5 rounded text-[12px]">
-            useSEO()
-          </code>{' '}
+          <DocInlineCode>useSEO()</DocInlineCode>{' '}
           hook synchronizes page titles, meta descriptions, canonical URLs, and social tags as users navigate routes, pagination pages, or modal deep links:
         </p>
 
@@ -52,38 +47,44 @@ export const DocSEO: React.FC<DocSEOProps> = ({ onNavigateSection }) => {
       </section>
 
       {/* Feature 2: Structured Data */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2.5">
-          <FileCode className="w-3.5 h-3.5 text-text-primary" />
-          <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-            Schema.org JSON-LD Structured Data
-          </h2>
-        </div>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
+      <section
+        id="structured-data"
+        aria-labelledby="structured-data-heading"
+        className="scroll-mt-28 space-y-4"
+      >
+        <DocSectionHeading
+          id="structured-data-heading"
+          title="Schema.org JSON-LD Structured Data"
+        />
+        <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
           Search engines receive rich structured metadata for each component:
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
-          <div className="p-4 rounded-lg border border-border bg-surface space-y-1.5">
-            <h3 className="text-[14px] text-text-primary font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
-              SoftwareApplication Schema
+        <div className="grid grid-cols-1 sm:grid-cols-2 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
+          <div className="py-5 sm:pe-6 space-y-2">
+            <h3 className="text-[14.5px] text-text-primary font-semibold flex items-center gap-2">
+              <CheckCircle2
+                className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
+                aria-hidden="true"
+              />
+              <span>SoftwareApplication Schema</span>
             </h3>
-            <p className="text-[13px] text-text-secondary leading-relaxed">
+            <p className="text-[13.5px] text-text-secondary leading-[1.65]">
               Declares application category, open-source MIT license, zero cost ($0.00), and framework dependencies (React, Tailwind, Framer Motion).
             </p>
           </div>
 
-          <div className="p-4 rounded-lg border border-border bg-surface space-y-1.5">
-            <h3 className="text-[14px] text-text-primary font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
-              BreadcrumbList &amp; TechArticle
+          <div className="py-5 sm:ps-6 space-y-2">
+            <h3 className="text-[14.5px] text-text-primary font-semibold flex items-center gap-2">
+              <CheckCircle2
+                className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
+                aria-hidden="true"
+              />
+              <span>BreadcrumbList &amp; TechArticle</span>
             </h3>
-            <p className="text-[13px] text-text-secondary leading-relaxed">
+            <p className="text-[13.5px] text-text-secondary leading-[1.65]">
               Generates accurate navigation trails (
-              <code className="text-text-primary font-mono text-[12px]">
-                EasyUI → Components → Magnetic Button
-              </code>
+              <DocInlineCode>EasyUI → Components → Magnetic Button</DocInlineCode>
               ) and technical documentation timestamps.
             </p>
           </div>
@@ -91,44 +92,46 @@ export const DocSEO: React.FC<DocSEOProps> = ({ onNavigateSection }) => {
       </section>
 
       {/* Feature 3: Dynamic Sitemap */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2.5">
-          <RefreshCw className="w-3.5 h-3.5 text-text-primary" />
-          <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-            Automated Sitemap Generation
-          </h2>
-        </div>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
+      <section
+        id="sitemap-generation"
+        aria-labelledby="sitemap-generation-heading"
+        className="scroll-mt-28 space-y-4"
+      >
+        <DocSectionHeading
+          id="sitemap-generation-heading"
+          title="Automated Sitemap Generation"
+        />
+        <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
           On every build or component sync,{' '}
-          <code className="text-text-primary font-mono bg-surface-raised border border-border px-1.5 py-0.5 rounded text-[12px]">
-            public/sitemap.xml
-          </code>{' '}
+          <DocInlineCode>public/sitemap.xml</DocInlineCode>{' '}
           is automatically updated with:
         </p>
 
-        <ul className="text-[13px] text-text-secondary space-y-1.5 pl-5 list-disc marker:text-text-subtle">
+        <ul className="text-[14px] text-text-secondary space-y-2 ps-5 list-disc marker:text-text-subtle leading-relaxed">
           <li>
             All component showcase pages and deep links (
-            <code className="text-text-primary font-mono text-[12px]">/components/magnetic-button</code>)
+            <DocInlineCode>/components/magnetic-button</DocInlineCode>)
           </li>
           <li>
             All documentation topics (
-            <code className="text-text-primary font-mono text-[12px]">/docs/introduction</code>,{' '}
-            <code className="text-text-primary font-mono text-[12px]">/docs/quick-start</code>)
+            <DocInlineCode>/docs/introduction</DocInlineCode>,{' '}
+            <DocInlineCode>/docs/quick-start</DocInlineCode>)
           </li>
           <li>Canonical home and directory pagination pages</li>
         </ul>
       </section>
 
       {/* Feature 4: Automated CLI SEO Audit */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-text-primary" />
-          <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-            44-Point Automated SEO Health Audit
-          </h2>
-        </div>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
+      <section
+        id="seo-health-audit"
+        aria-labelledby="seo-health-audit-heading"
+        className="scroll-mt-28 space-y-4"
+      >
+        <DocSectionHeading
+          id="seo-health-audit-heading"
+          title="44-Point Automated SEO Health Audit"
+        />
+        <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
           Run the audit tool in CI or locally to verify tag compliance, structured data validity, and sitemap parity:
         </p>
 
@@ -139,22 +142,24 @@ export const DocSEO: React.FC<DocSEOProps> = ({ onNavigateSection }) => {
           code="npm run seo:audit"
         />
 
-        <div className="p-4 rounded-lg border border-border bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">
+        {/* Editorial Tabular Score Strip */}
+        <div className="border-y border-border py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-baseline gap-4">
+            <span className="text-[32px] font-medium tracking-[-0.04em] tabular-nums text-text-primary leading-none shrink-0">
               100
-            </div>
+            </span>
             <div>
-              <h3 className="text-[13px] font-semibold text-text-primary">
+              <h3 className="text-[14.5px] font-semibold text-text-primary">
                 Technical SEO Score: 100/100
               </h3>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-[13px] text-text-subtle mt-1">
                 44 automated health checks passing with 0 errors or warnings.
               </p>
             </div>
           </div>
-          <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 self-start sm:self-auto">
-            Audit Passing
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-400 self-start sm:self-center shrink-0">
+            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Audit Passing</span>
           </span>
         </div>
       </section>

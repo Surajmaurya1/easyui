@@ -33,7 +33,7 @@ export const DocPagination: React.FC<DocPaginationProps> = ({
   return (
     <nav
       aria-label="Documentation Pagination"
-      className="pt-10 mt-12 border-t border-border flex items-center justify-between gap-6 select-none"
+      className="pt-8 mt-14 border-t border-border flex items-center justify-between gap-6 select-none"
     >
       {prevDoc ? (
         <a
@@ -44,12 +44,12 @@ export const DocPagination: React.FC<DocPaginationProps> = ({
               onNavigateTopic(prevDoc.id);
             }
           }}
-          className="group inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+          className="group inline-flex items-center gap-2 min-h-11 px-1 -mx-1 rounded-md text-[13.5px] font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-text-subtle group-hover:text-text-primary transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="w-3.5 h-3.5 text-text-subtle group-hover:text-text-primary transition-transform group-hover:-translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
           <span className="relative">
             {prevDoc.title}
-            <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 group-hover:scale-x-100 bg-text-secondary transition-transform duration-300" />
+            <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 group-hover:scale-x-100 bg-text-primary transition-transform duration-300 motion-reduce:transition-none" />
           </span>
         </a>
       ) : (
@@ -65,13 +65,13 @@ export const DocPagination: React.FC<DocPaginationProps> = ({
               onNavigateTopic(nextDoc.id);
             }
           }}
-          className="group inline-flex items-center gap-2 text-[13px] text-text-secondary hover:text-text-primary transition-colors ml-auto text-right cursor-pointer"
+          className="group inline-flex items-center gap-2 min-h-11 px-1 -mx-1 rounded-md text-[13.5px] font-medium text-text-secondary hover:text-text-primary transition-colors ml-auto text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--indicator-active)] focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
         >
           <span className="relative">
             {nextDoc.title}
-            <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 group-hover:scale-x-100 bg-text-secondary transition-transform duration-300" />
+            <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 group-hover:scale-x-100 bg-text-primary transition-transform duration-300 motion-reduce:transition-none" />
           </span>
-          <ArrowRight className="w-3.5 h-3.5 text-text-subtle group-hover:text-text-primary transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="w-3.5 h-3.5 text-text-subtle group-hover:text-text-primary transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
         </a>
       )}
     </nav>

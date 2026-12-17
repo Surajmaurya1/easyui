@@ -2,6 +2,13 @@ import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { DocCodeBlock } from '../DocCodeBlock';
 import { DocPagination } from '../DocPagination';
+import {
+  DocHeader,
+  DocInlineCode,
+  DocSectionHeading,
+  DocStepItem,
+  DocStepList,
+} from '../DocPrimitives';
 
 export interface DocQuickStartProps {
   onNavigateSection: (sectionId: string) => void;
@@ -9,49 +16,39 @@ export interface DocQuickStartProps {
 
 export const DocQuickStart: React.FC<DocQuickStartProps> = ({ onNavigateSection }) => {
   return (
-    <article className="space-y-14 animate-fade-in text-text-secondary">
+    <article className="space-y-12 sm:space-y-14 text-text-secondary">
       {/* Header */}
-      <header className="space-y-4 border-b border-border pb-10">
-        <span className="text-[11px] font-mono text-text-muted uppercase tracking-[0.18em]">
-          Getting Started · 02
-        </span>
-        <h1 className="text-3xl sm:text-[40px] font-semibold tracking-[-0.02em] text-text-primary leading-[1.1]">
-          Quick Start
-        </h1>
-        <p className="text-[15px] text-text-secondary leading-relaxed max-w-2xl">
-          Get started with EasyUI in under 2 minutes. Install components directly into any React project using the shadcn CLI or copy the raw source code.
-        </p>
-      </header>
+      <DocHeader
+        eyebrow="Getting Started · 02"
+        title="Quick Start"
+        description="Get started with EasyUI in under 2 minutes. Install components directly into any React project using the shadcn CLI or copy the raw source code."
+      />
 
-      {/* Step 1: Initialize shadcn */}
-      <section className="space-y-4">
-        <div className="flex items-baseline gap-3">
-          <span className="font-mono text-[11px] tracking-[0.18em] text-text-muted uppercase">
-            Step 01
-          </span>
-        </div>
-        <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-          Initialize shadcn in your project
-        </h2>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
-          If your project doesn't have shadcn initialized yet, run the setup command in your terminal:
-        </p>
-        <DocCodeBlock code="npx shadcn@latest init" language="bash" isTerminal={true} />
-      </section>
+      {/* Ordered Installation Steps on Editorial Rail */}
+      <DocStepList>
+        {/* Step 1: Initialize shadcn */}
+        <DocStepItem
+          id="initialize-shadcn"
+          stepLabel="Step 01"
+          title="Initialize shadcn in your project"
+        >
+          <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
+            If your project doesn't have shadcn initialized yet, run the setup command in your terminal:
+          </p>
+          <DocCodeBlock code="npx shadcn@latest init" language="bash" isTerminal={true} />
+        </DocStepItem>
 
-      {/* Step 2: Add Components */}
-      <section className="space-y-4">
-        <span className="font-mono text-[11px] tracking-[0.18em] text-text-muted uppercase">
-          Step 02
-        </span>
-        <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-          Install Components via shadcn CLI
-        </h2>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
-          Reference the repository path and component slug to install any component directly:
-        </p>
-        <DocCodeBlock
-          code={`# Install Magnetic Button
+        {/* Step 2: Add Components */}
+        <DocStepItem
+          id="install-components"
+          stepLabel="Step 02"
+          title="Install Components via shadcn CLI"
+        >
+          <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
+            Reference the repository path and component slug to install any component directly:
+          </p>
+          <DocCodeBlock
+            code={`# Install Magnetic Button
 npx shadcn@latest add Surajmaurya1/easyui/magnetic-button
 
 # Install Spotlight Card
@@ -59,51 +56,50 @@ npx shadcn@latest add Surajmaurya1/easyui/spotlight-card
 
 # Install Animated Tabs
 npx shadcn@latest add Surajmaurya1/easyui/animated-tabs`}
-          language="bash"
-          isTerminal={true}
-          title="Terminal"
-        />
+            language="bash"
+            isTerminal={true}
+            title="Terminal"
+          />
 
-        <div className="p-4 rounded-lg border border-border bg-surface space-y-2.5">
-          <div className="flex items-center gap-2 text-[12px] font-semibold text-text-primary">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
-            <span>Automatic during CLI installation:</span>
+          <div className="border-s-2 border-border ps-4 py-1 space-y-2.5">
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-text-primary">
+              <CheckCircle2
+                className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
+                aria-hidden="true"
+              />
+              <span>Automatic during CLI installation:</span>
+            </div>
+            <ul className="text-[13.5px] text-text-secondary space-y-1.5 ps-5 list-disc marker:text-text-subtle leading-relaxed">
+              <li>
+                Component source file is placed in your{' '}
+                <DocInlineCode>components/ui/</DocInlineCode>{' '}
+                folder.
+              </li>
+              <li>
+                Required packages (
+                <DocInlineCode>framer-motion</DocInlineCode>,{' '}
+                <DocInlineCode>lucide-react</DocInlineCode>) are installed.
+              </li>
+              <li>
+                Shared motion tokens and utilities are placed in{' '}
+                <DocInlineCode>lib/</DocInlineCode> automatically if referenced.
+              </li>
+            </ul>
           </div>
-          <ul className="text-[13px] text-text-secondary space-y-1.5 pl-5 list-disc marker:text-text-subtle">
-            <li>
-              Component source file is placed in your{' '}
-              <code className="text-text-primary font-mono bg-surface-raised border border-border px-1.5 py-0.5 rounded text-[12px]">
-                components/ui/
-              </code>{' '}
-              folder.
-            </li>
-            <li>
-              Required packages (
-              <code className="text-text-primary font-mono text-[12px]">framer-motion</code>,{' '}
-              <code className="text-text-primary font-mono text-[12px]">lucide-react</code>) are installed.
-            </li>
-            <li>
-              Shared motion tokens and utilities are placed in{' '}
-              <code className="text-text-primary font-mono text-[12px]">lib/</code> automatically if referenced.
-            </li>
-          </ul>
-        </div>
-      </section>
+        </DocStepItem>
 
-      {/* Step 3: Usage in Code */}
-      <section className="space-y-4">
-        <span className="font-mono text-[11px] tracking-[0.18em] text-text-muted uppercase">
-          Step 03
-        </span>
-        <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-          Import &amp; Use in your Code
-        </h2>
-        <p className="text-[14px] text-text-secondary leading-relaxed">
-          Import the installed component directly into your React pages or components with full TypeScript autocomplete:
-        </p>
+        {/* Step 3: Usage in Code */}
+        <DocStepItem
+          id="import-and-use"
+          stepLabel="Step 03"
+          title="Import & Use in your Code"
+        >
+          <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
+            Import the installed component directly into your React pages or components with full TypeScript autocomplete:
+          </p>
 
-        <DocCodeBlock
-          code={`import React from 'react';
+          <DocCodeBlock
+            code={`import React from 'react';
 import { MagneticButton } from '@/components/ui/magnetic-button';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { ArrowRight } from 'lucide-react';
@@ -123,22 +119,26 @@ export function FeaturePreview() {
     </SpotlightCard>
   );
 }`}
-          language="tsx"
-          title="src/components/FeaturePreview.tsx"
-        />
-      </section>
+            language="tsx"
+            title="src/components/FeaturePreview.tsx"
+          />
+        </DocStepItem>
+      </DocStepList>
 
       {/* Manual Setup Utilities */}
-      <section className="space-y-4 pt-6 border-t border-border">
-        <div className="space-y-1.5">
-          <h2 className="text-[16px] font-semibold text-text-primary tracking-[-0.01em]">
-            Manual Setup (Utilities &amp; Tokens)
-          </h2>
-          <p className="text-[14px] text-text-secondary leading-relaxed max-w-2xl">
+      <section
+        id="manual-setup"
+        aria-labelledby="manual-setup-heading"
+        className="scroll-mt-28 space-y-4 pt-10 border-t border-border"
+      >
+        <div className="space-y-2">
+          <DocSectionHeading
+            id="manual-setup-heading"
+            title="Manual Setup (Utilities & Tokens)"
+          />
+          <p className="text-[14.5px] sm:text-[15px] text-text-secondary leading-[1.7] max-w-[62ch]">
             If you are copying source code manually without the shadcn CLI, ensure you have standard{' '}
-            <code className="text-text-primary font-mono bg-surface-raised border border-border px-1.5 py-0.5 rounded text-[12px]">
-              cn
-            </code>{' '}
+            <DocInlineCode>cn</DocInlineCode>{' '}
             and motion tokens:
           </p>
         </div>
