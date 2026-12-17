@@ -881,6 +881,60 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
       description: 'Interactive calendar task scheduler with Day, Week, and Month views',
     },
   },
+  'before-after-slider': {
+    id: 'before-after-slider',
+    componentId: 'before-after-slider',
+    load: () => import('./items/before-after-slider'),
+    metadata: { type: 'interactive', description: 'Image comparison slider' },
+  },
+  'context-meter': {
+    id: 'context-meter',
+    componentId: 'context-meter',
+    load: () => import('./items/context-meter'),
+    metadata: { type: 'static', description: 'Context window token meter' },
+  },
+  'wave-slider': {
+    id: 'wave-slider',
+    componentId: 'wave-slider',
+    load: () => import('./items/wave-slider'),
+    metadata: { type: 'interactive', description: 'Liquid wave range slider' },
+  },
+  'dot-matrix-chart': {
+    id: 'dot-matrix-chart',
+    componentId: 'dot-matrix-chart',
+    load: () => import('./items/dot-matrix-chart'),
+    metadata: { type: 'interactive', description: 'Halftone dot-matrix decay graph' },
+  },
+  'stacked-area-chart': {
+    id: 'stacked-area-chart',
+    componentId: 'stacked-area-chart',
+    load: () => import('./items/stacked-area-chart'),
+    metadata: { type: 'interactive', description: 'Stacked balance chart with filter chips and timeline pins' },
+  },
+  'inbox-pulse': {
+    id: 'inbox-pulse',
+    componentId: 'inbox-pulse',
+    load: () => import('./items/inbox-pulse'),
+    metadata: { type: 'interactive', description: 'Radial 24-hour inbox telemetry and command bar' },
+  },
+  'developer-card': {
+    id: 'developer-card',
+    componentId: 'developer-card',
+    load: () => import('./items/developer-card'),
+    metadata: { type: 'interactive', description: 'Developer availability and contact card with status banner' },
+  },
+  'waitlist-card': {
+    id: 'waitlist-card',
+    componentId: 'waitlist-card',
+    load: () => import('./items/waitlist-card'),
+    metadata: { type: 'interactive', description: 'Lanyard early-access waitlist badge form' },
+  },
+  'lookbook-folder': {
+    id: 'lookbook-folder',
+    componentId: 'lookbook-folder',
+    load: () => import('./items/lookbook-folder'),
+    metadata: { type: 'interactive', description: 'Frosted lookbook folder that opens a store note sheet' },
+  },
 };
 
 // Fast lookup map supporting both primary slugs and aliases

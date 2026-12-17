@@ -1,0 +1,17 @@
+{
+  "name": "developer-card",
+  "type": "registry:ui",
+  "title": "Developer Card",
+  "description": "A compact profile availability card featuring role and time header, illustrated portrait, live availability indicator, Hire Me CTA, one-click email copy, and a tucked green status drawer.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/DeveloperCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/developer-card.tsx"
+    }
+  ]
+}

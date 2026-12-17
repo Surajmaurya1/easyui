@@ -1,0 +1,16 @@
+{
+  "name": "context-meter",
+  "type": "registry:ui",
+  "title": "Context Meter",
+  "description": "A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/ContextMeter.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/context-meter.tsx"
+    }
+  ]
+}

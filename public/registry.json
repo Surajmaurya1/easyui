@@ -337,6 +337,22 @@
       ]
     },
     {
+      "name": "before-after-slider",
+      "type": "registry:ui",
+      "title": "Before After Slider",
+      "description": "A minimal image comparison slider with pointer, touch, and keyboard support.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/BeforeAfterSlider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/before-after-slider.tsx"
+        }
+      ]
+    },
+    {
       "name": "book-call-button",
       "type": "registry:ui",
       "title": "Book Call Button",
@@ -655,6 +671,22 @@
       ]
     },
     {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context Meter",
+      "description": "A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/ContextMeter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-meter.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-follower",
       "type": "registry:ui",
       "title": "Cursor Follower",
@@ -793,6 +825,23 @@
       ]
     },
     {
+      "name": "developer-card",
+      "type": "registry:ui",
+      "title": "Developer Card",
+      "description": "A compact profile availability card featuring role and time header, illustrated portrait, live availability indicator, Hire Me CTA, one-click email copy, and a tucked green status drawer.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/DeveloperCard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/developer-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "directional-tooltip",
       "type": "registry:ui",
       "title": "DirectionalTooltip",
@@ -854,6 +903,19 @@
           "path": "src/components/ui/DotField.css",
           "type": "registry:ui",
           "target": "components/ui/dot-field.css"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-chart",
+      "type": "registry:ui",
+      "title": "Dot Matrix Chart",
+      "description": "A halftone dot-matrix chart supporting both metabolic impulse-decay curves and multi-range Revenue / time-series datasets in light and dark themes.",
+      "files": [
+        {
+          "path": "src/components/ui/DotMatrixChart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dot-matrix-chart.tsx"
         }
       ]
     },
@@ -1309,6 +1371,23 @@
       ]
     },
     {
+      "name": "inbox-pulse",
+      "type": "registry:ui",
+      "title": "Inbox Pulse",
+      "description": "A responsive dual-panel email telemetry and command suite featuring a 24-hour radial reply clock, waiting queue, weekly saved summary, filterable command actions, and automation toggles.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/InboxPulse.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inbox-pulse.tsx"
+        }
+      ]
+    },
+    {
       "name": "interactive-area-chart",
       "type": "registry:ui",
       "title": "Interactive Area Chart",
@@ -1565,6 +1644,23 @@
           "path": "src/components/ui/Form.tsx",
           "type": "registry:ui",
           "target": "components/ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lookbook-folder",
+      "type": "registry:ui",
+      "title": "Lookbook Folder",
+      "description": "A frosted translucent cyan-teal lookbook dossier featuring a ribbed binder spine, silver paperclip, black metal binder clip, and peeking inner sheets. Clicking hinges the cover open to reveal a light ice-cyan ruled archival page displaying a custom prop message.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/LookbookFolder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/lookbook-folder.tsx"
         }
       ]
     },
@@ -2933,6 +3029,22 @@
       ]
     },
     {
+      "name": "stacked-area-chart",
+      "type": "registry:ui",
+      "title": "Stacked Area Chart",
+      "description": "A responsive multi-series stacked area chart with timeframe switcher, toggleable asset filter chips, interactive scrubbing tooltip, and overlaid actor milestone pins.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/StackedAreaChart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stacked-area-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "stacked-cards",
       "type": "registry:ui",
       "title": "Stacked Cards",
@@ -3254,6 +3366,23 @@
       ]
     },
     {
+      "name": "waitlist-card",
+      "type": "registry:ui",
+      "title": "Waitlist Card",
+      "description": "An early-access pass waitlist card featuring a realistic top lanyard strap, punched cutout slot, name and email validation, custom checkbox, confirmation pass transition, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/WaitlistCard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/waitlist-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "wallet-balance",
       "type": "registry:ui",
       "title": "Wallet Balance",
@@ -3287,6 +3416,19 @@
           "path": "src/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "wave-slider",
+      "type": "registry:ui",
+      "title": "Wave Slider",
+      "description": "A thumbless bar-array range slider where fast drags send a spring-like wake across swept bars.",
+      "files": [
+        {
+          "path": "src/components/ui/WaveSlider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wave-slider.tsx"
         }
       ]
     },

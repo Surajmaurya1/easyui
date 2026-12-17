@@ -16,6 +16,7 @@ export const INLINE_DEMO_COMPONENTS = {
   NotificationBellShowcase: lazyWithPreload(() => import('./demos/notification-bell.demo'), 'default'),
   IOSSearchBarShowcase: lazyWithPreload(() => import('./demos/iossearch-bar.demo'), 'default'),
   TorqueDialShowcase: lazyWithPreload(() => import('./demos/torque-dial.demo'), 'default'),
+  WaveSliderShowcase: lazyWithPreload(() => import('./demos/wave-slider.demo'), 'default'),
   SidebarDemo: lazyWithPreload(() => import('./demos/sidebar.demo'), 'default'),
   CalendarDemo: lazyWithPreload(() => import('./demos/calendar.demo'), 'default'),
   DatePickerDemo: lazyWithPreload(() => import('./demos/date-picker.demo'), 'default'),

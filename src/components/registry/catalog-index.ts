@@ -227,6 +227,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-24"
   },
   {
+    "id": "before-after-slider",
+    "name": "Before After Slider",
+    "tagline": "Clean image comparison with a hairline divider",
+    "description": "A minimal image comparison slider with pointer, touch, and keyboard support.",
+    "category": "Motion",
+    "badges": [
+      "Accessible",
+      "Responsive",
+      "Framer Motion"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/before-after-slider",
+    "createdAt": "2026-12-16"
+  },
+  {
     "id": "book-call-button",
     "name": "Book Call Button",
     "tagline": "Expanding accent pill with phone hover state",
@@ -435,6 +449,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-01"
   },
   {
+    "id": "context-meter",
+    "name": "Context Meter",
+    "tagline": "Clean token breakdown for AI context windows",
+    "description": "A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.",
+    "category": "Feedback",
+    "badges": [
+      "Accessible",
+      "AI UI",
+      "Framer Motion"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/context-meter",
+    "createdAt": "2026-12-16"
+  },
+  {
     "id": "cursor-follower",
     "name": "Cursor Follower",
     "tagline": "Spring-damped pointer follower with custom icon content",
@@ -525,6 +553,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-24"
   },
   {
+    "id": "developer-card",
+    "name": "Developer Card",
+    "tagline": "Minimal developer availability card with copyable email and status banner",
+    "description": "A compact profile availability card featuring role and time header, illustrated portrait, live availability indicator, Hire Me CTA, one-click email copy, and a tucked green status drawer.",
+    "category": "Motion",
+    "badges": [
+      "Profile",
+      "Interactive",
+      "Framer Motion"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/developer-card",
+    "createdAt": "2026-12-17"
+  },
+  {
     "id": "directional-tooltip",
     "name": "DirectionalTooltip",
     "tagline": "Appears from its origin direction",
@@ -568,6 +610,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/dot-field",
     "createdAt": "2026-08-08"
+  },
+  {
+    "id": "dot-matrix-chart",
+    "name": "Dot Matrix Chart",
+    "tagline": "Halftone dot-matrix chart for decay curves and time-series metrics",
+    "description": "A halftone dot-matrix chart supporting both metabolic impulse-decay curves and multi-range Revenue / time-series datasets in light and dark themes.",
+    "category": "Feedback",
+    "badges": [
+      "Canvas",
+      "Data Visualization",
+      "Interactive"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/dot-matrix-chart",
+    "createdAt": "2026-12-16"
   },
   {
     "id": "dot-shader",
@@ -856,6 +912,21 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-24"
   },
   {
+    "id": "inbox-pulse",
+    "name": "Inbox Pulse",
+    "tagline": "Radial 24-hour inbox analytics with quick commands and automation switches",
+    "description": "A responsive dual-panel email telemetry and command suite featuring a 24-hour radial reply clock, waiting queue, weekly saved summary, filterable command actions, and automation toggles.",
+    "category": "Feedback",
+    "badges": [
+      "Telemetry",
+      "Command Bar",
+      "Framer Motion",
+      "Responsive"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/inbox-pulse",
+    "createdAt": "2026-12-17"
+  },
+  {
     "id": "interactive-area-chart",
     "name": "Interactive Area Chart",
     "tagline": "Zero-dependency interactive SVG area chart with range morphing and scrubbing",
@@ -1007,6 +1078,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/login",
     "createdAt": "2026-08-19",
     "featured": true
+  },
+  {
+    "id": "lookbook-folder",
+    "name": "Lookbook Folder",
+    "tagline": "Frosted lookbook folder revealing a ruled dossier page message on click",
+    "description": "A frosted translucent cyan-teal lookbook dossier featuring a ribbed binder spine, silver paperclip, black metal binder clip, and peeking inner sheets. Clicking hinges the cover open to reveal a light ice-cyan ruled archival page displaying a custom prop message.",
+    "category": "Motion",
+    "badges": [
+      "3D",
+      "Minimal",
+      "Framer Motion"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/lookbook-folder",
+    "createdAt": "2026-12-17"
   },
   {
     "id": "mac-os-folder-cards",
@@ -1863,6 +1948,21 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-24"
   },
   {
+    "id": "stacked-area-chart",
+    "name": "Stacked Area Chart",
+    "tagline": "Multi-series stacked balance chart with filter chips and timeline pins",
+    "description": "A responsive multi-series stacked area chart with timeframe switcher, toggleable asset filter chips, interactive scrubbing tooltip, and overlaid actor milestone pins.",
+    "category": "Feedback",
+    "badges": [
+      "SVG",
+      "Chart",
+      "Framer Motion",
+      "Interactive"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/stacked-area-chart",
+    "createdAt": "2026-12-17"
+  },
+  {
     "id": "stacked-cards",
     "name": "Stacked Cards",
     "tagline": "Scroll-driven sticky stacking cards",
@@ -2074,6 +2174,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-09-03"
   },
   {
+    "id": "waitlist-card",
+    "name": "Waitlist Card",
+    "tagline": "Lanyard badge pass waitlist form with light and dark theme compatibility",
+    "description": "An early-access pass waitlist card featuring a realistic top lanyard strap, punched cutout slot, name and email validation, custom checkbox, confirmation pass transition, and light/dark theme support.",
+    "category": "Forms",
+    "badges": [
+      "Form",
+      "Validation",
+      "Framer Motion"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/waitlist-card",
+    "createdAt": "2026-12-17"
+  },
+  {
     "id": "wallet-balance",
     "name": "Wallet Balance",
     "tagline": "Interactive payment cards tucked into a leather pouch with eye-toggle balance obscuring",
@@ -2101,6 +2215,20 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/wallet-card",
     "createdAt": "2026-08-31"
+  },
+  {
+    "id": "wave-slider",
+    "name": "Wave Slider",
+    "tagline": "A thumbless bar slider with a velocity-driven wake",
+    "description": "A thumbless bar-array range slider where fast drags send a spring-like wake across swept bars.",
+    "category": "Forms",
+    "badges": [
+      "Accessible",
+      "Interactive",
+      "Physics"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/wave-slider",
+    "createdAt": "2026-12-16"
   },
   {
     "id": "wave-transition",

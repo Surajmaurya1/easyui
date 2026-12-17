@@ -1,0 +1,17 @@
+{
+  "name": "waitlist-card",
+  "type": "registry:ui",
+  "title": "Waitlist Card",
+  "description": "An early-access pass waitlist card featuring a realistic top lanyard strap, punched cutout slot, name and email validation, custom checkbox, confirmation pass transition, and light/dark theme support.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/WaitlistCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/waitlist-card.tsx"
+    }
+  ]
+}

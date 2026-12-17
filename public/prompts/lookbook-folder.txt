@@ -1,0 +1,62 @@
+## Task
+
+Install and integrate the EasyUI Lookbook Folder component into my project.
+
+A frosted translucent cyan-teal lookbook dossier featuring a ribbed binder spine, silver paperclip, black metal binder clip, and peeking inner sheets. Clicking hinges the cover open to reveal a light ice-cyan ruled archival page displaying a custom prop message.
+
+Category: Motion.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/lookbook-folder
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { LookbookFolder } from "@/components/ui/LookbookFolder";
+
+export function WelcomeFolderDemo() {
+  return <LookbookFolder message="Welcome to EasyUI" />;
+}
+```
+
+Declared props:
+- `title` (string); default: "DROP 01" — Drop label printed on the cover and top margin of the page.
+- `subtitle` (string); default: "UNISEX CLOTHING COLLECTION" — Collection subtitle printed on the cover.
+- `locationLine` (string); default: "NEW YORK · 2026" — Location and year printed below the subtitle.
+- `tagline` (string); default: "MADE TO MOVE FREELY" — Micro footer tagline on the cover.
+- `message` (string); default: "Welcome to EasyUI" — Message displayed on the aged ruled page when opened.
+- `signature` (string) — Optional subtle footer caption at the bottom of the page.
+- `children` (ReactNode) — Optional custom content rendered below the message.
+- `open` (boolean) — Controlled open state of the folder.
+- `defaultOpen` (boolean); default: false — Initial open state when uncontrolled.
+- `onOpenChange` ((open: boolean) => void) — Callback fired when the folder opens or closes.
+- `className` (string) — Optional Tailwind classes merged on the outer wrapper.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/lookbook-folder.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

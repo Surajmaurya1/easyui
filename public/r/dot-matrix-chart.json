@@ -1,0 +1,13 @@
+{
+  "name": "dot-matrix-chart",
+  "type": "registry:ui",
+  "title": "Dot Matrix Chart",
+  "description": "A halftone dot-matrix chart supporting both metabolic impulse-decay curves and multi-range Revenue / time-series datasets in light and dark themes.",
+  "files": [
+    {
+      "path": "src/components/ui/DotMatrixChart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dot-matrix-chart.tsx"
+    }
+  ]
+}

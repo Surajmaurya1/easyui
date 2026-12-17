@@ -1,0 +1,13 @@
+{
+  "name": "wave-slider",
+  "type": "registry:ui",
+  "title": "Wave Slider",
+  "description": "A thumbless bar-array range slider where fast drags send a spring-like wake across swept bars.",
+  "files": [
+    {
+      "path": "src/components/ui/WaveSlider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/wave-slider.tsx"
+    }
+  ]
+}
