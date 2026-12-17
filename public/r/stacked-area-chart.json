@@ -1,0 +1,16 @@
+{
+  "name": "stacked-area-chart",
+  "type": "registry:ui",
+  "title": "Stacked Area Chart",
+  "description": "A responsive multi-series stacked area chart with timeframe switcher, toggleable asset filter chips, interactive scrubbing tooltip, and overlaid actor milestone pins.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/StackedAreaChart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stacked-area-chart.tsx"
+    }
+  ]
+}

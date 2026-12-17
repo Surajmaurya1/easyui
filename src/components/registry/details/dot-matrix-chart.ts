@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/dot-matrix-chart",
-  "installPromptHash": "b17d594b390ada6ccce9663f7619820997dca48b067a72f2d91ab1013cede17f",
+  "installPromptHash": "34ce113ad299f44105671337418bac371dbd6f08d9972bf48d9303bab35f5d03",
   "features": [
     "High-contrast light and dark mode palettes that sync automatically with theme changes",
     "Works as an impulse half-life decay chart (`events`) or a multi-range series chart (`data` like 7D / 30D / 1Y)",

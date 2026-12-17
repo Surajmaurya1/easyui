@@ -12,7 +12,7 @@
 
 ## Components Directory
 
-- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 146 animated React components.
+- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 151 animated React components.
 
 ### Component Index
 
@@ -53,6 +53,7 @@
 - [Density Lens](https://easyui.site/components/density-lens): An interactive floating lens that tracks pointer movement to reveal high-density data, magnified details, or alternative views.
 - [Dependency Trace](https://easyui.site/components/dependency-trace): An interactive SVG node graph that maps and dynamically traces relationship connections with directional bezier curves.
 - [Depth Corridor](https://easyui.site/components/depth-corridor): A 3D spatial layer stack with receding perspective depth, progressive focal blurs, and pointer parallax motion.
+- [Developer Card](https://easyui.site/components/developer-card): A compact profile availability card featuring role and time header, illustrated portrait, live availability indicator, Hire Me CTA, one-click email copy, and a tucked green status drawer.
 - [DirectionalTooltip](https://easyui.site/components/directional-tooltip): A tooltip that appears from the direction it originates — it starts a small distance outside the trigger in its preferred direction and springs inward, so it feels like it materializes from the trigger.
 - [Donut Chart](https://easyui.site/components/donut-chart): A hand-written SVG donut and half-ring gauge with animated arcs, a live center readout, hover highlighting, and a legend that filters slices without collapsing the ring.
 - [Dot Field](https://easyui.site/components/dot-field): High-performance lightweight static Canvas dot matrix background with dynamic gradient coloring and responsive density scaling.
@@ -76,6 +77,7 @@
 - [Gooey Menu](https://easyui.site/components/gooey-menu): A tactile liquid dropdown menu with organic SVG metaball fusion filter and spring-driven extrusion animation.
 - [Gravity Particle Burst](https://easyui.site/components/gravity-particle-burst): A pointer-triggered canvas particle burst with velocity, gravity, friction, and short-lived physical follow-through.
 - [Hamburger Menu](https://easyui.site/components/hamburger-menu): An iconic three-line menu toggle that transforms smoothly into a symmetrical close symbol.
+- [Inbox Pulse](https://easyui.site/components/inbox-pulse): A responsive dual-panel email telemetry and command suite featuring a 24-hour radial reply clock, waiting queue, weekly saved summary, filterable command actions, and automation toggles.
 - [Interactive Area Chart](https://easyui.site/components/interactive-area-chart): A hand-written, dependency-free interactive SVG area chart with interruptible dataset morphing, Catmull-Rom spline resampling, scrubbing tooltip, and keyboard accessibility.
 - [Interactive Timeline](https://easyui.site/components/interactive-timeline): A developer-focused milestone and deployment timeline featuring dynamic progress lines, pulsating status nodes, expandable telemetry cards, and commit hash copy.
 - [Intro Loader](https://easyui.site/components/intro-loader): An Apple-inspired multilingual welcome splash and intro loader that rapidly cycles localized greetings with fluid blur transitions, progress tracking, and accessible skip controls.
@@ -86,6 +88,7 @@
 - [Loader](https://easyui.site/components/loader): A minimal, purpose-driven loading indicator with 4 calm, non-anxious motion variants.
 - [LockInput](https://easyui.site/components/lock-input): A text input whose focus state subtly "locks" into place — a focus ring scales in from the center and the border tweens to active, giving the impression that the input snaps closed on itself.
 - [Login](https://easyui.site/components/login): A production-ready authentication card built with the EasyUI form system, featuring password show/hide, remember me, validation states, and social logins.
+- [Lookbook Folder](https://easyui.site/components/lookbook-folder): A frosted translucent cyan-teal lookbook dossier featuring a ribbed binder spine, silver paperclip, black metal binder clip, and peeking inner sheets. Clicking hinges the cover open to reveal a light ice-cyan ruled archival page displaying a custom prop message.
 - [macOS Folder Cards](https://easyui.site/components/mac-os-folder-cards): An authentic porcelain-white macOS Finder folder icon that unrolls interactive cards with fluid Apple spring physics.
 - [Magnetic Button](https://easyui.site/components/magnetic-button): A responsive button with subtle proximity-based physics that pulls towards the cursor on hover and snaps back on departure.
 - [Meteors](https://easyui.site/components/meteors): A lightweight, highly aesthetic animated meteor shower effect that streams diagonal glowing celestial light beams across cards, badges, hero containers, and call-to-action sections.
@@ -144,6 +147,7 @@
 - [Spotlight Search](https://easyui.site/components/spotlight-search): A global command palette and search overlay triggered by ⌘K featuring real-time fuzzy filtering, moving active highlight springs, kbd shortcuts, and full keyboard navigation.
 - [SpringSelect](https://easyui.site/components/spring-select): A select dropdown whose menu follows the trigger with a tiny spring. The chevron rotates a hair past 180° before settling, and the panel slides down with a subtle overshoot.
 - [Stack Unfold Panel](https://easyui.site/components/stack-unfold-panel): A vertically stacked card deck that unfolds progressively with spring physics, shifting adjacent panels with zero layout jank.
+- [Stacked Area Chart](https://easyui.site/components/stacked-area-chart): A responsive multi-series stacked area chart with timeframe switcher, toggleable asset filter chips, interactive scrubbing tooltip, and overlaid actor milestone pins.
 - [Stacked Cards](https://easyui.site/components/stacked-cards): A responsive, scroll-driven stacking cards component built with Tailwind CSS and Framer Motion. Cards start aligned in a column and stack gracefully on scroll without hijacking page scrolling.
 - [Stat Card](https://easyui.site/components/stat-card): A KPI tile with a count-up headline number, a direction-aware delta pill, and a scrubable sparkline. Pair several with StatGrid for a responsive metrics row that works from phones to wide dashboards.
 - [Stepper](https://easyui.site/components/stepper): A multi-step progress indicator with line fills, gliding active rings, drawing checkmarks, and direction-aware sliding step panels.
@@ -158,6 +162,7 @@
 - [Undo Toast](https://easyui.site/components/undo-toast): An advanced undo notification toast featuring an interactive progress countdown, pause-on-hover mechanics, action reversal animation, and versatile position anchoring.
 - [UnfoldAccordion](https://easyui.site/components/unfold-accordion): An accordion whose content unfolds with the chevron and spacing moving together. The chevron rotates 180° while the content height expands and the inner content slides up to close the gap, producing a single, fluid motion.
 - [VelocityToast](https://easyui.site/components/velocity-toast): A toast that enters with velocity and settles, with a progress indicator that responds naturally — pauses on hover, resumes with no jump, and eases slightly in the final 10% so dismissal feels intentional.
+- [Waitlist Card](https://easyui.site/components/waitlist-card): An early-access pass waitlist card featuring a realistic top lanyard strap, punched cutout slot, name and email validation, custom checkbox, confirmation pass transition, and light/dark theme support.
 - [Wallet Balance](https://easyui.site/components/wallet-balance): An interactive wallet balance component where branded cards tuck neatly into an embossed leather pouch with spring physics. Tap the eye button to reveal or mask balances with smooth blur-crossfade transitions.
 - [Wallet Card](https://easyui.site/components/wallet-card): A premium dark wallet card with a blue radial-gradient surface, live balance display, iOS-style toggle, and a primary action button. The card surface responds to the pointer with a soft cyan shine driven entirely by MotionValues.
 - [Wave Slider](https://easyui.site/components/wave-slider): A thumbless bar-array range slider where fast drags send a spring-like wake across swept bars.

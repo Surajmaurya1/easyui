@@ -1,0 +1,17 @@
+{
+  "name": "inbox-pulse",
+  "type": "registry:ui",
+  "title": "Inbox Pulse",
+  "description": "A responsive dual-panel email telemetry and command suite featuring a 24-hour radial reply clock, waiting queue, weekly saved summary, filterable command actions, and automation toggles.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/InboxPulse.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/inbox-pulse.tsx"
+    }
+  ]
+}

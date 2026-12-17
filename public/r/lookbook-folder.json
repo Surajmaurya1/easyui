@@ -1,0 +1,17 @@
+{
+  "name": "lookbook-folder",
+  "type": "registry:ui",
+  "title": "Lookbook Folder",
+  "description": "A frosted translucent cyan-teal lookbook dossier featuring a ribbed binder spine, silver paperclip, black metal binder clip, and peeking inner sheets. Clicking hinges the cover open to reveal a light ice-cyan ruled archival page displaying a custom prop message.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/LookbookFolder.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/lookbook-folder.tsx"
+    }
+  ]
+}

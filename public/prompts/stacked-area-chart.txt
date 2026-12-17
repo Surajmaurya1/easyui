@@ -1,0 +1,68 @@
+## Task
+
+Install and integrate the EasyUI Stacked Area Chart component into my project.
+
+A responsive multi-series stacked area chart with timeframe switcher, toggleable asset filter chips, interactive scrubbing tooltip, and overlaid actor milestone pins.
+
+Category: Feedback.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/stacked-area-chart
+
+Dependencies (install only those missing): framer-motion.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { StackedAreaChart } from "@/components/ui/StackedAreaChart";
+
+export function PortfolioBalanceDemo() {
+  return (
+    <div className="mx-auto w-full max-w-2xl">
+      <StackedAreaChart title="Balance" defaultRange="7d" />
+    </div>
+  );
+}
+```
+
+Declared props:
+- `title` (string); default: "Balance" — Headline label shown above the KPI balance.
+- `series` (StackedAreaSeries[]); default: DEFAULT_STACKED_SERIES — Stacked layers ordered bottom-to-top with colors and labels.
+- `ranges` (Record<string, StackedAreaRangeData>); default: DEFAULT_STACKED_RANGES — Timeframe datasets keyed by range label (e.g. 24h, 7d, 30d).
+- `defaultRange` (string); default: "7d" — Initial active timeframe key.
+- `smooth` (boolean); default: false — Use smooth Catmull-Rom curves instead of polygonal segments.
+- `height` (number); default: 224 — SVG plot height in pixels.
+- `showFollowing` (boolean) — Controlled toggle state for overlaid actor/milestone pins.
+- `defaultShowFollowing` (boolean); default: true — Initial visibility state for overlaid pins.
+- `followingLabel` (string); default: "Show following" — Caption beside the pin visibility switch.
+- `hiddenSeries` (string[]) — Controlled list of excluded series keys.
+- `onHiddenSeriesChange` ((keys: string[]) => void) — Callback fired when toggling series filter chips.
+- `formatValue` ((value: number) => string) — Custom KPI balance formatter.
+- `className` (string) — Additional Tailwind classes for the outer card.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/stacked-area-chart.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

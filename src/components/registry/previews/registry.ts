@@ -905,6 +905,36 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
     load: () => import('./items/dot-matrix-chart'),
     metadata: { type: 'interactive', description: 'Halftone dot-matrix decay graph' },
   },
+  'stacked-area-chart': {
+    id: 'stacked-area-chart',
+    componentId: 'stacked-area-chart',
+    load: () => import('./items/stacked-area-chart'),
+    metadata: { type: 'interactive', description: 'Stacked balance chart with filter chips and timeline pins' },
+  },
+  'inbox-pulse': {
+    id: 'inbox-pulse',
+    componentId: 'inbox-pulse',
+    load: () => import('./items/inbox-pulse'),
+    metadata: { type: 'interactive', description: 'Radial 24-hour inbox telemetry and command bar' },
+  },
+  'developer-card': {
+    id: 'developer-card',
+    componentId: 'developer-card',
+    load: () => import('./items/developer-card'),
+    metadata: { type: 'interactive', description: 'Developer availability and contact card with status banner' },
+  },
+  'waitlist-card': {
+    id: 'waitlist-card',
+    componentId: 'waitlist-card',
+    load: () => import('./items/waitlist-card'),
+    metadata: { type: 'interactive', description: 'Lanyard early-access waitlist badge form' },
+  },
+  'lookbook-folder': {
+    id: 'lookbook-folder',
+    componentId: 'lookbook-folder',
+    load: () => import('./items/lookbook-folder'),
+    metadata: { type: 'interactive', description: 'Frosted lookbook folder that opens a store note sheet' },
+  },
 };
 
 // Fast lookup map supporting both primary slugs and aliases

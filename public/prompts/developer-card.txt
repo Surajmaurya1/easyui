@@ -1,0 +1,70 @@
+## Task
+
+Install and integrate the EasyUI Developer Card component into my project.
+
+A compact profile availability card featuring role and time header, illustrated portrait, live availability indicator, Hire Me CTA, one-click email copy, and a tucked green status drawer.
+
+Category: Motion.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/developer-card
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { DeveloperCard } from "@/components/ui/DeveloperCard";
+
+export function PortfolioHireCard() {
+  return (
+    <DeveloperCard
+      role="Developer"
+      name="Suraj Maurya"
+      email="suraj@easyui.site"
+      hireHref="mailto:suraj@easyui.site"
+    />
+  );
+}
+```
+
+Declared props:
+- `role` (string); default: "Developer" — Role title shown at the top-left of the card.
+- `name` (string); default: "Suraj Maurya" — Display name beside the avatar.
+- `organization` (string) — Optional organization appended as "Name @ Organization".
+- `statusText` (string); default: "Available for Work" — Status text shown beside the availability dot.
+- `available` (boolean); default: true — Controls availability dot color (green when true, amber when false).
+- `time` (string); default: "9:41pm" — Clock label displayed top-right.
+- `liveClock` (boolean); default: false — Syncs top-right time with the viewer clock after mount.
+- `email` (string); default: "suraj@easyui.site" — Email copied when pressing Copy Email.
+- `hireHref` (string) — Optional URL turning Hire Me into an anchor link.
+- `bannerText` (string); default: "Currently High On Creativity" — Caption rendered inside the tucked green bottom banner.
+- `showBanner` (boolean); default: true — Toggle visibility of the bottom green status drawer.
+- `theme` ("dark" | "light" | "auto"); default: "dark" — Card surface theme mode.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/developer-card.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

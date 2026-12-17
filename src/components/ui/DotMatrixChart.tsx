@@ -619,7 +619,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
       ctx.restore();
 
       ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.48)' : 'rgba(17, 17, 20, 0.65)';
-      ctx.font = '400 11px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
+      ctx.font = '400 11px "Geist", "Geist Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
       ctx.fillText(thresholdLabel ?? String(effectiveThreshold), padL + plotW + 10, ty);
@@ -642,7 +642,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
 
     if (showXLabels) {
       ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.38)' : 'rgba(17, 17, 20, 0.55)';
-      ctx.font = '400 10px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
+      ctx.font = '400 10px "Geist", "Geist Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textBaseline = 'top';
       for (let t = 0; t <= 4; t += 1) {
         const frac = t / 4;
@@ -701,7 +701,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
   return (
     <div
       className={cx(
-        'w-full select-none overflow-hidden rounded-2xl ring-1 transition-colors duration-200',
+        'w-full select-none font-sans overflow-hidden rounded-2xl ring-1 transition-colors duration-200',
         isDark
           ? 'bg-[#09090b] text-neutral-100 ring-white/[0.08]'
           : 'bg-white text-neutral-900 ring-black/[0.08]',
@@ -719,7 +719,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
             {title && (
               <p
                 className={cx(
-                  'font-mono text-[11px] uppercase tracking-[0.08em]',
+                  'font-sans text-[11px] uppercase tracking-[0.08em]',
                   isDark ? 'text-neutral-400' : 'text-neutral-500',
                 )}
               >
@@ -729,7 +729,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
             <div className="mt-1 flex items-baseline gap-2.5">
               <span
                 className={cx(
-                  'font-mono text-2xl font-semibold tracking-tight tabular-nums',
+                  'font-sans text-2xl font-semibold tracking-tight tabular-nums',
                   isDark ? 'text-neutral-50' : 'text-neutral-900',
                 )}
               >
@@ -738,7 +738,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
               {deltaPercent !== null && (
                 <span
                   className={cx(
-                    'font-mono text-[11px] tabular-nums',
+                    'font-sans text-[11px] tabular-nums',
                     deltaPercent >= 0
                       ? isDark
                         ? 'text-emerald-400'
@@ -755,7 +755,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
               {isInteractive && (
                 <span
                   className={cx(
-                    'font-mono text-[11px] uppercase tracking-[0.06em]',
+                    'font-sans text-[11px] uppercase tracking-[0.06em]',
                     isDark ? 'text-neutral-400' : 'text-neutral-500',
                   )}
                 >
@@ -788,7 +788,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
                       setPinnedX(null);
                     }}
                     className={cx(
-                      'cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] font-medium transition-colors outline-none focus-visible:outline-none focus-visible:ring-2',
+                      'cursor-pointer rounded-full px-2.5 py-1 font-sans text-[11px] font-medium transition-colors outline-none focus-visible:outline-none focus-visible:ring-2',
                       isDark
                         ? 'focus-visible:ring-white/40'
                         : 'focus-visible:ring-neutral-400/70',
@@ -876,7 +876,7 @@ export const DotMatrixChart: React.FC<DotMatrixChartProps> = ({
         {!showSeriesHeader && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-3 font-mono text-[11px] uppercase leading-[1.35] tracking-[0.06em] tabular-nums"
+            className="pointer-events-none absolute top-3 font-sans text-[11px] uppercase leading-[1.35] tracking-[0.06em] tabular-nums"
             style={
               flipLabelLeft
                 ? { right: Math.max(12, width - markerPx + 8), textAlign: 'right' }
