@@ -12,7 +12,7 @@
 
 ## Components Directory
 
-- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 151 animated React components.
+- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 153 animated React components.
 
 ### Component Index
 
@@ -47,6 +47,7 @@
 - [Combobox](https://easyui.site/components/combobox): A searchable select where one highlight glides between options as you move (keyboard or mouse), the match underlines as you type, and the check pops in on selection.
 - [Command Menu](https://easyui.site/components/command-menu): A global keyboard-first command palette with fuzzy filtering, category badges, and keyboard arrow controls.
 - [Context Meter](https://easyui.site/components/context-meter): A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.
+- [Crystal Prompt](https://easyui.site/components/crystal-prompt): An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.
 - [Cursor Follower](https://easyui.site/components/cursor-follower): A smooth spring-based cursor follower with customizable physics, velocity scaling, and custom child icons or badges.
 - [Data Table](https://easyui.site/components/data-table): A sortable, searchable data table with sticky headers, row selection and range selection, animated bulk actions, paging, responsive stacked cards, and ready-made sparkline and delta cells.
 - [Date Picker](https://easyui.site/components/date-picker): A date picker (and date range picker) whose popover pops from the trigger edge with a spring, flips above when there is no room below, lands the selection pill, then closes and hands focus back to the trigger.
@@ -156,6 +157,7 @@
 - [StretchSwitch](https://easyui.site/components/stretch-switch): A toggle switch whose thumb stretches slightly while dragging or pressing, then snaps naturally to its destination via a snappy spring.
 - [Text Scramble Decoder](https://easyui.site/components/text-scramble-decoder): A controlled text reveal that resolves scrambled glyphs into readable copy without changing the text semantics.
 - [Thinking Orb](https://easyui.site/components/thinking-orb): Minimalist monochrome spherical particle vortex with orbital physics, pure black-and-white luminous styling, and 9 cognitive state deformations.
+- [Ticket Booking](https://easyui.site/components/ticket-booking): An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.
 - [Torque Dial](https://easyui.site/components/torque-dial): A rotational control dial with realistic physical angular momentum, velocity tracking, and exponential friction deceleration.
 - [Traffic Card](https://easyui.site/components/traffic-card): A compact traffic block with a count-up visit total, a Day / Week switcher, and a stacked column chart where every channel is its own rounded capsule. Built with hand-written SVG, light and dark themes, and full keyboard support.
 - [Typewriter Button](https://easyui.site/components/typewriter-button): An interactive button that reveals its label character-by-character with optional synthesized mechanical audio feedback.

@@ -1,0 +1,89 @@
+## Task
+
+Install and integrate the EasyUI Ticket Booking component into my project.
+
+An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.
+
+Category: Forms.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/ticket-booking
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { TicketBooking, type TicketBookingSummary } from "@/components/ui/ticket-booking";
+
+export function Demo() {
+  const handleBook = async (summary: TicketBookingSummary) => {
+    console.log("Booked:", summary.formattedSeats, summary.formattedTotal);
+  };
+
+  return (
+    <TicketBooking
+      title="Doomsday"
+      subtitle="Sat 22 Nov · 20:30 · Hall 3"
+      pricePerSeat={12}
+      currency="$"
+      onBook={handleBook}
+    />
+  );
+}
+```
+
+Declared props:
+- `title` (string); default: "Doomsday" — Event, movie, or show heading.
+- `subtitle` (string); default: "Sat 22 Nov · 20:30 · Hall 3" — Secondary date, time, and hall line.
+- `showScreen` (boolean); default: true — Show or hide the curved screen arc above the seat grid.
+- `screenLabel` (string); default: "SCREEN" — Uppercase label centered under the screen curve.
+- `rows` (string[]); default: ['A'..'H'] — Row labels from front to back when generating seats.
+- `columns` (number); default: 12 — Number of seats per row.
+- `aisleAfter` (number | number[]); default: 6 — Column index or indices after which an aisle gap is rendered.
+- `takenSeats` (string[]); default: DEFAULT_TAKEN_SEATS — Seat IDs marked as already occupied (for example ["A1", "B5"]).
+- `seats` (TicketSeat[]); default: undefined — Custom seat matrix with optional per-seat prices and tiers.
+- `selectedSeats` (string[]); default: undefined — Controlled list of selected seat IDs.
+- `defaultSelectedSeats` (string[]); default: ['D4', 'D5', 'D6'] — Initial selected seat IDs when uncontrolled.
+- `onSelectedSeatsChange` ((seats: TicketSeat[]) => void); default: undefined — Fired whenever seat selection changes.
+- `ticketCount` (number); default: undefined — Controlled ticket quantity.
+- `defaultTicketCount` (number); default: 3 — Initial ticket quantity when uncontrolled.
+- `onTicketCountChange` ((count: number) => void); default: undefined — Fired when the ticket stepper quantity changes.
+- `selectionMode` ("contiguous" | "individual"); default: "contiguous" — Whether clicking selects a contiguous block of ticketCount seats or toggles individual seats.
+- `pricePerSeat` (number); default: 12 — Default price per seat.
+- `currency` (string); default: "$" — Currency prefix symbol.
+- `formatPrice` ((amount: number) => string); default: undefined — Optional custom price formatter function.
+- `ctaLabel` (string); default: "Book seats" — Primary checkout button prefix.
+- `onBook` ((summary: TicketBookingSummary) => void | Promise<void>); default: undefined — Async-safe booking callback receiving selected seats, count, and formatted total.
+- `showConfirmation` (boolean); default: true — Displays an inline confirmed ticket summary after booking.
+- `accentColor` (string); default: "#3B82F6" — Accent color applied to selected seats and hover preview highlights.
+- `theme` ("auto" | "light" | "dark"); default: "auto" — Color theme mode synced with Tailwind dark class or forced explicitly.
+- `disabled` (boolean); default: false — Disables seat selection, stepper, and booking actions.
+- `className` (string); default: undefined — Optional Tailwind classes merged onto the outer card.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/ticket-booking.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

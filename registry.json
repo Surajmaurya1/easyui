@@ -687,6 +687,23 @@
       ]
     },
     {
+      "name": "crystal-prompt",
+      "type": "registry:ui",
+      "title": "Crystal Prompt",
+      "description": "An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/CrystalPrompt.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/crystal-prompt.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-follower",
       "type": "registry:ui",
       "title": "Cursor Follower",
@@ -3208,6 +3225,23 @@
           "path": "src/components/ui/ThinkingOrb.tsx",
           "type": "registry:ui",
           "target": "components/ui/thinking-orb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-booking",
+      "type": "registry:ui",
+      "title": "Ticket Booking",
+      "description": "An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/TicketBooking.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ticket-booking.tsx"
         }
       ]
     },

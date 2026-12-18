@@ -1,0 +1,17 @@
+{
+  "name": "crystal-prompt",
+  "type": "registry:ui",
+  "title": "Crystal Prompt",
+  "description": "An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/CrystalPrompt.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/crystal-prompt.tsx"
+    }
+  ]
+}

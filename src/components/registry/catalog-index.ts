@@ -463,6 +463,22 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-12-16"
   },
   {
+    "id": "crystal-prompt",
+    "name": "Crystal Prompt",
+    "tagline": "AI voice & prompt composer with hover-following bottom crystals",
+    "description": "An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.",
+    "category": "Forms",
+    "badges": [
+      "AI",
+      "Canvas",
+      "Hover",
+      "Attachments",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/crystal-prompt",
+    "createdAt": "2026-12-18"
+  },
+  {
     "id": "cursor-follower",
     "name": "Cursor Follower",
     "tagline": "Spring-damped pointer follower with custom icon content",
@@ -2081,6 +2097,21 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/thinking-orb",
     "createdAt": "2026-09-11"
+  },
+  {
+    "id": "ticket-booking",
+    "name": "Ticket Booking",
+    "tagline": "Interactive seat map & ticket booking flow with light/dark support",
+    "description": "An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.",
+    "category": "Forms",
+    "badges": [
+      "Booking",
+      "Interactive",
+      "Accessible",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/ticket-booking",
+    "createdAt": "2026-12-18"
   },
   {
     "id": "torque-dial",

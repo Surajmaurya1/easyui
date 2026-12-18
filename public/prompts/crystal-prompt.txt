@@ -1,0 +1,90 @@
+## Task
+
+Install and integrate the EasyUI Crystal Prompt component into my project.
+
+An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.
+
+Category: Forms.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/crystal-prompt
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { CrystalPrompt, type CrystalPromptSubmit } from "@/components/ui/crystal-prompt";
+
+export function Demo() {
+  const handleSubmit = ({ text, files, model }: CrystalPromptSubmit) => {
+    console.log("Submitted:", { text, files: files.map((f) => f.name), model: model?.id });
+  };
+
+  return (
+    <CrystalPrompt
+      onSubmit={handleSubmit}
+      placeholder="Ask anything..."
+    />
+  );
+}
+```
+
+Declared props:
+- `value` (string); default: undefined — Controlled prompt text value. Omit for uncontrolled mode.
+- `defaultValue` (string); default: "" — Initial text value when uncontrolled.
+- `onChange` ((value: string) => void); default: undefined — Fired whenever the prompt text changes.
+- `onSubmit` ((payload: CrystalPromptSubmit) => void | Promise<void>); default: undefined — Fired with { text, files, model } on Enter or send click.
+- `streaming` (boolean); default: false — Morphs the send control into a stop button while streaming.
+- `onStop` (() => void); default: undefined — Fired when clicking Stop or pressing Escape while streaming.
+- `listening` (boolean); default: undefined — Controlled voice listening state.
+- `defaultListening` (boolean); default: true — Initial listening state when uncontrolled.
+- `onListeningChange` ((listening: boolean) => void); default: undefined — Fired when the microphone toggle changes listening state.
+- `listeningPlaceholder` (string); default: "Listening..." — Placeholder displayed while listening is active.
+- `placeholder` (string); default: "Ask anything..." — Placeholder displayed when listening is paused.
+- `models` (CrystalPromptModel[]); default: DEFAULT_MODELS — Models rendered in the toolbar selector. Pass [] to hide.
+- `model` (string); default: undefined — Controlled active model ID.
+- `defaultModel` (string); default: undefined — Initial model ID when uncontrolled.
+- `onModelChange` ((id: string) => void); default: undefined — Fired when the selected model changes.
+- `allowAttachments` (boolean); default: true — Enables the + file picker, drag-and-drop, and paste attachments.
+- `maxFiles` (number); default: 5 — Maximum number of attached files allowed at once.
+- `maxFileSizeMB` (number); default: 10 — Maximum size per attachment in megabytes.
+- `accept` (string); default: undefined — Accepted file types matching the HTML input accept attribute.
+- `actions` (ReactNode); default: undefined — Extra option buttons placed cleanly in the left toolbar.
+- `onAdd` (() => void); default: undefined — Custom click handler for + (overrides the built-in file picker when provided).
+- `onDismiss` (() => void); default: undefined — Callback fired when clicking the close button with empty input and no files.
+- `palette` ("prism" | "ocean" | "sunset" | "mono" | string[]); default: "prism" — Spectrum preset or custom hex array for the crystal wave.
+- `crystalIntensity` (number); default: 1 — Crystal brightness and density multiplier from 0.2 to 2.
+- `crystalHeight` (number); default: 26 — Base resting height of the bottom crystal wave in pixels.
+- `followHover` (boolean); default: true — Enables the bottom crystals to rise and track the pointer on hover.
+- `theme` ("auto" | "light" | "dark"); default: "auto" — Surface and crystal palette mode synced with Tailwind dark class or forced explicitly.
+- `paused` (boolean); default: false — Pauses the canvas animation loop when true.
+- `disabled` (boolean); default: false — Disables the input field and all action buttons.
+- `className` (string); default: undefined — Optional Tailwind classes merged onto the outer container.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/crystal-prompt.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.
