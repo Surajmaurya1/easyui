@@ -12,13 +12,14 @@
 
 ## Components Directory
 
-- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 151 animated React components.
+- [All Components Catalog](https://easyui.site/components): Browse the full catalog of 155 animated React components.
 
 ### Component Index
 
 - [Activity Feed](https://easyui.site/components/activity-feed): A developer telemetry and audit log stream featuring category filtering, live real-time event simulation with Framer Motion slide insertions, and expandable JSON payloads.
 - [Activity Heatmap](https://easyui.site/components/activity-heatmap): A GitHub-style contribution calendar and weekday-by-hour activity grid with automatic column fitting, quarterly color levels, hover tooltips, and keyboard navigation.
 - [Advanced Data Table](https://easyui.site/components/advanced-data-table): A powerful, accessible data table component with multi-column sorting, faceted filters, global search, row selection, bulk actions, expandable sub-rows, and pagination.
+- [Agenda Card](https://easyui.site/components/agenda-card): A compact calendar and upcoming-events widget featuring a glowing date hero tile, color-coded schedule bars, a blue-glow quick-add button, inline event creation and details, mobile-safe two-column layout, and light/dark theme support.
 - [AI Agent Activity](https://easyui.site/components/ai-agent-activity): A timeline component for tracking AI agent reasoning, tool calls, API queries, database fetches, and execution states with inspectable parameters and results.
 - [AI Image Reveal](https://easyui.site/components/ai-image-reveal): A particle cloud gathers into a finished image, then resolves from a noisy mosaic into a sharp result.
 - [AI Response](https://easyui.site/components/ai-response): A production-ready, accessible AI response component supporting streaming markdown, syntax-styled code blocks, citations, feedback actions, and tool execution status.
@@ -47,6 +48,7 @@
 - [Combobox](https://easyui.site/components/combobox): A searchable select where one highlight glides between options as you move (keyboard or mouse), the match underlines as you type, and the check pops in on selection.
 - [Command Menu](https://easyui.site/components/command-menu): A global keyboard-first command palette with fuzzy filtering, category badges, and keyboard arrow controls.
 - [Context Meter](https://easyui.site/components/context-meter): A proportional context-window meter with interactive breakdown rows, live token inspection, and a built-in compact trigger.
+- [Crystal Prompt](https://easyui.site/components/crystal-prompt): An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.
 - [Cursor Follower](https://easyui.site/components/cursor-follower): A smooth spring-based cursor follower with customizable physics, velocity scaling, and custom child icons or badges.
 - [Data Table](https://easyui.site/components/data-table): A sortable, searchable data table with sticky headers, row selection and range selection, animated bulk actions, paging, responsive stacked cards, and ready-made sparkline and delta cells.
 - [Date Picker](https://easyui.site/components/date-picker): A date picker (and date range picker) whose popover pops from the trigger edge with a spring, flips above when there is no room below, lands the selection pill, then closes and hands focus back to the trigger.
@@ -108,6 +110,7 @@
 - [Notification Stack](https://easyui.site/components/notification-stack): A stacked notification card system with physical spring stacking elevation, swipe-to-dismiss drag, and simulation triggers.
 - [Orbital Loading Ring](https://easyui.site/components/orbital-loading-ring): A lightweight loading indicator with layered rings and orbiting particles that communicate active processing.
 - [OriginDropdown](https://easyui.site/components/origin-dropdown): A dropdown with origin-aware expansion — the menu materializes from the chosen side with a slight scale and an inward translation, so its perceived origin is the trigger edge closest to the menu.
+- [OTP Card](https://easyui.site/components/otp-card): A verification passcode card topped by a live 3D orbital number-sphere simulation inside a hairline ring, complete with accessible multi-box OTP inputs, async verification states, and light/dark theme support.
 - [OTP Input](https://easyui.site/components/otp-input): An accessible one-time-passcode input made of auto-advancing digit boxes, each with a spring-driven pop animation on entry, built with Framer Motion and Tailwind CSS.
 - [Package Box](https://easyui.site/components/package-box): A pure CSS 3D cardboard package box featuring interactive tape-splitting physics, flap-folding choreography, and an animated packing slip that rises out and turns to face the viewer.
 - [Particle Delete](https://easyui.site/components/particle-delete): Premium physics-driven particle dissolution delete animation that rasterizes components into thousands of authentic tiny pixels and disperses them smoothly before state removal.
@@ -156,6 +159,7 @@
 - [StretchSwitch](https://easyui.site/components/stretch-switch): A toggle switch whose thumb stretches slightly while dragging or pressing, then snaps naturally to its destination via a snappy spring.
 - [Text Scramble Decoder](https://easyui.site/components/text-scramble-decoder): A controlled text reveal that resolves scrambled glyphs into readable copy without changing the text semantics.
 - [Thinking Orb](https://easyui.site/components/thinking-orb): Minimalist monochrome spherical particle vortex with orbital physics, pure black-and-white luminous styling, and 9 cognitive state deformations.
+- [Ticket Booking](https://easyui.site/components/ticket-booking): An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.
 - [Torque Dial](https://easyui.site/components/torque-dial): A rotational control dial with realistic physical angular momentum, velocity tracking, and exponential friction deceleration.
 - [Traffic Card](https://easyui.site/components/traffic-card): A compact traffic block with a count-up visit total, a Day / Week switcher, and a stacked column chart where every channel is its own rounded capsule. Built with hand-written SVG, light and dark themes, and full keyboard support.
 - [Typewriter Button](https://easyui.site/components/typewriter-button): An interactive button that reveals its label character-by-character with optional synthesized mechanical audio feedback.

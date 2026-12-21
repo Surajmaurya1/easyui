@@ -74,6 +74,23 @@
       ]
     },
     {
+      "name": "agenda-card",
+      "type": "registry:ui",
+      "title": "Agenda Card",
+      "description": "A compact calendar and upcoming-events widget featuring a glowing date hero tile, color-coded schedule bars, a blue-glow quick-add button, inline event creation and details, mobile-safe two-column layout, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/AgendaCard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/agenda-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "ai-agent-activity",
       "type": "registry:ui",
       "title": "AI Agent Activity",
@@ -683,6 +700,23 @@
           "path": "src/components/ui/ContextMeter.tsx",
           "type": "registry:ui",
           "target": "components/ui/context-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crystal-prompt",
+      "type": "registry:ui",
+      "title": "Crystal Prompt",
+      "description": "An AI voice and text prompt composer featuring an edge-to-edge bottom lattice of pixel-crystals that rise and follow pointer hover, with an auto-growing textarea, attachments, model selector, and light/dark UI.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/CrystalPrompt.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/crystal-prompt.tsx"
         }
       ]
     },
@@ -2096,6 +2130,23 @@
       ]
     },
     {
+      "name": "otp-card",
+      "type": "registry:ui",
+      "title": "OTP Card",
+      "description": "A verification passcode card topped by a live 3D orbital number-sphere simulation inside a hairline ring, complete with accessible multi-box OTP inputs, async verification states, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/OtpCard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/otp-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP Input",
@@ -3208,6 +3259,23 @@
           "path": "src/components/ui/ThinkingOrb.tsx",
           "type": "registry:ui",
           "target": "components/ui/thinking-orb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-booking",
+      "type": "registry:ui",
+      "title": "Ticket Booking",
+      "description": "An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/TicketBooking.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ticket-booking.tsx"
         }
       ]
     },

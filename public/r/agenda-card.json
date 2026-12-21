@@ -1,0 +1,17 @@
+{
+  "name": "agenda-card",
+  "type": "registry:ui",
+  "title": "Agenda Card",
+  "description": "A compact calendar and upcoming-events widget featuring a glowing date hero tile, color-coded schedule bars, a blue-glow quick-add button, inline event creation and details, mobile-safe two-column layout, and light/dark theme support.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/AgendaCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/agenda-card.tsx"
+    }
+  ]
+}

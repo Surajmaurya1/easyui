@@ -935,6 +935,30 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
     load: () => import('./items/lookbook-folder'),
     metadata: { type: 'interactive', description: 'Frosted lookbook folder that opens a store note sheet' },
   },
+  'crystal-prompt': {
+    id: 'crystal-prompt',
+    componentId: 'crystal-prompt',
+    load: () => import('./items/crystal-prompt'),
+    metadata: { type: 'interactive', description: 'Voice prompt bar with hover-following bottom crystals' },
+  },
+  'ticket-booking': {
+    id: 'ticket-booking',
+    componentId: 'ticket-booking',
+    load: () => import('./items/ticket-booking'),
+    metadata: { type: 'interactive', description: 'Interactive cinema and event seat booking card' },
+  },
+  'otp-card': {
+    id: 'otp-card',
+    componentId: 'otp-card',
+    load: () => import('./items/otp-card'),
+    metadata: { type: 'interactive', description: 'OTP verification card with live 3D orbital digit-sphere simulation' },
+  },
+  'agenda-card': {
+    id: 'agenda-card',
+    componentId: 'agenda-card',
+    load: () => import('./items/agenda-card'),
+    metadata: { type: 'interactive', description: 'Glowing date hero widget with interactive upcoming events' },
+  },
 };
 
 // Fast lookup map supporting both primary slugs and aliases

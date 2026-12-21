@@ -1,0 +1,17 @@
+{
+  "name": "ticket-booking",
+  "type": "registry:ui",
+  "title": "Ticket Booking",
+  "description": "An interactive cinema and event seat booking card with ticket quantity stepper, curved screen arc, smart contiguous seat-group hover preview and floating tooltip, live price breakdown, booking confirmation pass, and light/dark theme support.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/TicketBooking.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/ticket-booking.tsx"
+    }
+  ]
+}
