@@ -52,6 +52,22 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-09-21"
   },
   {
+    "id": "agenda-card",
+    "name": "Agenda Card",
+    "tagline": "Glowing date hero widget with interactive upcoming events list",
+    "description": "A compact calendar and upcoming-events widget featuring a glowing date hero tile, color-coded schedule bars, a blue-glow quick-add button, inline event creation and details, mobile-safe two-column layout, and light/dark theme support.",
+    "category": "Feedback",
+    "badges": [
+      "Calendar",
+      "Widget",
+      "Interactive",
+      "Mobile Friendly",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/agenda-card",
+    "createdAt": "2026-12-21"
+  },
+  {
     "id": "ai-agent-activity",
     "name": "AI Agent Activity",
     "tagline": "Real-time AI agent tool call execution trace and reasoning timeline",
@@ -1386,6 +1402,22 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/origin-dropdown",
     "createdAt": "2026-09-03",
     "featured": true
+  },
+  {
+    "id": "otp-card",
+    "name": "OTP Card",
+    "tagline": "OTP verification card with live 3D orbital digit-sphere simulation",
+    "description": "A verification passcode card topped by a live 3D orbital number-sphere simulation inside a hairline ring, complete with accessible multi-box OTP inputs, async verification states, and light/dark theme support.",
+    "category": "Auth",
+    "badges": [
+      "Auth",
+      "OTP",
+      "Canvas",
+      "3D Simulation",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/otp-card",
+    "createdAt": "2026-12-21"
   },
   {
     "id": "otp-input",

@@ -1,0 +1,80 @@
+## Task
+
+Install and integrate the EasyUI Agenda Card component into my project.
+
+A compact calendar and upcoming-events widget featuring a glowing date hero tile, color-coded schedule bars, a blue-glow quick-add button, inline event creation and details, mobile-safe two-column layout, and light/dark theme support.
+
+Category: Feedback.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/agenda-card
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { AgendaCard, type AgendaEvent } from "@/components/ui/agenda-card";
+
+export function Demo() {
+  const handleAdd = (event: AgendaEvent) => {
+    console.log("Added event:", event.title, event.startTime);
+  };
+
+  return (
+    <AgendaCard
+      dateLabel="Oct 30"
+      weekdayLabel="Thursday"
+      glowColor="#2563EB"
+      onAddEvent={handleAdd}
+    />
+  );
+}
+```
+
+Declared props:
+- `dateLabel` (string); default: "Oct 30" — Large date heading displayed in the hero tile.
+- `weekdayLabel` (string); default: "Thursday" — Weekday text shown above the event count.
+- `upcomingLabel` (string); default: "UPCOMING" — Uppercase eyebrow heading above the event list.
+- `eventCountLabel` (string); default: dynamic — Optional override for the computed event count string.
+- `events` (AgendaEvent[]); default: undefined — Controlled list of agenda events.
+- `defaultEvents` (AgendaEvent[]); default: DEFAULT_EVENTS — Initial events list when uncontrolled (6 events; top 3 shown).
+- `onEventsChange` ((events: AgendaEvent[]) => void); default: undefined — Fired whenever an event is added, toggled, or deleted.
+- `onAddEvent` ((event: AgendaEvent) => void); default: undefined — Fired when a new event is submitted via the quick-add form.
+- `onDeleteEvent` ((eventId: string) => void); default: undefined — Fired when an event is removed from the detail panel.
+- `onToggleComplete` ((eventId: string, completed: boolean) => void); default: undefined — Fired when toggling an event between upcoming and done.
+- `onEventClick` ((event: AgendaEvent) => void); default: undefined — Fired when selecting an event row.
+- `onAddClick` (() => void); default: undefined — Optional handler overriding the built-in quick-add view.
+- `maxVisibleEvents` (number); default: 3 — Maximum upcoming events shown in compact widget mode.
+- `glowColor` (string); default: "#2563EB" — Hex accent color driving the bottom horizon glow inside the date tile.
+- `showAddButton` (boolean); default: true — Toggle visibility of the floating blue-glow + button.
+- `allowDelete` (boolean); default: true — Allow removing events from the inline detail view.
+- `theme` ("auto" | "light" | "dark"); default: "auto" — Theme mode synced with Tailwind dark class or forced explicitly.
+- `className` (string); default: undefined — Optional Tailwind classes merged onto the outer widget card.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/agenda-card.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

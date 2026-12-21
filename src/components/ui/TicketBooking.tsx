@@ -828,7 +828,7 @@ export const TicketBooking: React.FC<TicketBookingProps> = ({
                   </span>
                   <div>
                     <p className="text-sm font-semibold">Seats confirmed</p>
-                    <p className={cx('text-[11px] font-mono', mutedText)}>
+                    <p className={cx('text-[11px] font-sans tabular-nums', mutedText)}>
                       Ref {confirmedBooking.reference}
                     </p>
                   </div>

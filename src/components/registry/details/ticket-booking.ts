@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Light & Dark"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/ticket-booking",
-  "installPromptHash": "16775c5ccf81c24c24742cd0a8a4cf297253f9ea3d9d99e5e7589ee2bc57a1c6",
+  "installPromptHash": "55ab135e5ce8361ce6acf0fe84d9e258b75acc993d52623de0771e4e0b9a63f0",
   "features": [
     "Smart contiguous seat-group selection and live hover preview with floating row/seat tooltip pill",
     "Header ticket stepper (- N tickets +) that automatically expands or trims selected seats and recalculates total price",

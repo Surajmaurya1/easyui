@@ -74,6 +74,23 @@
       ]
     },
     {
+      "name": "agenda-card",
+      "type": "registry:ui",
+      "title": "Agenda Card",
+      "description": "A compact calendar and upcoming-events widget featuring a glowing date hero tile, color-coded schedule bars, a blue-glow quick-add button, inline event creation and details, mobile-safe two-column layout, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/AgendaCard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/agenda-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "ai-agent-activity",
       "type": "registry:ui",
       "title": "AI Agent Activity",
@@ -2109,6 +2126,23 @@
           "path": "src/lib/motion-tokens.ts",
           "type": "registry:lib",
           "target": "lib/motion-tokens.ts"
+        }
+      ]
+    },
+    {
+      "name": "otp-card",
+      "type": "registry:ui",
+      "title": "OTP Card",
+      "description": "A verification passcode card topped by a live 3D orbital number-sphere simulation inside a hairline ring, complete with accessible multi-box OTP inputs, async verification states, and light/dark theme support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/OtpCard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/otp-card.tsx"
         }
       ]
     },

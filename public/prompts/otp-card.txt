@@ -1,0 +1,83 @@
+## Task
+
+Install and integrate the EasyUI OTP Card component into my project.
+
+A verification passcode card topped by a live 3D orbital number-sphere simulation inside a hairline ring, complete with accessible multi-box OTP inputs, async verification states, and light/dark theme support.
+
+Category: Auth.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/otp-card
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { OtpCard } from "@/components/ui/otp-card";
+
+export function Demo() {
+  return (
+    <OtpCard
+      length={5}
+      onComplete={async (code) => {
+        await new Promise((r) => setTimeout(r, 900));
+        return code.length === 5;
+      }}
+      onHelpClick={() => console.log("Help clicked")}
+    />
+  );
+}
+```
+
+Declared props:
+- `length` (number); default: 5 — Number of OTP digit input boxes (3 to 8).
+- `value` (string); default: undefined — Controlled OTP code value. Omit for uncontrolled mode.
+- `defaultValue` (string); default: "" — Initial code when uncontrolled.
+- `onChange` ((code: string) => void); default: undefined — Fired whenever any digit changes.
+- `onComplete` ((code: string) => void | boolean | Promise<void | boolean>); default: undefined — Fired once all boxes are filled; return false or reject to enter error state.
+- `status` ("idle" | "verifying" | "success" | "error"); default: undefined — Optional controlled verification status override.
+- `statusMessage` (string); default: undefined — Custom subtitle message for the active state.
+- `title` (string); default: "Enter the code" — Heading displayed beneath the orbital sphere.
+- `description` (string); default: "We sent you a code to your email, please enter to verify your address." — Helper instructions displayed below the title.
+- `helpLabel` (string); default: "Need Help?" — Footer helper prefix text.
+- `helpLinkText` (string); default: "Contact us" — Footer action link label.
+- `helpHref` (string); default: undefined — Optional URL turning the help action into an anchor link.
+- `onHelpClick` (() => void); default: undefined — Callback fired when the help action is clicked.
+- `simulationSpeed` (number); default: 1 — Speed multiplier for the rotating 3D digit sphere (0.2 to 3).
+- `digitCount` (number); default: 260 — Number of simulated moving digits inside the sphere (80 to 420).
+- `orbSize` (number); default: 204 — Diameter of the simulation circle in pixels (130 to 260).
+- `paused` (boolean); default: false — Pause the simulation canvas loop.
+- `autoFocus` (boolean); default: false — Focus the first empty digit box on mount.
+- `disabled` (boolean); default: false — Disable all digit boxes.
+- `theme` ("auto" | "light" | "dark"); default: "auto" — Card surface and simulation contrast mode synced with Tailwind dark class or forced explicitly.
+- `successColor` (string); default: "#22C55E" — Hex accent applied on successful verification.
+- `onReset` (() => void); default: undefined — Callback fired when resetting after success or error.
+- `className` (string); default: undefined — Optional Tailwind classes merged onto the outer card.
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/otp-card.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

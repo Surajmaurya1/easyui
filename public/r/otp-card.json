@@ -1,0 +1,17 @@
+{
+  "name": "otp-card",
+  "type": "registry:ui",
+  "title": "OTP Card",
+  "description": "A verification passcode card topped by a live 3D orbital number-sphere simulation inside a hairline ring, complete with accessible multi-box OTP inputs, async verification states, and light/dark theme support.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/OtpCard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/otp-card.tsx"
+    }
+  ]
+}
