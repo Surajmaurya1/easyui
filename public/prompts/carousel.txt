@@ -1,0 +1,77 @@
+## Task
+
+Install and integrate the EasyUI Carousel component into my project.
+
+A general-purpose carousel for any content. Swipe, drag, or use the arrows and slides glide into place, while the active dot fills up as an autoplay timer.
+
+Category: Motion.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/carousel
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import { Carousel } from "@/components/ui/carousel";
+
+const quotes = [
+  { name: "Maya Chen", text: "We shipped the redesign in a week." },
+  { name: "Leo Martins", text: "The details feel considered." },
+  { name: "Ana Ruiz", text: "Our team stopped arguing about motion." },
+];
+
+export default function Example() {
+  return (
+    <Carousel aria-label="Testimonials" loop autoplay={6000} slideClassName="basis-4/5 sm:basis-1/2">
+      {quotes.map((quote) => (
+        <figure key={quote.name} className="h-full rounded-xl border p-6">
+          <blockquote>{quote.text}</blockquote>
+          <figcaption className="mt-4 text-sm opacity-60">{quote.name}</figcaption>
+        </figure>
+      ))}
+    </Carousel>
+  );
+}
+```
+
+Declared props:
+- `children` (React.ReactNode); default: undefined — Slides; each child becomes one
+- `gap` (number); default: 16 — Space between slides in px
+- `loop` (boolean); default: false — Arrows and autoplay wrap back to the first slide
+- `autoplay` (boolean | number); default: false — Advance automatically; true is 5 seconds, or pass milliseconds
+- `showArrows` (boolean); default: true — Shows previous and next buttons
+- `showDots` (boolean); default: true — Shows the dot navigation
+- `defaultIndex` (number); default: 0 — Slide shown first
+- `onIndexChange` ((index: number) => void); default: undefined — Called when the active stop changes
+- `slideClassName` (string); default: undefined — Class for each slide; sets its width, e.g. basis-4/5 sm:basis-1/2
+- `className` (string); default: undefined — Additional class for the wrapper
+- `aria-label` (string); default: 'Carousel' — Accessible name for the carousel
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/carousel.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

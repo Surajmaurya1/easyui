@@ -1,0 +1,22 @@
+{
+  "name": "carousel",
+  "type": "registry:ui",
+  "title": "Carousel",
+  "description": "A general-purpose carousel for any content. Swipe, drag, or use the arrows and slides glide into place, while the active dot fills up as an autoplay timer.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/Carousel.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/carousel.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

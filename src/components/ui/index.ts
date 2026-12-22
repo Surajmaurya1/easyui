@@ -481,6 +481,15 @@ export type {
   DateRangePickerProps,
 } from './date-picker';
 
+export { KanbanBoard } from './KanbanBoard';
+export type { KanbanBoardProps, KanbanCard, KanbanColumn, KanbanMove } from './KanbanBoard';
+
+export { Carousel } from './Carousel';
+export type { CarouselProps } from './Carousel';
+
+export { MultiSelect } from './MultiSelect';
+export type { MultiSelectProps, MultiSelectOption } from './MultiSelect';
+
 export { Combobox } from './combobox';
 export type {
   ComboboxProps,
