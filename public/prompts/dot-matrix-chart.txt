@@ -25,7 +25,7 @@ No additional package dependencies were detected by the registry sync.
 Import path and example from component metadata:
 
 ```tsx
-import { DotMatrixChart } from "@/components/ui/DotMatrixChart";
+import { DotMatrixChart } from "@/components/ui/dot-matrix-chart";
 
 // 1. Metabolic / decay graph (default)
 export function DecayDemo() {

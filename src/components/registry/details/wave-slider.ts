@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Physics"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/wave-slider",
-  "installPromptHash": "624af94d35a76deb026e62844ca5fda0eb0b09c575c45438dd1cfdb9c1482a7d",
+  "installPromptHash": "8f627bdf97aad3987cc9b483dc359cdf9b8e2bacd9d0d33a4f218f6adefa2ab5",
   "features": [
     "Thumbless row of vertical bars that fill cleanly up to the active value",
     "Drag speed transfers energy to swept bars, creating a physical wake that settles smoothly",
@@ -94,7 +94,7 @@ const component: EasyComponentMeta = {
     "Disables vertical wake scaling when prefers-reduced-motion is enabled."
   ],
   "createdAt": "2026-12-16",
-  "usageCode": "import { useState } from \"react\";\nimport { WaveSlider } from \"@/components/ui/WaveSlider\";\n\nexport function Demo() {\n  const [value, setValue] = useState(50);\n  return <WaveSlider value={value} onChange={setValue} />;\n}",
+  "usageCode": "import { useState } from \"react\";\nimport { WaveSlider } from \"@/components/ui/wave-slider\";\n\nexport function Demo() {\n  const [value, setValue] = useState(50);\n  return <WaveSlider value={value} onChange={setValue} />;\n}",
   "dependencies": [],
   "files": [
     {

@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Framer Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/developer-card",
-  "installPromptHash": "20bede41eedcbf918d356907ee95de2add94532e840eaf64edf1e67cb8cbf0c1",
+  "installPromptHash": "969d364443f18a55a514e056313601f90dd389de034eccd501d3496a5982a325",
   "features": [
     "Tucked bottom creativity status tab with spring hover feedback",
     "One-click Copy Email action with clipboard integration and instant feedback",
@@ -101,7 +101,7 @@ const component: EasyComponentMeta = {
     "Preserves keyboard focus visibility without mouse-click focus outlines."
   ],
   "createdAt": "2026-12-17",
-  "usageCode": "import { DeveloperCard } from \"@/components/ui/DeveloperCard\";\n\nexport function PortfolioHireCard() {\n  return (\n    <DeveloperCard\n      role=\"Developer\"\n      name=\"Suraj Maurya\"\n      email=\"suraj@easyui.site\"\n      hireHref=\"mailto:suraj@easyui.site\"\n    />\n  );\n}",
+  "usageCode": "import { DeveloperCard } from \"@/components/ui/developer-card\";\n\nexport function PortfolioHireCard() {\n  return (\n    <DeveloperCard\n      role=\"Developer\"\n      name=\"Suraj Maurya\"\n      email=\"suraj@easyui.site\"\n      hireHref=\"mailto:suraj@easyui.site\"\n    />\n  );\n}",
   "dependencies": [
     "framer-motion",
     "lucide-react"

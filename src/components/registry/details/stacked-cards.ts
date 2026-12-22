@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Sticky"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/stacked-cards",
-  "installPromptHash": "c968716995f037603d05a8662155e76b2d328ad85133c90c35b59c1670c2c534",
+  "installPromptHash": "0132a4fa74ee6be5e5506095e2ea83cd299f67264b2e409359065af84725c929",
   "features": [
     "Naturally aligned column layout in the initial view",
     "Scroll-driven sticky stacking where cards stack one above another on scroll",
@@ -58,7 +58,7 @@ const component: EasyComponentMeta = {
     "Preserves standard keyboard navigation and browser focus management"
   ],
   "createdAt": "2026-09-12T11:29:47.829Z",
-  "usageCode": "import { StackedCards } from \"@/components/ui/StackedCards\";\n\nexport function Demo() {\n  return (\n    <StackedCards\n      cards={[\n        {\n          id: 1,\n          title: \"Annual letter 2025\",\n          description: \"Explore the latest trends, insights, and stories.\",\n          image: \"https://images.unsplash.com/photo-1497366811353-6870744d04b2\",\n          ctaLabel: \"Read story\",\n        },\n      ]}\n    />\n  );\n}",
+  "usageCode": "import { StackedCards } from \"@/components/ui/stacked-cards\";\n\nexport function Demo() {\n  return (\n    <StackedCards\n      cards={[\n        {\n          id: 1,\n          title: \"Annual letter 2025\",\n          description: \"Explore the latest trends, insights, and stories.\",\n          image: \"https://images.unsplash.com/photo-1497366811353-6870744d04b2\",\n          ctaLabel: \"Read story\",\n        },\n      ]}\n    />\n  );\n}",
   "dependencies": [
     "framer-motion"
   ],

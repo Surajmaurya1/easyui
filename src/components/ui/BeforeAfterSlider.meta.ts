@@ -29,7 +29,7 @@ const meta: EasyUIComponentMeta = {
     'Supports arrow keys, Shift acceleration, PageUp/PageDown, Home, and End.',
     'Honors reduced-motion preferences.',
   ],
-  usageCode: `import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
+  usageCode: `import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 
 const before = {
   src: "/images/loft-before.jpg",

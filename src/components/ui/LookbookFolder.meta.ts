@@ -33,7 +33,7 @@ const meta: EasyUIComponentMeta = {
     'Inside close button provides explicit aria-label and keyboard focus visibility.',
     'Honors prefers-reduced-motion by crossfading instead of 3D perspective swinging.',
   ],
-  usageCode: `import { LookbookFolder } from "@/components/ui/LookbookFolder";
+  usageCode: `import { LookbookFolder } from "@/components/ui/lookbook-folder";
 
 export function WelcomeFolderDemo() {
   return <LookbookFolder message="Welcome to EasyUI" />;

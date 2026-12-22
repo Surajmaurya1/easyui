@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import { ModelPicker, type AIModel } from "@/components/ui/ModelPicker";
+import { ModelPicker, type AIModel } from "@/components/ui/model-picker";
 
 const models: AIModel[] = [
   { id: "claude", name: "Claude", speed: 3, intelligence: 5 },

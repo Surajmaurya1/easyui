@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Reduced Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/wave-transition",
-  "installPromptHash": "c6d9c89192010d12166e1d09da1cfa3028c10276c374e2c6174ac3f48c874d68",
+  "installPromptHash": "f96a0f9b88ee0998fd760db5fb4292893cf33c54faa84419d1c47ae7aaf3c677",
   "features": [
     "Vertical, horizontal, and center-origin wave geometry",
     "Optional source element anchors the reveal to its measured center",
@@ -86,7 +86,7 @@ const component: EasyComponentMeta = {
     "Overlay controls remain interactive above the transitioning views"
   ],
   "createdAt": "2026-11-18",
-  "usageCode": "import { useRef, useState } from \"react\";\nimport { WaveTransition } from \"@/components/ui/WaveTransition\";\n\nexport function Demo() {\n  const [revealed, setRevealed] = useState(false);\n  const triggerRef = useRef<HTMLButtonElement>(null);\n\n  return (\n    <WaveTransition\n      revealed={revealed}\n      revealedContent={<div className=\"grid h-64 place-items-center\">New view</div>}\n      source={triggerRef}\n      palette=\"rainbow\"\n      overlay={(\n        <button ref={triggerRef} onClick={() => setRevealed((value) => !value)}>\n          Toggle view\n        </button>\n      )}\n    >\n      <div className=\"grid h-64 place-items-center\">Current view</div>\n    </WaveTransition>\n  );\n}",
+  "usageCode": "import { useRef, useState } from \"react\";\nimport { WaveTransition } from \"@/components/ui/wave-transition\";\n\nexport function Demo() {\n  const [revealed, setRevealed] = useState(false);\n  const triggerRef = useRef<HTMLButtonElement>(null);\n\n  return (\n    <WaveTransition\n      revealed={revealed}\n      revealedContent={<div className=\"grid h-64 place-items-center\">New view</div>}\n      source={triggerRef}\n      palette=\"rainbow\"\n      overlay={(\n        <button ref={triggerRef} onClick={() => setRevealed((value) => !value)}>\n          Toggle view\n        </button>\n      )}\n    >\n      <div className=\"grid h-64 place-items-center\">Current view</div>\n    </WaveTransition>\n  );\n}",
   "dependencies": [
     "framer-motion"
   ],

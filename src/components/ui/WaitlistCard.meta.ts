@@ -34,7 +34,7 @@ const meta: EasyUIComponentMeta = {
     'Validation feedback uses role="alert" for immediate screen reader announcement.',
     'Honors prefers-reduced-motion by disabling sway and state transition movement.',
   ],
-  usageCode: `import { WaitlistCard } from "@/components/ui/WaitlistCard";
+  usageCode: `import { WaitlistCard } from "@/components/ui/waitlist-card";
 
 export function EarlyAccessWaitlist() {
   return (

@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Framer Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/lookbook-folder",
-  "installPromptHash": "04cf65805661e6776acbc82fb84d37891b2e896ff5171ba6c8f56eb330ed219b",
+  "installPromptHash": "839f1f017f5de62b5d6e5754bde7702ae8027b199a4f56de51b170680c4aad36",
   "features": [
     "Frosted translucent cyan-teal cover with ribbed spine ridges and diagonal light sheen",
     "Metallic wire paperclip and black steel binder clip hardware details",
@@ -92,7 +92,7 @@ const component: EasyComponentMeta = {
     "Honors prefers-reduced-motion by crossfading instead of 3D perspective swinging."
   ],
   "createdAt": "2026-12-17",
-  "usageCode": "import { LookbookFolder } from \"@/components/ui/LookbookFolder\";\n\nexport function WelcomeFolderDemo() {\n  return <LookbookFolder message=\"Welcome to EasyUI\" />;\n}",
+  "usageCode": "import { LookbookFolder } from \"@/components/ui/lookbook-folder\";\n\nexport function WelcomeFolderDemo() {\n  return <LookbookFolder message=\"Welcome to EasyUI\" />;\n}",
   "dependencies": [
     "framer-motion",
     "lucide-react"

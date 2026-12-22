@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/butterfly",
-  "installPromptHash": "269e419e4a6bfd0375a678d050bebec457e963b32fceb226175665b36c30f990",
+  "installPromptHash": "b968c90c0a1561a9ed37b3dd96e35a116b44d23edaca020788b7cf9b9ded22e9",
   "features": [
     "Vector line-art and live-rasterized ASCII wings computed from the same Catmull-Rom wing geometry",
     "Natural flight state machine alternating between flapping bursts, open glides, and slow perches",
@@ -100,7 +100,7 @@ const component: EasyComponentMeta = {
     "Uses IntersectionObserver and visibilitychange to pause rendering off-screen or in hidden tabs"
   ],
   "createdAt": "2026-11-26",
-  "usageCode": "import { Butterfly } from \"@/components/ui/Butterfly\";\n\nexport function Demo() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <Butterfly variant=\"split\" behavior=\"natural\" size={380} />\n    </div>\n  );\n}",
+  "usageCode": "import { Butterfly } from \"@/components/ui/butterfly\";\n\nexport function Demo() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <Butterfly variant=\"split\" behavior=\"natural\" size={380} />\n    </div>\n  );\n}",
   "dependencies": [],
   "files": [
     {

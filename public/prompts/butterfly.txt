@@ -25,7 +25,7 @@ No additional package dependencies were detected by the registry sync.
 Import path and example from component metadata:
 
 ```tsx
-import { Butterfly } from "@/components/ui/Butterfly";
+import { Butterfly } from "@/components/ui/butterfly";
 
 export function Demo() {
   return (

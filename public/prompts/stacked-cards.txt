@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import { StackedCards } from "@/components/ui/StackedCards";
+import { StackedCards } from "@/components/ui/stacked-cards";
 
 export function Demo() {
   return (

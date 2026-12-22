@@ -33,7 +33,7 @@ const meta: EasyUIComponentMeta = {
     'Disables vertical wake scaling when prefers-reduced-motion is enabled.',
   ],
   usageCode: `import { useState } from "react";
-import { WaveSlider } from "@/components/ui/WaveSlider";
+import { WaveSlider } from "@/components/ui/wave-slider";
 
 export function Demo() {
   const [value, setValue] = useState(50);

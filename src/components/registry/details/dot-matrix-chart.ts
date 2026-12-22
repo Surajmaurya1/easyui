@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/dot-matrix-chart",
-  "installPromptHash": "34ce113ad299f44105671337418bac371dbd6f08d9972bf48d9303bab35f5d03",
+  "installPromptHash": "f88e3b80c10877fc37b1e2a2e7b4747eaccde8d157eba548c94e937f04bc22d8",
   "features": [
     "High-contrast light and dark mode palettes that sync automatically with theme changes",
     "Works as an impulse half-life decay chart (`events`) or a multi-range series chart (`data` like 7D / 30D / 1Y)",
@@ -119,7 +119,7 @@ const component: EasyComponentMeta = {
     "Prevents pointer-down focus rings while preserving keyboard focus visibility."
   ],
   "createdAt": "2026-12-16",
-  "usageCode": "import { DotMatrixChart } from \"@/components/ui/DotMatrixChart\";\n\n// 1. Metabolic / decay graph (default)\nexport function DecayDemo() {\n  return <DotMatrixChart />;\n}\n\n// 2. Revenue / analytics graph with ranges\nexport function RevenueDemo({ data }: { data: Record<string, { date: number; value: number }[]> }) {\n  return (\n    <DotMatrixChart\n      title=\"Revenue\"\n      data={data}\n      defaultRange=\"30D\"\n      accentColor=\"#2563EB\"\n      formatValue={(v) => `$${Math.round(v).toLocaleString()}`}\n      showXLabels\n    />\n  );\n}",
+  "usageCode": "import { DotMatrixChart } from \"@/components/ui/dot-matrix-chart\";\n\n// 1. Metabolic / decay graph (default)\nexport function DecayDemo() {\n  return <DotMatrixChart />;\n}\n\n// 2. Revenue / analytics graph with ranges\nexport function RevenueDemo({ data }: { data: Record<string, { date: number; value: number }[]> }) {\n  return (\n    <DotMatrixChart\n      title=\"Revenue\"\n      data={data}\n      defaultRange=\"30D\"\n      accentColor=\"#2563EB\"\n      formatValue={(v) => `$${Math.round(v).toLocaleString()}`}\n      showXLabels\n    />\n  );\n}",
   "dependencies": [],
   "files": [
     {

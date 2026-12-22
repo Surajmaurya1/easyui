@@ -23,7 +23,7 @@ const meta: EasyUIComponentMeta = {
     'Uses aria-expanded state and keyboard activation (Enter/Space/Escape)',
     'Reduced motion replaces 3D transforms with clean opacity transitions',
   ],
-  usageCode: `import { MacOSFolderCards } from "@/components/ui/macos-folder-cards";
+  usageCode: `import { MacOSFolderCards } from "@/components/ui/mac-os-folder-cards";
 
 export function Demo() {
   return (

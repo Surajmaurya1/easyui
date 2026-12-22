@@ -34,7 +34,7 @@ const meta: EasyUIComponentMeta = {
     'Honors prefers-reduced-motion by disabling spring tap and hover transitions.',
     'Preserves keyboard focus visibility without mouse-click focus outlines.',
   ],
-  usageCode: `import { DeveloperCard } from "@/components/ui/DeveloperCard";
+  usageCode: `import { DeveloperCard } from "@/components/ui/developer-card";
 
 export function PortfolioHireCard() {
   return (

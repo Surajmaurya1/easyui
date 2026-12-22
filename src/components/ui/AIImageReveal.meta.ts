@@ -35,7 +35,7 @@ const meta: EasyUIComponentMeta = {
     'Canvas decoration is hidden from assistive technology.',
     'Reduced-motion preferences replace particle animation with a calm fallback.',
   ],
-  usageCode: `import { AIImageReveal } from "@/components/ui/AIImageReveal";\n\nconst imageUrl = "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85";\n\nexport function Demo() {\n  return (\n    <AIImageReveal\n      src={imageUrl}\n      alt="Mountain lake at sunset"\n      prompt="A quiet lake beneath the mountains"\n      aspectRatio={4 / 3}\n    />\n  );\n}`,
+  usageCode: `import { AIImageReveal } from "@/components/ui/ai-image-reveal";\n\nconst imageUrl = "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85";\n\nexport function Demo() {\n  return (\n    <AIImageReveal\n      src={imageUrl}\n      alt="Mountain lake at sunset"\n      prompt="A quiet lake beneath the mountains"\n      aspectRatio={4 / 3}\n    />\n  );\n}`,
 };
 
 export default meta;

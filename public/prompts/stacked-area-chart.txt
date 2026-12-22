@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import { StackedAreaChart } from "@/components/ui/StackedAreaChart";
+import { StackedAreaChart } from "@/components/ui/stacked-area-chart";
 
 export function PortfolioBalanceDemo() {
   return (

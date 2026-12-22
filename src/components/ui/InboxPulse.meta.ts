@@ -38,7 +38,7 @@ const meta: EasyUIComponentMeta = {
     'All automation toggles use native button role="switch" with aria-checked and associated labels.',
     'Honors prefers-reduced-motion by disabling spring and bar fill transitions.',
   ],
-  usageCode: `import { InboxPulse } from "@/components/ui/InboxPulse";
+  usageCode: `import { InboxPulse } from "@/components/ui/inbox-pulse";
 
 export function EmailWorkspaceDemo() {
   return (

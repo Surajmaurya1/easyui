@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Framer Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/context-meter",
-  "installPromptHash": "a4914ed8dd2d46282b2b0fb794f7452028e15353803997f270ee9c62a32c45cd",
+  "installPromptHash": "ed202e1511a7a59ef27ea038df6feb064c5429c6f89685c03f3a7c46dd042016",
   "features": [
     "Spring-animated headline readout with remaining capacity summary",
     "Sleek proportional segmented bar with circular-dot two-column breakdown",
@@ -81,7 +81,7 @@ const component: EasyComponentMeta = {
     "Honors prefers-reduced-motion by disabling spring transitions."
   ],
   "createdAt": "2026-12-16",
-  "usageCode": "import { ContextMeter } from \"@/components/ui/ContextMeter\";\n\nconst breakdown = [\n  { label: \"Chat\", tokens: 96400 },\n  { label: \"Files\", tokens: 42800 },\n  { label: \"Tools\", tokens: 18200 },\n  { label: \"System\", tokens: 10400 },\n  { label: \"Memory\", tokens: 7800 },\n];\n\nexport function Demo() {\n  return <ContextMeter total={200000} breakdown={breakdown} onCompact={() => {}} />;\n}",
+  "usageCode": "import { ContextMeter } from \"@/components/ui/context-meter\";\n\nconst breakdown = [\n  { label: \"Chat\", tokens: 96400 },\n  { label: \"Files\", tokens: 42800 },\n  { label: \"Tools\", tokens: 18200 },\n  { label: \"System\", tokens: 10400 },\n  { label: \"Memory\", tokens: 7800 },\n];\n\nexport function Demo() {\n  return <ContextMeter total={200000} breakdown={breakdown} onCompact={() => {}} />;\n}",
   "dependencies": [
     "framer-motion"
   ],

@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Framer Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/waitlist-card",
-  "installPromptHash": "53a4e8cee77db40f3a00a56672b7c49f725db3f2b05d54076df82a5d8d6a8390",
+  "installPromptHash": "35b0b176df3ae734f6c1c980074a67f23964f8bf53c4ee5eb5e6413bfb2f26a8",
   "features": [
     "Lanyard ribbon and punched pill slot styling with subtle hover spring motion",
     "Full name, email format, and terms agreement validation with async submit state",
@@ -95,7 +95,7 @@ const component: EasyComponentMeta = {
     "Honors prefers-reduced-motion by disabling sway and state transition movement."
   ],
   "createdAt": "2026-12-17",
-  "usageCode": "import { WaitlistCard } from \"@/components/ui/WaitlistCard\";\n\nexport function EarlyAccessWaitlist() {\n  return (\n    <WaitlistCard\n      onSubmit={async ({ fullName, email }) => {\n        console.log(\"Joined waitlist:\", fullName, email);\n      }}\n    />\n  );\n}",
+  "usageCode": "import { WaitlistCard } from \"@/components/ui/waitlist-card\";\n\nexport function EarlyAccessWaitlist() {\n  return (\n    <WaitlistCard\n      onSubmit={async ({ fullName, email }) => {\n        console.log(\"Joined waitlist:\", fullName, email);\n      }}\n    />\n  );\n}",
   "dependencies": [
     "framer-motion",
     "lucide-react"
