@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Interactive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/stacked-area-chart",
-  "installPromptHash": "141002fcc3bfe2ff8428134582ef6f0333b51d24c9fad3488607d5ab66624bc0",
+  "installPromptHash": "17fa04973f3406830a2fa59ddd3dc36a1d752e5897fb31d7a23cdd8d0164ed3e",
   "features": [
     "Multi-series stacked area bands supporting both crisp segments and smooth curves",
     "Interactive asset filter chips that dynamically re-stack layers and recalculate KPI totals",
@@ -106,7 +106,7 @@ const component: EasyComponentMeta = {
     "Honors prefers-reduced-motion by disabling spring and reveal animations."
   ],
   "createdAt": "2026-12-17",
-  "usageCode": "import { StackedAreaChart } from \"@/components/ui/StackedAreaChart\";\n\nexport function PortfolioBalanceDemo() {\n  return (\n    <div className=\"mx-auto w-full max-w-2xl\">\n      <StackedAreaChart title=\"Balance\" defaultRange=\"7d\" />\n    </div>\n  );\n}",
+  "usageCode": "import { StackedAreaChart } from \"@/components/ui/stacked-area-chart\";\n\nexport function PortfolioBalanceDemo() {\n  return (\n    <div className=\"mx-auto w-full max-w-2xl\">\n      <StackedAreaChart title=\"Balance\" defaultRange=\"7d\" />\n    </div>\n  );\n}",
   "dependencies": [
     "framer-motion"
   ],

@@ -26,7 +26,7 @@ Import path and example from component metadata:
 
 ```tsx
 import { useState } from "react";
-import { WaveSlider } from "@/components/ui/WaveSlider";
+import { WaveSlider } from "@/components/ui/wave-slider";
 
 export function Demo() {
   const [value, setValue] = useState(50);

@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import { StoryCards } from "@/components/ui/StoryCard";
+import { StoryCards } from "@/components/ui/story-card";
 
 export function Demo() {
   return (

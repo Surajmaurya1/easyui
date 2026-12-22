@@ -30,7 +30,7 @@ const meta: EasyUIComponentMeta = {
     'Exposes listbox, option, dialog, and live status semantics.',
     'Honors reduced-motion preferences.',
   ],
-  usageCode: `import { ModelPicker, type AIModel } from "@/components/ui/ModelPicker";\n\nconst models: AIModel[] = [\n  { id: "claude", name: "Claude", speed: 3, intelligence: 5 },\n  { id: "claude-haiku", name: "Claude Haiku", speed: 5, intelligence: 2 },\n  { id: "gemini-pro", name: "Gemini Pro", speed: 4, intelligence: 5 },\n  { id: "gemini-flash", name: "Gemini Flash", speed: 5, intelligence: 3 },\n  { id: "gpt", name: "GPT", speed: 3, intelligence: 5 },\n  { id: "gpt-mini", name: "GPT Mini", speed: 5, intelligence: 2 },\n];\n\nexport function Demo() {\n  return <ModelPicker models={models} defaultValue="gpt" />;\n}`,
+  usageCode: `import { ModelPicker, type AIModel } from "@/components/ui/model-picker";\n\nconst models: AIModel[] = [\n  { id: "claude", name: "Claude", speed: 3, intelligence: 5 },\n  { id: "claude-haiku", name: "Claude Haiku", speed: 5, intelligence: 2 },\n  { id: "gemini-pro", name: "Gemini Pro", speed: 4, intelligence: 5 },\n  { id: "gemini-flash", name: "Gemini Flash", speed: 5, intelligence: 3 },\n  { id: "gpt", name: "GPT", speed: 3, intelligence: 5 },\n  { id: "gpt-mini", name: "GPT Mini", speed: 5, intelligence: 2 },\n];\n\nexport function Demo() {\n  return <ModelPicker models={models} defaultValue="gpt" />;\n}`,
 };
 
 export default meta;

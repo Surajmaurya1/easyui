@@ -27,7 +27,7 @@ const meta: EasyUIComponentMeta = {
     'Uses semantic section and article elements',
     'Preserves standard keyboard navigation and browser focus management',
   ],
-  usageCode: `import { StackedCards } from "@/components/ui/StackedCards";
+  usageCode: `import { StackedCards } from "@/components/ui/stacked-cards";
 
 export function Demo() {
   return (

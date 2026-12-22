@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion, lucide-react.
 Import path and example from component metadata:
 
 ```tsx
-import { DeveloperCard } from "@/components/ui/DeveloperCard";
+import { DeveloperCard } from "@/components/ui/developer-card";
 
 export function PortfolioHireCard() {
   return (

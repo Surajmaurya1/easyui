@@ -36,7 +36,7 @@ const meta: EasyUIComponentMeta = {
     'Filter pills use aria-pressed and the following toggle uses role="switch" with aria-checked.',
     'Honors prefers-reduced-motion by disabling spring and reveal animations.',
   ],
-  usageCode: `import { StackedAreaChart } from "@/components/ui/StackedAreaChart";
+  usageCode: `import { StackedAreaChart } from "@/components/ui/stacked-area-chart";
 
 export function PortfolioBalanceDemo() {
   return (

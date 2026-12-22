@@ -724,6 +724,24 @@ export const PREVIEW_REGISTRY: Record<string, ComponentPreviewDefinition> = {
     load: () => import('./items/combobox'),
     metadata: { type: 'interactive' },
   },
+  'multi-select': {
+    id: 'multi-select',
+    componentId: 'multi-select',
+    load: () => import('./items/multi-select'),
+    metadata: { type: 'interactive' },
+  },
+  'kanban-board': {
+    id: 'kanban-board',
+    componentId: 'kanban-board',
+    load: () => import('./items/kanban-board'),
+    metadata: { type: 'interactive' },
+  },
+  'carousel': {
+    id: 'carousel',
+    componentId: 'carousel',
+    load: () => import('./items/carousel'),
+    metadata: { type: 'interactive' },
+  },
   'sheet': {
     id: 'sheet',
     componentId: 'sheet',

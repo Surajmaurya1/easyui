@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Framer Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/model-picker",
-  "installPromptHash": "4d4e96bb024ce34f82edc9aee17c080a2e8357f5e0edaf48b0b1dc71f7b9b7fd",
+  "installPromptHash": "8f39a61bb42d5d54604d842e31e81848cb776bdf65f89315712c71a2600b5b08",
   "features": [
     "Desktop popover and mobile bottom sheet layouts",
     "Provider grouping, model search, tags, and capability indicators",
@@ -75,7 +75,7 @@ const component: EasyComponentMeta = {
     "Honors reduced-motion preferences."
   ],
   "createdAt": "2026-11-23",
-  "usageCode": "import { ModelPicker, type AIModel } from \"@/components/ui/ModelPicker\";\n\nconst models: AIModel[] = [\n  { id: \"claude\", name: \"Claude\", speed: 3, intelligence: 5 },\n  { id: \"claude-haiku\", name: \"Claude Haiku\", speed: 5, intelligence: 2 },\n  { id: \"gemini-pro\", name: \"Gemini Pro\", speed: 4, intelligence: 5 },\n  { id: \"gemini-flash\", name: \"Gemini Flash\", speed: 5, intelligence: 3 },\n  { id: \"gpt\", name: \"GPT\", speed: 3, intelligence: 5 },\n  { id: \"gpt-mini\", name: \"GPT Mini\", speed: 5, intelligence: 2 },\n];\n\nexport function Demo() {\n  return <ModelPicker models={models} defaultValue=\"gpt\" />;\n}",
+  "usageCode": "import { ModelPicker, type AIModel } from \"@/components/ui/model-picker\";\n\nconst models: AIModel[] = [\n  { id: \"claude\", name: \"Claude\", speed: 3, intelligence: 5 },\n  { id: \"claude-haiku\", name: \"Claude Haiku\", speed: 5, intelligence: 2 },\n  { id: \"gemini-pro\", name: \"Gemini Pro\", speed: 4, intelligence: 5 },\n  { id: \"gemini-flash\", name: \"Gemini Flash\", speed: 5, intelligence: 3 },\n  { id: \"gpt\", name: \"GPT\", speed: 3, intelligence: 5 },\n  { id: \"gpt-mini\", name: \"GPT Mini\", speed: 5, intelligence: 2 },\n];\n\nexport function Demo() {\n  return <ModelPicker models={models} defaultValue=\"gpt\" />;\n}",
   "dependencies": [
     "framer-motion"
   ],

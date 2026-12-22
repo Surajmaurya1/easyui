@@ -34,7 +34,7 @@ const meta: EasyUIComponentMeta = {
     'Honors prefers-reduced-motion by rendering a calm static resting pose',
     'Uses IntersectionObserver and visibilitychange to pause rendering off-screen or in hidden tabs',
   ],
-  usageCode: `import { Butterfly } from "@/components/ui/Butterfly";
+  usageCode: `import { Butterfly } from "@/components/ui/butterfly";
 
 export function Demo() {
   return (

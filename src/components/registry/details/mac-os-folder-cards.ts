@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Minimal"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/mac-os-folder-cards",
-  "installPromptHash": "065615c54ffb88f16578dae9d878b9dcaaaa08ada61722f2e7b09db809e638d5",
+  "installPromptHash": "1009d641db0dc08916cc684e23265e8e0ee32e7e507a7257e1080a730a559e6c",
   "features": [
     "Porcelain-white macOS folder silhouette with 3D flap hinge and cards peeking from pocket",
     "Interactive hover parallax lifts cards and tilts folder flap in 3D perspective",
@@ -54,7 +54,7 @@ const component: EasyComponentMeta = {
     "Reduced motion replaces 3D transforms with clean opacity transitions"
   ],
   "createdAt": "2026-08-28",
-  "usageCode": "import { MacOSFolderCards } from \"@/components/ui/macos-folder-cards\";\n\nexport function Demo() {\n  return (\n    <MacOSFolderCards\n      folderTitle=\"Components\"\n      folderCategory=\"Pipeline\"\n      items={[\n        { id: '1', title: 'Registry Sync', description: 'Catalog reacts to source changes.', meta: '01' },\n        { id: '2', title: 'SEO Audit', description: 'Metadata verified before release.', meta: '02' },\n      ]}\n    />\n  );\n}",
+  "usageCode": "import { MacOSFolderCards } from \"@/components/ui/mac-os-folder-cards\";\n\nexport function Demo() {\n  return (\n    <MacOSFolderCards\n      folderTitle=\"Components\"\n      folderCategory=\"Pipeline\"\n      items={[\n        { id: '1', title: 'Registry Sync', description: 'Catalog reacts to source changes.', meta: '01' },\n        { id: '2', title: 'SEO Audit', description: 'Metadata verified before release.', meta: '02' },\n      ]}\n    />\n  );\n}",
   "dependencies": [
     "framer-motion",
     "lucide-react"

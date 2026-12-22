@@ -97,7 +97,7 @@ const meta: EasyUIComponentMeta = {
     'Uses descriptive image alt text for story images',
     'Maintains visible focus states for interactive elements',
   ],
-  usageCode: `import { StoryCards } from "@/components/ui/StoryCard";
+  usageCode: `import { StoryCards } from "@/components/ui/story-card";
 
 export function Demo() {
   return (

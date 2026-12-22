@@ -1,0 +1,83 @@
+## Task
+
+Install and integrate the EasyUI Multi Select component into my project.
+
+A searchable multi-select and tags input. Picked values spring in as removable chips, the rest reflow around them, and the field grows smoothly as chips wrap.
+
+Category: Forms.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/multi-select
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import * as React from "react";
+import { MultiSelect, type MultiSelectOption } from "@/components/ui/multi-select";
+
+const skills: MultiSelectOption[] = [
+  { value: "react", label: "React" },
+  { value: "typescript", label: "TypeScript" },
+  { value: "figma", label: "Figma", keywords: ["design"] },
+  { value: "node", label: "Node.js" },
+];
+
+export default function Example() {
+  const [value, setValue] = React.useState(["react", "typescript"]);
+
+  return (
+    <MultiSelect
+      options={skills}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Add skills"
+      creatable
+      max={6}
+    />
+  );
+}
+```
+
+Declared props:
+- `options` (MultiSelectOption[]); default: [] — Options with value, label, description, icon, keywords, disabled. Omit for a pure tags input
+- `value` (string[]); default: undefined — Controlled selected values
+- `defaultValue` (string[]); default: [] — Initial values (uncontrolled)
+- `onValueChange` ((value: string[]) => void); default: undefined — Selection change callback
+- `creatable` (boolean); default: false — Allows adding values that are not in options
+- `max` (number); default: undefined — Maximum number of selected values
+- `placeholder` (string); default: 'Select…' — Shown while nothing is selected
+- `emptyText` (string); default: 'No results.' — Empty state message
+- `disabled` (boolean); default: false — Disables the whole field
+- `name` (string); default: undefined — Form field name; submits one hidden input per value
+- `id` (string); default: undefined — Id of the text input, for a label htmlFor
+- `className` (string); default: undefined — Additional class for the wrapper (set width, e.g. w-96)
+- `aria-label` (string); default: placeholder — Accessible name when there is no visible label
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/multi-select.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

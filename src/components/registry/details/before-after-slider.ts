@@ -15,7 +15,7 @@ const component: EasyComponentMeta = {
     "Framer Motion"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/before-after-slider",
-  "installPromptHash": "dffc16533232919190198f890eda965f7caa372e3932127744ad91b871933299",
+  "installPromptHash": "d291f5eb1086e4fdc6464c58271032ba0e485f7e10c8a54af6721a670e0ba499",
   "features": [
     "Horizontal and vertical comparison with aligned image layers",
     "Hairline divider and tactile handle with spring feedback",
@@ -76,7 +76,7 @@ const component: EasyComponentMeta = {
     "Honors reduced-motion preferences."
   ],
   "createdAt": "2026-12-16",
-  "usageCode": "import { BeforeAfterSlider } from \"@/components/ui/BeforeAfterSlider\";\n\nconst before = {\n  src: \"/images/loft-before.jpg\",\n  alt: \"Interior before retouching\",\n  label: \"Before\",\n  imageClassName: \"saturate-50 brightness-90\",\n};\n\nconst after = {\n  src: \"/images/loft-after.jpg\",\n  alt: \"Interior after retouching\",\n  label: \"After\",\n};\n\nexport function Demo() {\n  return <BeforeAfterSlider before={before} after={after} />;\n}",
+  "usageCode": "import { BeforeAfterSlider } from \"@/components/ui/before-after-slider\";\n\nconst before = {\n  src: \"/images/loft-before.jpg\",\n  alt: \"Interior before retouching\",\n  label: \"Before\",\n  imageClassName: \"saturate-50 brightness-90\",\n};\n\nconst after = {\n  src: \"/images/loft-after.jpg\",\n  alt: \"Interior after retouching\",\n  label: \"After\",\n};\n\nexport function Demo() {\n  return <BeforeAfterSlider before={before} after={after} />;\n}",
   "dependencies": [
     "framer-motion"
   ],

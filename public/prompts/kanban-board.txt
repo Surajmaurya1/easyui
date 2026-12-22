@@ -1,0 +1,75 @@
+## Task
+
+Install and integrate the EasyUI Kanban Board component into my project.
+
+A drag-and-drop board of columns and cards. Lifted cards lean into the direction you throw them, the others spring aside to make room, and the card settles into its slot when you let go.
+
+Category: Motion.
+
+## Before you change anything
+
+Inspect the framework and version, package manager, TypeScript configuration, styling setup and Tailwind version, UI conventions, animation libraries, path aliases, and existing providers. Reuse what exists. Do not assume a fresh project or overwrite configuration.
+
+## Compatibility check
+
+Compare the project with requirements declared by the component. The available metadata does not declare framework, React, Tailwind, or animation-library version requirements; inspect the source and docs. If incompatible, stop and explain before risky changes. Never silently make major upgrades.
+
+## Install
+
+npx shadcn@latest add Surajmaurya1/easyui/kanban-board
+
+Dependencies (install only those missing): framer-motion, lucide-react.
+
+## Usage
+
+Import path and example from component metadata:
+
+```tsx
+import * as React from "react";
+import { KanbanBoard, type KanbanCard } from "@/components/ui/kanban-board";
+
+const columns = [
+  { id: "todo", title: "To do", color: "#a3a3a3" },
+  { id: "doing", title: "In progress", color: "#f59e0b", limit: 3 },
+  { id: "done", title: "Done", color: "#22c55e" },
+];
+
+export default function Example() {
+  const [cards, setCards] = React.useState<KanbanCard[]>([
+    { id: "1", columnId: "todo", title: "Write release notes", tags: ["Docs"] },
+    { id: "2", columnId: "todo", title: "Audit color contrast" },
+    { id: "3", columnId: "doing", title: "Fix checkout redirect", tags: ["Bug"] },
+  ]);
+
+  return <KanbanBoard columns={columns} cards={cards} onCardsChange={setCards} />;
+}
+```
+
+Declared props:
+- `columns` (KanbanColumn[]); default: undefined — Columns with id, title, and optional color and limit
+- `cards` (KanbanCard[]); default: undefined — Controlled cards in display order; columnId places each one
+- `defaultCards` (KanbanCard[]); default: [] — Initial cards (uncontrolled)
+- `onCardsChange` ((cards: KanbanCard[]) => void); default: undefined — Called with the new card list after a move
+- `onCardMove` ((move: KanbanMove) => void); default: undefined — Called with cardId, from, to, and index; handy for saving a single move
+- `onAddCard` ((columnId: string) => void); default: undefined — Shows an add button in each column header
+- `renderCard` ((card: KanbanCard) => React.ReactNode); default: undefined — Replaces the card content
+- `emptyText` (string); default: 'Drop cards here' — Shown in empty columns
+- `className` (string); default: undefined — Additional class for the wrapper
+- `columnClassName` (string); default: undefined — Class for each column; sets its minimum width, e.g. min-w-72
+- `aria-label` (string); default: 'Kanban board' — Accessible name for the board
+
+## Unverified items
+
+Required setup, peer/optional dependencies, registry dependencies, customization hooks, variants, theme tokens, and limitations are not fully declared in the available metadata. Read the component source and docs to resolve only what applies. Source: https://easyui.site/r/kanban-board.json
+
+## Rules for you (the agent)
+
+Keep the diff minimal, follow the project code style, avoid unrelated refactors, and do not claim success without running checks.
+
+## Verify
+
+Run the project typecheck, lint, and build commands. Confirm imports resolve, the component renders, and key interactions work. Fix errors.
+
+## Report
+
+Report files created or modified, dependencies installed, configuration changes, commands run and results, and remaining manual steps.

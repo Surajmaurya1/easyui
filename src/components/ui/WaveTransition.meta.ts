@@ -32,7 +32,7 @@ const meta: EasyUIComponentMeta = {
     'Overlay controls remain interactive above the transitioning views',
   ],
   usageCode: `import { useRef, useState } from "react";
-import { WaveTransition } from "@/components/ui/WaveTransition";
+import { WaveTransition } from "@/components/ui/wave-transition";
 
 export function Demo() {
   const [revealed, setRevealed] = useState(false);

@@ -392,6 +392,21 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-09-08"
   },
   {
+    "id": "carousel",
+    "name": "Carousel",
+    "tagline": "Swipeable slides with snap, arrows & timer dots",
+    "description": "A general-purpose carousel for any content. Swipe, drag, or use the arrows and slides glide into place, while the active dot fills up as an autoplay timer.",
+    "category": "Motion",
+    "badges": [
+      "Any Content",
+      "Touch & Drag",
+      "Autoplay",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/carousel",
+    "createdAt": "2026-12-22"
+  },
+  {
     "id": "chat",
     "name": "Chat",
     "tagline": "Production-ready conversation interface with history sidebar and composer",
@@ -1020,6 +1035,21 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     "createdAt": "2026-08-24"
   },
   {
+    "id": "kanban-board",
+    "name": "Kanban Board",
+    "tagline": "Drag-and-drop columns with cards that make room",
+    "description": "A drag-and-drop board of columns and cards. Lifted cards lean into the direction you throw them, the others spring aside to make room, and the card settles into its slot when you let go.",
+    "category": "Motion",
+    "badges": [
+      "Drag & Drop",
+      "Touch Friendly",
+      "Keyboard Friendly",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/kanban-board",
+    "createdAt": "2026-12-22"
+  },
+  {
     "id": "liquid-ripple-button",
     "name": "Liquid Ripple Button",
     "tagline": "Pointer-origin liquid press feedback",
@@ -1297,6 +1327,21 @@ export const CATALOG_INDEX: ComponentCatalogIndex[] = [
     ],
     "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/morphing-shape-loader",
     "createdAt": "2026-09-02"
+  },
+  {
+    "id": "multi-select",
+    "name": "Multi Select",
+    "tagline": "Searchable multi-select with springy chips & tags",
+    "description": "A searchable multi-select and tags input. Picked values spring in as removable chips, the rest reflow around them, and the field grows smoothly as chips wrap.",
+    "category": "Forms",
+    "badges": [
+      "Layout Springs",
+      "Keyboard Friendly",
+      "Creatable Tags",
+      "Light & Dark"
+    ],
+    "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/multi-select",
+    "createdAt": "2026-12-22"
   },
   {
     "id": "neon-edge-button",

@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import { ContextMeter } from "@/components/ui/ContextMeter";
+import { ContextMeter } from "@/components/ui/context-meter";
 
 const breakdown = [
   { label: "Chat", tokens: 96400 },

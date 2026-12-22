@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "Responsive"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/inbox-pulse",
-  "installPromptHash": "8b774e53a3d328aa3c6ad3d32c967905045681d745205ff77710d91a33099815",
+  "installPromptHash": "b6641cc3dfac8cdd09eeebbe4df35c626be71f3122fb018ab7044870355dff58",
   "features": [
     "Interactive 24-hour radial bar dial showing received volume, reply notches, peak window, and live clock needle",
     "View switcher dropdown, sortable Waiting On You queue, and 7-day Inbox Zero streak tracker",
@@ -116,7 +116,7 @@ const component: EasyComponentMeta = {
     "Honors prefers-reduced-motion by disabling spring and bar fill transitions."
   ],
   "createdAt": "2026-12-17",
-  "usageCode": "import { InboxPulse } from \"@/components/ui/InboxPulse\";\n\nexport function EmailWorkspaceDemo() {\n  return (\n    <div className=\"mx-auto w-full max-w-3xl\">\n      <InboxPulse\n        onRunAction={(action) => console.log(\"Run:\", action.label)}\n        onToggleAutomation={(id, enabled) => console.log(id, enabled)}\n      />\n    </div>\n  );\n}",
+  "usageCode": "import { InboxPulse } from \"@/components/ui/inbox-pulse\";\n\nexport function EmailWorkspaceDemo() {\n  return (\n    <div className=\"mx-auto w-full max-w-3xl\">\n      <InboxPulse\n        onRunAction={(action) => console.log(\"Run:\", action.label)}\n        onToggleAutomation={(id, enabled) => console.log(id, enabled)}\n      />\n    </div>\n  );\n}",
   "dependencies": [
     "framer-motion",
     "lucide-react"

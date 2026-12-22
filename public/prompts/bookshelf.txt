@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import Bookshelf, { type BookItem } from "@/components/ui/Bookshelf";
+import Bookshelf, { type BookItem } from "@/components/ui/bookshelf";
 
 const books: BookItem[] = [
   { id: "gatsby", title: "The Great Gatsby", author: "F. Scott Fitzgerald", color: "#1f3d36" },

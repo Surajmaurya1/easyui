@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion.
 Import path and example from component metadata:
 
 ```tsx
-import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
+import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 
 const before = {
   src: "/images/loft-before.jpg",

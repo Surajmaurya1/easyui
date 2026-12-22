@@ -29,7 +29,7 @@ const meta: EasyUIComponentMeta = {
     'Each book exposes its open state with aria-expanded and a descriptive accessible label.',
     'Reduced-motion preferences disable animated transitions.',
   ],
-  usageCode: `import Bookshelf, { type BookItem } from "@/components/ui/Bookshelf";
+  usageCode: `import Bookshelf, { type BookItem } from "@/components/ui/bookshelf";
 
 const books: BookItem[] = [
   { id: "gatsby", title: "The Great Gatsby", author: "F. Scott Fitzgerald", color: "#1f3d36" },

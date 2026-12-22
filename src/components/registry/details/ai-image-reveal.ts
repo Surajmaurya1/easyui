@@ -16,7 +16,7 @@ const component: EasyComponentMeta = {
     "AI UI"
   ],
   "cliCommand": "npx shadcn@latest add Surajmaurya1/easyui/ai-image-reveal",
-  "installPromptHash": "78c0fede832a4e68d19b760f4d2c9c04a49d093a51831f71e6eb051f08f23b27",
+  "installPromptHash": "634c6ea256a76f5c84315e43b13f9435637571565ea59faabe1dbc7dea2ff414",
   "features": [
     "Animated idle particles while an image is generating",
     "Particles gather into image colors before the image resolves",
@@ -105,7 +105,7 @@ const component: EasyComponentMeta = {
     "Reduced-motion preferences replace particle animation with a calm fallback."
   ],
   "createdAt": "2026-11-20",
-  "usageCode": "import { AIImageReveal } from \"@/components/ui/AIImageReveal\";\n\nconst imageUrl = \"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85\";\n\nexport function Demo() {\n  return (\n    <AIImageReveal\n      src={imageUrl}\n      alt=\"Mountain lake at sunset\"\n      prompt=\"A quiet lake beneath the mountains\"\n      aspectRatio={4 / 3}\n    />\n  );\n}",
+  "usageCode": "import { AIImageReveal } from \"@/components/ui/ai-image-reveal\";\n\nconst imageUrl = \"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85\";\n\nexport function Demo() {\n  return (\n    <AIImageReveal\n      src={imageUrl}\n      alt=\"Mountain lake at sunset\"\n      prompt=\"A quiet lake beneath the mountains\"\n      aspectRatio={4 / 3}\n    />\n  );\n}",
   "dependencies": [
     "framer-motion",
     "lucide-react"

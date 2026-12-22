@@ -37,7 +37,7 @@ const meta: EasyUIComponentMeta = {
     'Supports Left/Right arrow scrubbing (Shift for larger steps) and Escape to unpin.',
     'Prevents pointer-down focus rings while preserving keyboard focus visibility.',
   ],
-  usageCode: `import { DotMatrixChart } from "@/components/ui/DotMatrixChart";
+  usageCode: `import { DotMatrixChart } from "@/components/ui/dot-matrix-chart";
 
 // 1. Metabolic / decay graph (default)
 export function DecayDemo() {

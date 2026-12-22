@@ -30,7 +30,7 @@ const meta: EasyUIComponentMeta = {
     'Every bar segment and breakdown row is keyboard-focusable with aria-pressed state when pinned.',
     'Honors prefers-reduced-motion by disabling spring transitions.',
   ],
-  usageCode: `import { ContextMeter } from "@/components/ui/ContextMeter";
+  usageCode: `import { ContextMeter } from "@/components/ui/context-meter";
 
 const breakdown = [
   { label: "Chat", tokens: 96400 },

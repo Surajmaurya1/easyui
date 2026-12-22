@@ -25,7 +25,7 @@ Dependencies (install only those missing): framer-motion, lucide-react.
 Import path and example from component metadata:
 
 ```tsx
-import { LookbookFolder } from "@/components/ui/LookbookFolder";
+import { LookbookFolder } from "@/components/ui/lookbook-folder";
 
 export function WelcomeFolderDemo() {
   return <LookbookFolder message="Welcome to EasyUI" />;

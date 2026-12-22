@@ -1,0 +1,22 @@
+{
+  "name": "kanban-board",
+  "type": "registry:ui",
+  "title": "Kanban Board",
+  "description": "A drag-and-drop board of columns and cards. Lifted cards lean into the direction you throw them, the others spring aside to make room, and the card settles into its slot when you let go.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/KanbanBoard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/kanban-board.tsx"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/utils.ts"
+    }
+  ]
+}

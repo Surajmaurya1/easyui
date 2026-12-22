@@ -26,7 +26,7 @@ Import path and example from component metadata:
 
 ```tsx
 import { useRef, useState } from "react";
-import { WaveTransition } from "@/components/ui/WaveTransition";
+import { WaveTransition } from "@/components/ui/wave-transition";
 
 export function Demo() {
   const [revealed, setRevealed] = useState(false);
